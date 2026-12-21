@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập học kì I lớp 4</title>
+<meta name="claude:search" content="Trang web ôn tập học kì I cho học sinh lớp 4 gồm năm môn: Tin học, Tiếng Anh, Khoa học, Lịch sử và Địa lí, Công nghệ. Học sinh chọn môn, làm trắc nghiệm, đúng sai, điền từ, nối, sắp xếp câu và tự luận có đáp án, có đồng hồ bấm giờ và thi thử. Giao diện thẻ màu tươi sáng giống ứng dụng học tập kiểu quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f1d33);--ink:light-dark(#14213d,#f3efe4);--mut:light-dark(#5b6478,#a9b3c6);--card:light-dark(#ffffff,#172a47);--line:light-dark(#e8e0cc,#2a4266);--blue:#1e6fd9;--sun:#ffc93c;--coral:#ff6b57;--ok:#22a861;--okbg:light-dark(#e3f7ec,#123a2a);--no:#e5484d;--nobg:light-dark(#fde8e8,#40191c);--c:var(--blue)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,textarea,select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:800;min-height:46px;background:var(--c);color:#fff}
+.btn.y{background:var(--sun);color:#14213d}.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#14213d;color:#fff;padding:30px 0 34px}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero p{margin:10px 0 0;font-size:18px;max-width:640px}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:24px}
+.sub{border:0;border-radius:22px;padding:18px;text-align:left;color:#fff;min-height:150px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .15s}
+.sub:hover{transform:translateY(-3px)}
+.sub .ic{width:48px;height:48px}
+.sub b{font:800 26px "Baloo 2",sans-serif;line-height:1}
+.sub small{font-weight:700;opacity:.95}
+.sub .bar{height:8px;border-radius:5px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:auto}.sub .bar i{display:block;height:100%;background:#fff}
+.hello{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:700}
+.hello .btn{color:#fff;border-color:rgba(255,255,255,.5);min-height:40px;padding:6px 14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-top:20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+#honor{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#honor li{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:10px 14px;font-size:18px}
+#honor li b{overflow-wrap:anywhere;flex:1}
+#honor .hp{flex:none;text-align:right;font:800 20px "Baloo 2",sans-serif;color:var(--coral);line-height:1.1}#honor .hp small{display:block;font:700 12px Nunito,sans-serif;color:var(--mut)}
+#honor .rk{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;background:var(--line)}
+#honor .m1{background:#fff3c4;font-size:22px}#honor .m1 .rk{background:#f5b800;color:#fff;width:48px;height:48px;font-size:22px;box-shadow:0 0 0 4px #ffe27a}
+#honor .m2 .rk{background:#a9b4c2;color:#fff;width:44px;height:44px}#honor .m3 .rk{background:#d08a4b;color:#fff;width:42px;height:42px}
+#honor .empty{color:var(--mut);font-size:15px}
+.dia th{text-align:left;font-size:13px;color:var(--mut);padding:6px 8px;border-bottom:2px solid var(--line)}.dia td{font-size:14px;vertical-align:top}.dia small{color:var(--mut)}
+.bk summary{cursor:pointer;min-height:30px}
+.mstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.mstat div{background:var(--bg);border-radius:16px;padding:14px 8px;text-align:center}
+@media(max-width:560px){.mstat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mstat .fire-s{background:linear-gradient(160deg,#fff1d6,#ffd9c2);color:#14213d}.mstat .fire-s b{color:#e8551e}.mstat .fire-s span{color:#8a4b2a}
+.swk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.swk span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mut)}
+.swk i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--line);font-style:normal;font-size:18px}
+.swk .on i{background:#ffe2c4;box-shadow:0 0 0 2px #ff8a3d}.swk .td{color:var(--ink)}.swk .td i{outline:2px dashed #ff8a3d;outline-offset:2px}.swk .fu{opacity:.45}
+.smsg{font-weight:800;text-align:center;margin:12px 0 0;padding:8px 12px;border-radius:12px}.smsg.ok{background:var(--okbg);color:var(--ok)}.smsg.warn{background:#fff1d6;color:#b4520f}
+#honor .hs{flex:none;font-weight:800;color:#e8551e;font-size:15px}
+.sw{background:linear-gradient(160deg,#fff1d6,#ffe2c4)!important;color:#14213d;border-color:#ff8a3d!important}.sw .fire{display:block;font-size:56px;line-height:1;animation:pop .7s ease-out}
+.mstat b{display:block;font:800 40px "Baloo 2",sans-serif;line-height:1;color:var(--coral)}.mstat span{font-weight:700;color:var(--mut)}
+#adm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
+#adm .top{background:#14213d;color:#fff;padding:16px 0}#adm .top .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#adm .top h2{flex:1;font-size:28px}
+#adm .top .btn{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.5)}
+.pin{max-width:380px;margin:40px auto}.pin input{width:100%;font-size:24px;letter-spacing:8px;text-align:center;margin:10px 0}
+.ul{width:100%;border-collapse:collapse}.ul th{text-align:left;font-size:13px;color:var(--mut);padding:8px;border-bottom:2px solid var(--line)}.ul td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.ul tr.sel td{background:var(--okbg)}.ul button{min-height:36px;padding:4px 12px;font-size:14px}.bk textarea{width:100%;font-size:13px}
+.tsel{display:flex;align-items:center;gap:8px;font-weight:800;flex-wrap:wrap;margin-top:18px}
+.tsel select{min-height:46px;font-weight:700}
+</style>
+<header class="hero" id="home">
+ <div class="wrap">
+  <div class="hello"><span>Xin chào, <b id="hname"></b>!</span><button class="btn g" id="hswitch">Thoát</button></div>
+  <h1 id="ttl">Ôn tập học kì I – Lớp 4</h1>
+  <p>Chọn một môn để ôn. Mỗi bài làm xong đều có đáp án và lời giải thích ngay.</p>
+  <div class="subs" id="subs"></div>
+  <label class="tsel">Bấm giờ khi làm bài:
+   <select id="timeSel">
+    <option value="30">30 giây mỗi câu</option>
+    <option value="60" selected>1 phút mỗi câu</option>
+    <option value="120">2 phút mỗi câu</option>
+    <option value="0">Không bấm giờ</option>
+   </select>
+  </label>
+ </div>
+</header>
+
+<style>
+.shead{background:var(--c);color:#fff;padding:20px 0}
+.shead .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.shead h2{font-size:clamp(28px,4.5vw,40px);flex:1}
+.shead .btn{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:2px solid var(--line);margin-bottom:20px}
+.tab{flex:none;border:0;background:transparent;border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--sun);color:#14213d}
+main{padding-bottom:60px}
+.lead{color:var(--mut);margin:0 0 16px}
+.les-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.les{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:104px}
+.les:hover{border-color:var(--c)}
+.les .num{font:800 14px "Baloo 2",sans-serif;color:var(--c)}
+.les b{font-size:17px;line-height:1.3}.les small{color:var(--mut);font-weight:700}
+.les .bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:auto}.les .bar i{display:block;height:100%;background:var(--ok)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+</style>
+<style>
+.gband{padding:26px 0 10px}
+.gtop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.gtop h2{font-size:clamp(26px,4vw,36px)}
+.pts{text-align:right}.pts b{display:block;font:800 44px "Baloo 2",sans-serif;line-height:1;color:var(--coral)}.pts span{font-weight:700;color:var(--mut)}
+.grow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.grow b{font-size:16px}.grow small{display:block;color:var(--mut);font-weight:700}
+.gems{display:flex;flex-wrap:wrap;gap:4px}
+.gem{display:inline-block;vertical-align:middle}
+.gem.empty{opacity:.35}
+.glegend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-weight:700;margin-top:6px}
+@media(max-width:560px){.grow{grid-template-columns:minmax(0,1fr)}}
+.win{background:linear-gradient(var(--okbg),var(--okbg));border:3px solid var(--sun);border-radius:20px;padding:16px;margin:14px 0}
+.win .gem,.win .drg{animation:pop .7s ease-out}
+.dcard{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:3px solid var(--sun);border-radius:22px;padding:14px 18px;margin-bottom:14px}
+.dcard h3{font-size:26px}.dcard .lvl{font-weight:800;color:var(--coral)}
+.dcard .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 4px}.dcard .bar i{display:block;height:100%;background:linear-gradient(90deg,#21a89a,#ffc93c)}
+.dsteps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.dsteps span{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--mut)}.dsteps span.on{background:#21a89a;color:#fff}
+.bob{animation:bob 2.4s ease-in-out infinite}.fly{animation:bob 3s ease-in-out infinite}.wob{animation:wob 2s ease-in-out infinite;transform-origin:100px 186px}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}
+@media(max-width:560px){.dcard{grid-template-columns:minmax(0,1fr);text-align:center}.dsteps{justify-content:center}}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1)}}
+.win b{display:block;font:800 22px "Baloo 2",sans-serif}
+.les .gm{position:absolute;top:10px;right:10px}.les{position:relative}
+</style>
+<section class="gband" id="gband"><div class="wrap">
+ <div class="gtop"><div><h2>Bộ sưu tập Ngọc tri thức</h2><p class="lead" style="margin:4px 0 0">Làm xong một phần được từ 1 sao trở lên là nhận 1 viên ngọc. Đạt 3 sao, ngọc sẽ sáng lấp lánh.</p></div><div class="pts"><b id="ptsN">0</b><span id="ptsG">0 viên ngọc</span></div></div>
+ <div id="dcard"></div>
+ <div id="gcol"></div>
+ <div class="glegend"><span id="lg1"></span><span id="lg2"></span><span id="lg3"></span></div>
+ <div class="two">
+  <div class="blk hon"><h3>Bảng vinh danh</h3><p class="lead" style="margin:0 0 10px">Những bạn chăm chỉ và giỏi nhất trên máy này. Cố gắng để vượt lên nhé!</p><ol id="honor"></ol></div>
+  <div class="blk me"><h3>Thành tích của <span id="mname"></span></h3><div class="mstat"><div class="fire-s"><b id="mstk">0</b><span>🔥 ngày liên tiếp</span></div><div><b id="mpts">0</b><span>điểm</span></div><div><b id="mgem">0</b><span>viên ngọc</span></div><div><b id="mlv">1</b><span>cấp rồng</span></div></div>
+  <div class="swk" id="swk"></div><p class="smsg" id="smsg"></p><p class="note" id="slong" style="text-align:center"></p></div></div>
+ </div>
+</div></section>
+
+<style>
+#who{position:fixed;inset:0;z-index:50;background:rgba(10,20,40,.6);display:grid;place-items:center;padding:16px}
+.wcard{background:var(--card);border-radius:24px;padding:24px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.wcard h2{font-size:30px;margin:6px 0}
+.wcard input{width:100%;font-size:18px;margin:10px 0}
+.wl2{display:block;font-weight:800;margin-top:12px}.wcard input{margin:6px 0}
+.wrow{display:flex;gap:8px;margin-bottom:6px}.wrow .wpick{flex:1;text-align:left}.wrow .wdel{flex:none;font-size:14px;padding:8px 12px}
+</style>
+<div id="adm" hidden>
+ <div class="top"><div class="wrap"><h2>Quản trị: dữ liệu ôn tập</h2><button class="btn" id="admClose">Đóng</button></div></div>
+ <div class="wrap" style="padding-top:20px;padding-bottom:40px">
+  <div id="admLock" class="pin blk"><h3 id="pinTitle">Đăng nhập tài khoản quản trị</h3><p id="pinHint" class="lead" style="margin:0"></p>
+   <label class="wl2" for="admU">Tên đăng nhập</label><input id="admU" autocomplete="off" spellcheck="false" style="letter-spacing:0;font-size:18px;text-align:left">
+   <label class="wl2" for="pinIn">Mật khẩu</label><input id="pinIn" type="password" autocomplete="off" style="letter-spacing:0;font-size:18px;text-align:left">
+   <p class="msg bad" id="pinMsg"></p><button class="btn" id="pinGo" style="width:100%;background:#14213d">Đăng nhập</button></div>
+  <div id="admBody" hidden>
+   <div class="blk"><h3>Danh sách người học</h3><div class="scroll"><table class="ul"><thead><tr><th>Tên</th><th>Mã</th><th>Điểm</th><th>Ngọc</th><th>Chuỗi</th><th>Lượt làm bài</th><th>Số ngày học</th><th>Tổng thời gian</th><th>Lần học gần nhất</th><th></th></tr></thead><tbody id="admUsers"></tbody></table></div></div>
+   <div class="blk"><h3>Nhật ký ôn tập của <span id="dname"></span></h3><p class="lead" id="dsum" style="margin:0 0 8px"></p><div class="scroll" style="max-height:420px;overflow-y:auto"><table class="tbl dia"><thead><tr><th>Ngày</th><th>Môn · Phần</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody id="diary"></tbody></table></div></div>
+   <div class="blk bk" id="bkBlk"><h3>Sao lưu và chuyển dữ liệu sang máy khác</h3>
+    <p>Bấm “Sao chép mã sao lưu”, gửi mã sang máy kia, dán vào ô bên dưới rồi bấm “Khôi phục”. Trùng tên sẽ được gộp và giữ kết quả tốt hơn.</p>
+    <textarea id="bkText" rows="3" placeholder="Dán mã sao lưu vào đây" spellcheck="false"></textarea>
+    <div class="acts" style="margin-top:10px"><button class="btn" id="bkCopy" style="background:#14213d">Sao chép mã sao lưu</button><button class="btn g" id="bkLoad">Khôi phục</button></div>
+    <p class="msg" id="bkMsg"></p></div>
+   <div class="blk" id="pwBlk"><h3>Đổi mật khẩu quản trị</h3><div class="acts"><input id="pinNew" type="password" placeholder="Mật khẩu mới (ít nhất 6 kí tự)" aria-label="Mật khẩu mới" autocomplete="new-password"><button class="btn g" id="pinSave">Lưu mật khẩu mới</button></div><p class="msg" id="pinMsg2"></p></div>
+  </div>
+ </div>
+</div>
+
+<div id="who" hidden role="dialog" aria-modal="true" aria-labelledby="wtitle"><div class="wcard">
+ <div style="text-align:center"><svg width="110" height="110" viewBox="0 0 200 210" aria-hidden="true"><ellipse cx="100" cy="112" rx="58" ry="74" fill="#fff4d6" stroke="#f2a93b" stroke-width="3"/><circle cx="78" cy="88" r="10" fill="#7fe0d4"/><circle cx="118" cy="70" r="7" fill="#7fe0d4"/><circle cx="122" cy="130" r="12" fill="#7fe0d4"/><circle cx="82" cy="146" r="8" fill="#7fe0d4"/></svg></div>
+ <h2 id="wtitle">Vào học</h2>
+ <p style="margin:0;color:var(--mut)">Nhập tên và mã bí mật của em. Bạn mới thì tự đặt một mã 4 số và nhớ kĩ nhé.</p>
+ <label class="wl2" for="wname">Tên của em</label>
+ <input id="wname" maxlength="30" placeholder="Ví dụ: Minh Anh" autocomplete="off">
+ <label class="wl2" for="wcode">Mã bí mật (4 số)</label>
+ <input id="wcode" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+ <p class="msg bad" id="wmsg"></p>
+ <button class="btn" id="wgo" style="width:100%">Vào học</button>
+ <p class="note" style="text-align:center;font-size:13px">Quên mã? Em hãy hỏi bố mẹ hoặc thầy cô nhé.</p>
+ <p style="text-align:center;margin:12px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn g" id="wclose">Đóng</button></p>
+</div></div>
+
+<main id="subj" hidden>
+ <div class="shead"><div class="wrap"><button class="btn" id="back">← Các môn</button><h2 id="sname"></h2></div></div>
+ <div class="wrap">
+  <div class="tabs" id="stabs" role="tablist"></div>
+  <div id="pLuyen">
+   <div id="pick">
+    <div class="acts"><button class="btn" id="examBtn">Thi thử 20 câu ngẫu nhiên</button></div>
+    <div class="les-grid" id="lessons"></div>
+   </div>
+   <div id="quizbox" hidden></div>
+  </div>
+  <div id="pExtra"></div>
+ </div>
+</main>
+
+<style>
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;max-width:860px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:800}
+.clock{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:#14213d;border-radius:999px;padding:6px 14px;font:800 20px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.clock.low{background:var(--no);color:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.6}}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 18px}.prog i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.tag{color:var(--c);font-weight:800;font-size:14px;margin:0 0 6px}
+.qt{font-size:20px;font-weight:800;line-height:1.45;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;font-size:17px}
+.op:hover:not(:disabled){border-color:var(--c)}
+.op .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important}.op.ok .k{background:var(--ok);color:#fff}
+.no{border-color:var(--no)!important;background:var(--nobg)!important}.op.no .k{background:var(--no);color:#fff}
+.dim{opacity:.55}button:disabled{cursor:default}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:16px}
+.fb.good{background:var(--okbg);border-left:6px solid var(--ok)}.fb.bad{background:var(--nobg);border-left:6px solid var(--no)}.fb.neu{background:var(--bg);border-left:6px solid var(--c)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+.res{text-align:center}.res .big{font:800 64px "Baloo 2",sans-serif;color:var(--c);line-height:1}
+.stars{font-size:44px;letter-spacing:6px;color:var(--sun)}.stars span{color:var(--line)}
+.wl{text-align:left;margin-top:18px;display:grid;gap:8px}
+.wl div{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;border-left:5px solid var(--no)}
+.tfr{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.tfr span{flex:1}
+.tfb{display:flex;gap:6px;flex:none}
+.tfb button{width:48px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.tfb button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.bl{width:150px;margin:2px 4px;padding:6px 10px;display:inline-block}
+.mtr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.mtr select{width:100%}
+@media(max-width:600px){.mtr{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:8px}
+.step{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:46px;display:flex;gap:10px;align-items:center}
+.step .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:800}
+.step.on .n{background:var(--c);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:10px;align-items:center}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:800;min-height:44px}
+.chips.ans .chip{background:var(--c);color:#fff;border-color:var(--c)}
+.wrong{font-size:19px;background:var(--nobg);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+textarea,.fullin{width:100%}
+.mans{white-space:pre-line}
+.tree{font-size:15px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:600}
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--line)}.tree>ul{border:0;padding-left:0}
+.tree li{margin:4px 0}.tree svg{vertical-align:-3px;margin-right:6px}
+.vis{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border:1px solid #bbb;border-radius:6px;padding:6px 10px;font-family:Arial,sans-serif}
+.ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:8px;color:#fff;font:800 24px Arial,sans-serif}
+.kc{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid #333;border-radius:6px;background:#fff;color:#111;font:700 16px Arial;margin-right:3px}
+</style>
+
+<style>
+.blk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:16px}
+.blk h3{font-size:22px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.fc{border:2px solid var(--line);background:var(--bg);border-radius:16px;min-height:96px;padding:12px;font-weight:800;font-size:18px;display:grid;place-items:center;text-align:center}
+.fc.flip{background:var(--c);color:#fff;border-color:var(--c);font-size:16px}
+.gram{display:grid;gap:10px}
+.gram div{background:var(--bg);border-radius:14px;padding:12px 14px;border-left:6px solid var(--c)}
+.gram b{display:block}.gram code{font:700 15px ui-monospace,Consolas,monospace;display:block;margin:4px 0;white-space:normal}
+.gram i{color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.row.h{padding-left:4%}
+.key{border-radius:9px;padding:7px 2px 4px;text-align:center;font-weight:800;font-size:18px;border-bottom:4px solid rgba(0,0,0,.18);color:#14213d}
+.key small{display:block;font-size:10px;font-weight:700;line-height:1.1;opacity:.8}
+.f1{background:#ff9ea0}.f2{background:#ffd166}.f3{background:#8ee3f5}.f4{background:#a8ef9a}.f5{background:#c5b3ff}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:8px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.tbl{width:100%;border-collapse:collapse}.tbl td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.mono{font:700 16px ui-monospace,Consolas,monospace;background:var(--sun);color:#14213d;border-radius:6px;padding:1px 7px}
+.out{font:700 30px "Baloo 2",sans-serif;min-height:48px;margin-top:10px;color:var(--c);overflow-wrap:anywhere}
+.target{font:800 34px "Baloo 2",sans-serif;color:var(--coral)}
+.msg{font-weight:700;margin-top:8px;min-height:1.5em}.msg.good{color:var(--ok)}.msg.bad{color:var(--no)}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:10px 0 16px}
+.sl{background:#fff;color:#111;aspect-ratio:16/9;border-radius:10px;border:1px solid #ccc;font-family:"Times New Roman",Times,serif;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.sl .lb{position:absolute;top:6px;left:10px;font:800 11px Nunito,sans-serif;color:#888}
+.sl ul{margin:4px 0;padding-left:18px;font-size:12px;line-height:1.35}
+.note{font:700 12px Nunito,sans-serif;color:var(--mut);margin-top:6px}
+.chk{display:grid;gap:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+</style>
+
+<script>
+const EN=[],KH=[],LS=[],CN=[];
+const FD='<svg width="20" height="16" viewBox="0 0 20 16"><path d="M1 3a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2z" fill="#f6c343" stroke="#c99a1d"/></svg>';
+const FL='<svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1h8l4 4v12H2z" fill="#fff" stroke="#d24726"/><rect x="4" y="8" width="8" height="5" fill="#d24726"/></svg>';
+const ARW='<svg width="16" height="24" viewBox="0 0 16 24"><path d="M1 1v18l5-5 3 7 3-1-3-7h6z" fill="#fff" stroke="#000"/></svg>';
+const IBM='<svg width="10" height="24" viewBox="0 0 10 24"><path d="M2 2h6M5 2v20M2 22h6" stroke="#000" stroke-width="1.6" fill="none"/></svg>';
+const HND='<svg width="22" height="26" viewBox="0 0 20 24"><path d="M7 1.5c1 0 1.8.8 1.8 1.8V10l1-.2c.9 0 1.6.6 1.7 1.4l.9-.1c.9 0 1.6.6 1.7 1.4l.8-.1c1 0 1.8.8 1.8 1.8v4.3c0 2.8-2.2 4.9-5 4.9H9.6c-1.7 0-3.2-.9-4.1-2.3L2 17.7c-.5-.8-.2-1.8.6-2.2.7-.4 1.5-.2 2 .4l.8 1V3.3c0-1 .8-1.8 1.6-1.8z" fill="#fff" stroke="#000"/></svg>';
+const ZOOM='<svg width="90" height="40" viewBox="0 0 90 40"><rect width="90" height="40" fill="#cfe3f5"/><rect x="8" y="12" width="12" height="28" fill="#7a8ba0"/><rect x="24" y="6" width="14" height="34" fill="#5f7089"/><rect x="42" y="16" width="10" height="24" fill="#8796ab"/><circle cx="70" cy="16" r="9" fill="#fff" stroke="#000" stroke-width="2"/><path d="M70 11v10M65 16h10M76 23l8 8" stroke="#000" stroke-width="2"/></svg>';
+const tree=h=>`<div class="tree">${h}</div>`;
+
+const B=["","Phần cứng và phần mềm máy tính","Gõ bàn phím đúng cách","Thông tin trên trang web","Tìm kiếm thông tin trên Internet","Thao tác với tệp và thư mục","Sử dụng phần mềm khi được phép","Tạo bài trình chiếu","Định dạng văn bản trên trang chiếu"];
+
+/* [bài, câu hỏi, đáp án, chỉ số đúng, giải thích] */
+const Q=[
+[1,"Thiết bị nào sau đây là phần cứng máy tính?",["Ứng dụng xem video.","Trò chơi trên máy tính.","Phần mềm trình chiếu.","Bàn phím."],3,"Bàn phím là thiết bị cầm nắm được nên là phần cứng. Ba cái còn lại là phần mềm."],
+[1,"Phát biểu nào sau đây là <u>sai</u>?",["Chương trình luyện tập gõ bàn phím là phần cứng.","Trò chơi trên máy tính là phần mềm.","Ứng dụng xem video trên máy tính là phần mềm.","Thân máy của máy tính là phần cứng."],0,"Chương trình luyện gõ phím là phần mềm, không phải phần cứng, nên phát biểu đó sai."],
+[1,"Phát biểu nào sau đây là đúng?",["Máy tính chỉ cần có phần cứng là hoạt động được.","Phần cứng có thể làm việc độc lập, không cần đến phần mềm.","Cả phần cứng và phần mềm đều cần thiết để máy tính hoạt động.","Phần mềm có thể tự làm mọi việc, không cần đến phần cứng."],2,"Phần cứng và phần mềm phải đi cùng nhau thì máy tính mới hoạt động."],
+[1,"Phần mềm được lưu trữ ở đâu và có vai trò gì?",["Nằm bên ngoài máy tính và không cần thiết cho máy tính.","Được lưu trữ trong phần cứng và điều khiển phần cứng hoạt động.","Được in ra giấy để hướng dẫn người sử dụng.","Được lưu trong con chuột và điều khiển màn hình."],1,"Phần mềm nằm trong phần cứng (ổ đĩa) và ra lệnh cho phần cứng làm việc."],
+[1,"Hành động nào sau đây là sử dụng máy tính đúng cách?",["Sử dụng khăn ướt để vệ sinh máy tính.","Cài đặt và sử dụng bất kì trò chơi nào mình thích lên máy tính.","Sử dụng dao để cạo sạch vết bẩn trên màn hình máy tính.","Nháy chuột vào Start, chọn Power rồi chọn Shut down để tắt máy tính."],3,"Tắt máy đúng cách là Start → Power → Shut down. Khăn ướt và dao làm hỏng máy."],
+[2,"Luyện tập thường xuyên và gõ bàn phím đúng cách sẽ giúp em:",["Bàn phím bền hơn và máy tính chạy nhanh hơn.","Giữ bàn phím sạch sẽ và không cần nhìn bàn phím.","Gõ nhanh, chính xác, tiết kiệm thời gian, công sức và bảo vệ sức khoẻ.","Gõ nhanh, chính xác và giữ bàn phím sạch sẽ."],2,"Gõ đúng cách giúp gõ nhanh, chính xác, đỡ mỏi và giữ gìn sức khoẻ."],
+[2,"Sau khi gõ xong một phím trên hàng phím số, em đặt ngón tay như thế nào?",["Di chuyển ngón tay về hàng phím trên.","Di chuyển ngón tay về vị trí xuất phát.","Giữ nguyên ngón tay trên hàng phím số.","Di chuyển ngón tay về hàng phím dưới."],1,"Gõ xong phím nào cũng phải đưa ngón tay về vị trí xuất phát trên hàng phím cơ sở."],
+[2,"Ngón trỏ tay trái phụ trách gõ những phím số nào?",["4 và 5","6 và 7","1 và 2","8 và 9"],0,"Ngón trỏ trái gõ phím 4 và 5. Phím 6 và 7 là của ngón trỏ phải. Xem bảng bàn phím ở đầu trang."],
+[2,"Phím số 0 do ngón tay nào phụ trách gõ?",["Ngón cái tay phải.","Ngón áp út tay phải.","Ngón út tay trái.","Ngón út tay phải."],3,"Phím 0 nằm ngoài cùng bên phải, do ngón út tay phải gõ. Ngón cái chỉ gõ phím cách."],
+[2,"Gõ xong phím số 7, ngón tay của em cần làm gì?",["Di chuyển lên hàng phím trên.","Trở về vị trí xuất phát trên hàng phím cơ sở.","Giữ nguyên trên phím số 7.","Di chuyển xuống hàng phím dưới."],1,"Ngón trỏ phải gõ phím 7 xong thì trở về phím J trên hàng cơ sở."],
+[3,"Trên trang web thường có các loại thông tin nào?",["Chỉ có hình ảnh và âm thanh.","Chỉ có video.","Văn bản, hình ảnh, âm thanh, video và siêu liên kết.","Chỉ có văn bản và hình ảnh."],2,"Trang web có đủ loại: văn bản, hình ảnh, âm thanh, video và siêu liên kết."],
+[3,"Khi đưa con trỏ chuột đến vị trí có chứa siêu liên kết trên trang web, con trỏ chuột thường có hình:",["Đồng hồ cát.","Bàn tay.","Chữ I.","Mũi tên hai chiều."],1,"Con trỏ đổi thành hình bàn tay là dấu hiệu chỗ đó có siêu liên kết."],
+[3,"Khi nháy chuột vào một siêu liên kết thì điều gì xảy ra?",["Màn hình máy tính chuyển sang màu đen.","Mở ra một trang web khác hoặc di chuyển đến một vị trí khác.","Trang web bị xoá khỏi Internet.","Máy tính sẽ tự tắt."],1,"Siêu liên kết dẫn em đến một trang web khác hoặc một vị trí khác."],
+[3,"Văn bản chứa các loại thông tin văn bản, hình ảnh, âm thanh, video và siêu liên kết được gọi là:",["Tệp hình ảnh.","Thư mục.","Siêu văn bản.","Văn bản thường."],2,"Văn bản có thêm hình ảnh, âm thanh, video và siêu liên kết gọi là siêu văn bản. Thư mục chỉ là nơi chứa tệp."],
+[3,"Nếu cố tình truy cập vào trang web không phù hợp lứa tuổi, em có thể gặp tác hại nào?",["Suy nghĩ lệch lạc; bị lừa đảo, dụ dỗ, bắt nạt; lãng phí thời gian.","Có thêm nhiều bạn tốt.","Học tập tiến bộ hơn.","Máy tính chạy nhanh hơn."],0,"Trang web không phù hợp lứa tuổi gây nhiều tác hại: suy nghĩ lệch lạc, bị lừa đảo, dụ dỗ, bắt nạt, mất thời gian."],
+[3,"Hình nào cho biết con trỏ chuột đang ở vị trí có chứa <b>siêu liên kết</b>?",[`<span class="vis">Tết Thiếu nhi ${ARW}</span>`,`<span class="vis">Trăng ${IBM} ơi!</span>`,`<span class="vis"><u style="color:#1a0dab">Trăng ơi!</u> ${HND}</span>`,`<span class="vis" style="padding:3px">${ZOOM}</span>`],2,"Chữ được gạch chân và con trỏ hình bàn tay là siêu liên kết. Hình chữ I là chỗ gõ chữ, hình kính lúp là phóng to ảnh."],
+[3,"Khi tìm tài liệu cho bài học, Linh thấy một siêu liên kết nhấp nháy với dòng chữ “Bấm vào đây để trúng thưởng điện thoại!”. Linh nên làm gì?",["Nhập họ tên, địa chỉ nhà vào trang web đó.","Không nháy chuột vào siêu liên kết đó và hỏi ý kiến bố mẹ, thầy cô.","Gửi siêu liên kết đó cho tất cả bạn bè.","Nháy chuột ngay để nhận thưởng."],1,"Quảng cáo “trúng thưởng” thường là lừa đảo. Không bấm vào và hỏi người lớn."],
+[4,"Từ khoá là gì?",["Là tên của một phần mềm.","Là mật khẩu để đăng nhập vào máy tính.","Là địa chỉ của một trang web.","Là từ hoặc cụm từ thể hiện nội dung thông tin muốn tìm kiếm."],3,"Từ khoá là từ hoặc cụm từ nói về điều em muốn tìm. Đừng nhầm với mật khẩu!"],
+[4,"Địa chỉ nào sau đây là địa chỉ của một máy tìm kiếm?",["google.com","nhandan.vn","thieunien.vn","vietnamtourism.gov.vn"],0,"Google là máy tìm kiếm. Các địa chỉ còn lại là trang báo và trang du lịch."],
+[4,"Em muốn tìm thông tin về Vịnh Hạ Long. Từ khoá nào phù hợp nhất?",["Các tỉnh ven biển.","Du lịch.","Vịnh Hạ Long.","Vịnh."],2,"Từ khoá càng đúng chủ đề thì kết quả càng chính xác: “Vịnh Hạ Long”."],
+[4,"Thứ tự đúng các bước tìm kiếm thông tin trên Internet là:",["Xác định từ khoá → Truy cập máy tìm kiếm → Gõ từ khoá, nhấn Enter → Nháy chuột vào một siêu liên kết.","Truy cập máy tìm kiếm → Nháy chuột vào một siêu liên kết → Xác định từ khoá → Gõ từ khoá.","Gõ từ khoá → Xác định từ khoá → Truy cập máy tìm kiếm → Nháy chuột vào một siêu liên kết.","Nháy chuột vào một siêu liên kết → Gõ từ khoá → Truy cập máy tìm kiếm → Xác định từ khoá."],0,"Nghĩ ra từ khoá trước, rồi mở máy tìm kiếm, gõ từ khoá, nhấn Enter, cuối cùng bấm vào kết quả phù hợp."],
+[4,"Kết quả tìm kiếm thông tin về “lợi ích của việc ăn rau xanh” có rất nhiều trang web. Để có thông tin chính xác cho bài học, em nên làm thế nào?",["Chỉ đọc dòng tiêu đề đầu tiên rồi chép lại.","Tin tưởng tuyệt đối mọi thông tin tìm được.","Chọn trang web có nhiều quảng cáo nhất.","Chọn đọc các trang web đáng tin cậy, đúng chủ đề (báo chí, trang y tế, giáo dục,...) và hỏi lại thầy cô khi chưa chắc chắn."],3,"Không phải thông tin nào trên mạng cũng đúng. Chọn trang đáng tin cậy và hỏi thầy cô khi chưa chắc."],
+[5,"Khi di chuyển một thư mục đến thư mục khác thì:",["Thư mục bị xoá khỏi máy tính.","Tất cả các tệp và thư mục con trong thư mục đó sẽ được di chuyển đến vị trí mới và không còn tồn tại ở vị trí cũ.","Thư mục được đổi tên thành New folder.","Tất cả các tệp và thư mục con trong thư mục đó tồn tại ở cả vị trí cũ và vị trí mới."],1,"Di chuyển (Move) = chuyển nhà: chỉ còn ở chỗ mới, chỗ cũ không còn."],
+[5,"Khi sao chép một thư mục đến vị trí khác thì:",["Tất cả các tệp và thư mục con trong thư mục đó chỉ còn ở vị trí mới.","Tất cả các tệp và thư mục con trong thư mục đó sẽ có ở vị trí cũ, vị trí mới trống rỗng.","Tất cả các tệp và thư mục con trong thư mục đó sẽ tồn tại ở cả vị trí mới và vị trí cũ.","Thư mục bị xoá khỏi máy tính."],2,"Sao chép (Copy) = photo thêm một bản: có ở cả chỗ cũ và chỗ mới."],
+[5,"Trong dải lệnh Home, lệnh nào dùng để di chuyển tệp hoặc thư mục đến thư mục khác?",["Copy to","Rename","New folder","Move to"],3,"Move to = di chuyển đến. Copy to = sao chép, Rename = đổi tên, New folder = tạo thư mục mới."],
+[5,"Bạn nào sau đây có thao tác <u>không đúng</u> với tệp và thư mục?",["Khoa đổi tên thư mục con trong thư mục của mình.","Huy xoá tệp trong thư mục Windows ở ổ đĩa C:.","An xoá các tệp nháp trong thư mục của mình.","Minh sao chép một tệp trong thư mục Video đến thư mục của mình."],1,"Thư mục Windows chứa tệp của hệ điều hành. Xoá tệp ở đó có thể làm máy tính bị lỗi."],
+[5,"Thao tác nhầm với tệp và thư mục <u>KHÔNG</u> dẫn đến tác hại nào sau đây?",["Gây lỗi chương trình máy tính.","Khó quản lí tệp và thư mục.","Làm hỏng phần cứng máy tính.","Làm mất thông tin."],2,"Thao tác nhầm với tệp chỉ ảnh hưởng phần mềm và dữ liệu, không làm hỏng phần cứng."],
+[5,"Quan sát cây thư mục và cho biết nếu xoá thư mục <b>Thu An</b> thì thư mục nào cũng sẽ bị xoá?"+tree(`<ul><li>${FD}Nhom 2<ul><li>${FD}Thu An<ul><li>${FD}Hinh anh<ul><li>${FD}Anh chup</li></ul></li><li>${FD}Bai tap<ul><li>${FL}Bai trinh chieu</li></ul></li></ul></li><li>${FD}Viet Anh</li></ul></li></ul>`),["Hinh anh","Bai tap","Viet Anh","Cả A và B"],3,"Hinh anh và Bai tap nằm bên trong Thu An nên bị xoá theo. Viet Anh nằm ngoài, không bị ảnh hưởng."],
+[5,"Bạn Ngọc chuyển từ tổ 1 sang tổ 2 nên thư mục Ngoc cần chuyển từ To1 sang To2. Cách nào nhanh nhất?"+tree(`<ul><li>${FD}Lop4B<ul><li>${FD}To1<ul><li>${FD}Ngoc</li><li>${FD}Phuc</li></ul></li><li>${FD}To2<ul><li>${FD}Mai</li></ul></li></ul></li></ul>`),["Tạo mới thư mục Ngoc ở To2 rồi xoá thư mục Ngoc ở To1.","Sao chép thư mục Ngoc sang To2 và giữ nguyên ở To1.","Đổi tên thư mục To1 thành To2.","Di chuyển thư mục Ngoc từ To1 sang To2."],3,"Chỉ cần một thao tác Move to là xong. Cách A vừa lâu vừa làm mất các tệp bên trong thư mục cũ."],
+[5,"Bạn nào sau đây thao tác <u>không đúng</u> với tệp và thư mục?",["Linh tạo thư mục mới trong thư mục mang tên mình.","Phúc đổi tên thư mục Program Files ở ổ đĩa C: cho dễ nhớ.","Quân sao chép ảnh của mình vào USB.","Mai xoá các tệp nháp do chính mình tạo ra."],1,"Program Files chứa các phần mềm của máy. Đổi tên nó làm phần mềm không chạy được."],
+[6,"Phần mềm nào sau đây được tác giả cho phép sử dụng miễn phí?",["Kiran's Typing Tutor.","Microsoft Word.","Microsoft PowerPoint.","Microsoft Excel."],0,"Kiran's Typing Tutor là phần mềm luyện gõ miễn phí. Word, PowerPoint, Excel phải mua bản quyền."],
+[6,"Phần mềm có bản quyền là:",["Phần mềm đã bị bẻ khoá để dùng không mất tiền.","Phần mềm đã được tác giả cho phép sử dụng.","Phần mềm tải về từ bất kì trang web nào.","Phần mềm do bạn bè cài hộ mà không hỏi ý kiến tác giả."],1,"Có bản quyền nghĩa là được tác giả cho phép dùng (mua hoặc tác giả cho miễn phí)."],
+[6,"Sử dụng phần mềm có bản quyền giúp em tránh được những rủi ro nào?",["Máy tính bị nhiễm virus.","Bị đánh cắp thông tin.","Vi phạm pháp luật.","Cả ba rủi ro trên."],3,"Phần mềm có bản quyền giúp tránh cả virus, mất thông tin và vi phạm pháp luật."],
+[7,"Biểu tượng nào dưới đây là của phần mềm hỗ trợ gõ chữ tiếng Việt?",[`<span class="ico" style="background:#d24726">P</span>&nbsp;Phần mềm trình chiếu`,`<span class="ico" style="background:#2b579a">W</span>&nbsp;Phần mềm soạn thảo`,`<span class="ico" style="background:#6b7280">◐</span>&nbsp;Phần mềm khác`,`<span><span class="kc">u</span><span class="kc">n</span><span class="kc">i</span></span>&nbsp;Unikey`],3,"Unikey là phần mềm giúp gõ chữ tiếng Việt có dấu. Hình trong đề gốc có thể hơi khác, em nhớ biểu tượng Unikey trong sách nhé."],
+[7,"Hai kiểu gõ chữ tiếng Việt phổ biến là:",["Word và PowerPoint.","Unikey và Vietkey.","Telex và VNI.","Arial và Times."],2,"Telex và VNI là kiểu gõ. Unikey, Vietkey là tên phần mềm, còn Arial, Times là phông chữ."],
+[7,"Theo kiểu gõ Telex, phím nào dùng để gõ dấu huyền?",["f","r","j","s"],0,"Telex: s sắc, f huyền, r hỏi, x ngã, j nặng."],
+[7,"Bạn nào sau đây gõ thiếu hoặc sai phím để được từ tiếng Việt có nghĩa?",["Bạn Hoa: Vui ver","Bạn Nam: Hanhs phucs","Bạn Hương: Trair nghieemj","Bạn Hoàng: Hoatj hinhf"],1,"“Hanhs phucs” ra “hánh phúc”. Muốn có “hạnh phúc” phải gõ “hanhj phucs”."],
+[7,"Để có cụm từ “bạn bè”, em gõ như thế nào theo kiểu Telex?",["banj bes","ban be","banf bej","banj bef"],3,"bạn = ban + j (nặng), bè = be + f (huyền)."],
+[8,"Để định dạng phông chữ, kiểu chữ, cỡ chữ, màu chữ cho văn bản trên trang chiếu, em sử dụng các nút lệnh trong:",["Dải lệnh Design.","Nhóm lệnh Paragraph của dải lệnh Insert.","Nhóm lệnh Font của dải lệnh Home.","Dải lệnh Transitions."],2,"Phông, kiểu, cỡ, màu chữ đều nằm trong nhóm Font của dải lệnh Home."],
+[8,"Để định dạng chữ đậm cho văn bản trên trang chiếu, em chọn nút lệnh nào?",['<b style="font:900 28px Arial">B</b>','<i style="font:400 28px Georgia">I</i>','<span style="font:700 26px Arial;border-bottom:5px solid #e11d48;line-height:1">A</span>','<u style="font:400 28px Arial">U</u>'],0,"B (Bold) là chữ đậm. I là nghiêng, U là gạch chân, A là màu chữ."],
+[8,"Để định dạng dấu đầu dòng (gạch đầu dòng), em sử dụng nút lệnh nào?",["Font Color","Bullets","Bold","Underline"],1,"Bullets tạo dấu đầu dòng."],
+[8,"Trước khi định dạng văn bản trên trang chiếu, em cần làm gì?",["Trình chiếu toàn màn hình.","Lưu tệp trình chiếu.","Chọn phần văn bản cần định dạng.","Thoát khỏi phần mềm."],2,"Phải chọn (bôi đen) chữ trước, rồi mới định dạng được."],
+[8,"Ghép đúng: cột A gồm <b>A) Màu chữ</b>, <b>B) Phông chữ</b>. Cột B gồm: <b>a)</b> ô <span class=\"vis\" style=\"padding:2px 8px\">Times New Roman ▾</span> &nbsp;<b>b)</b> nút <span class=\"vis\" style=\"padding:2px 8px\"><b style=\"border-bottom:4px solid #e11d48\">A</b> ▾</span> &nbsp;<b>c)</b> ô <span class=\"vis\" style=\"padding:2px 8px\">24 ▾</span>",["A – a, B – b","A – b, B – a","A – c, B – a","A – b, B – c"],1,"Màu chữ là nút chữ A có vạch màu (b). Phông chữ là ô Times New Roman (a). Ô 24 là cỡ chữ."]
+];
+
+
+// m: trắc nghiệm [q, opts, đáp án]; o: sắp xếp câu [câu đúng]; f: sửa lỗi [câu sai, câu đúng]
+EN.push(
+{n:19,t:"Find the mistake and correct it",i:[
+['f',"What is you favourite subject?","What is your favourite subject?"],
+['f',"Why is her favourite subject?","What is her favourite subject?"],
+['f',"What are his favourite subject?","What is his favourite subject?"],
+['f',"It are English.","It is English."],
+['f',"He favourite subject is maths.","His favourite subject is maths."],
+['f',"English are my favourite subject.","English is my favourite subject."],
+['f',"Why does you like science?","Why do you like science?"],
+['f',"Because he want to be a painter.","Because he wants to be a painter."],
+['f',"Why does Lina likes music?","Why does Lina like music?"]]},
+{n:20,t:"Read and circle the best answer",i:[
+['m',"Is your sports day ___ June?",["in","on","at","from"],0],
+['m',"___ is your sports day?",["What","When","Where","Why"],1],
+['m',"Is their sports day in May? – ___, it is.",["Yes","No","Too","Do"],0],
+['m',"Is his sports day in September? – No, it ___.",["is","are","isn't","aren't"],2],
+['m',"When is ___ sports day?",["her","she","he","him"],0],
+['m',"When is ___ sports day?",["they","we","their","us"],2],
+['m',"When is your sports day? – It's in ___.",["Monday","Wednesday","October","month"],2],
+['m',"Is her ___ day in January?",["sport","sports","month","months"],1],
+['m',"Is her sports day in May? – Yes, it ___.",["is","are","isn't","aren't"],0],
+['m',"Is his sports day in May? – No, it ___.",["is","are","isn't","aren't"],2]]},
+{n:21,t:"Reorder the words to make sentences",i:[
+['o',"When is your sports day?"],['o',"My sports day is in May."],['o',"Is Linda's sports day in September?"],['o',"No, it isn't. It is in June."],['o',"When is his sports day?"]]},
+{n:22,t:"Match each question with a suitable answer",i:[
+['m',"Were you on the beach last summer?",["No, she wasn't.","He was in Sydney.","It was great.","I was at the zoo.","Yes, I was."],4],
+['m',"Where were you last weekend?",["No, she wasn't.","He was in Sydney.","It was great.","I was at the zoo.","Yes, I was."],3],
+['m',"Was she at the campsite yesterday?",["No, she wasn't.","He was in Sydney.","It was great.","I was at the zoo.","Yes, I was."],0],
+['m',"Where was Tony last summer?",["No, she wasn't.","He was in Sydney.","It was great.","I was at the zoo.","Yes, I was."],1],
+['m',"How was your holiday?",["No, she wasn't.","He was in Sydney.","It was great.","I was at the zoo.","Yes, I was."],2]]},
+{n:23,t:"Read and circle the best answer",i:[
+['m',"___ you on the beach last summer?",["Was","Were","Is","Are"],1],
+['m',"___ she at the campsite yesterday?",["Was","Were","Is","Are"],0],
+['m',"Was he ___ the zoo last weekend?",["in","on","at","from"],2],
+['m',"Were you ___ the countryside last summer?",["in","on","at","from"],0],
+['m',"___ were you last summer?",["Where","When","What","Which"],0],
+['m',"Where was ___ last summer?",["they","he","we","her"],1],
+['m',"Where were ___ last summer?",["she","he","Linda","they"],3],
+['m',"Were you in the mountains last weekend? – ___, I was.",["Yes","No","Do","Don't"],0],
+['m',"Was John in the mountains last weekend? – ___, he wasn't.",["Yes","No","Do","Don't"],1],
+['m',"I ___ in the countryside last weekend.",["was","were","is","are"],0]]},
+{n:24,t:"Reorder the words to make correct sentences",i:[
+['o',"Were you in the countryside last summer?"],['o',"I was on the beach."],['o',"Mary was at the campsite yesterday."],['o',"Where were you last weekend?"],['o',"My holiday was great."]]}
+);
+EN.push(
+{n:12,t:"Fill in the blank with \"is\" or \"are\"",i:[
+['m',"There ___ two buildings at my school.",["is","are"],1],
+['m',"There ___ one garden at my school.",["is","are"],0],
+['m',"There ___ ten classrooms at my school.",["is","are"],1],
+['m',"There ___ a library at my school.",["is","are"],0],
+['m',"There ___ one playground at my school.",["is","are"],0]]},
+{n:13,t:"Read and circle the best answer",i:[
+['m',"___ is your school?",["What","When","Where","How"],2],
+['m',"Where is ___ school?",["she","him","his","hers"],2],
+['m',"Where is ___ school?",["them","they","her","him"],2],
+['m',"It's ___ the city.",["on","in","at","from"],1],
+['m',"How many ___ are there at your school?",["building","buildings","classroom","classroomes"],1],
+['m',"How many ___ are there at his school?",["gardens","garden","playground","playgroundes"],0],
+['m',"There ___ a library at my school.",["is","are","have","has"],0],
+['m',"There ___ some classrooms at my school.",["is","are","have","has"],1],
+['m',"Is there a ___ at your school?",["computer room","gardens","playgrounds","classrooms"],0],
+['m',"Are there five ___ in your village?",["schools","city","library","house"],0]]},
+{n:14,t:"Reorder the words to make sentences",i:[
+['o',"Where is your school?"],['o',"It is in the city."],['o',"There are four buildings at my school."],['o',"How many gardens are there at her school?"],['o',"Is your school in the mountains?"]]},
+{n:15,t:"Read and circle the best answer",i:[
+['m',"What ___ do you have today?",["subject","maths","English","subjects"],3],
+['m',"I have ___ today.",["Japan","Australia","Vietnamese","America"],2],
+['m',"When ___ you have English?",["do","does","did","done"],0],
+['m',"What subjects does Bob have ___ Tuesdays?",["in","on","at","from"],1],
+['m',"When ___ Lina have English?",["do","does","did","done"],1],
+['m',"They ___ maths today.",["have","has","doesn't","does"],0],
+['m',"Trang ___ music on Thursday.",["have","has","doesn't","does"],1],
+['m',"I ___ science on Tuesdays.",["have","has","had","haves"],0],
+['m',"Ryan ___ Vietnamese, maths and art today.",["have","has","had","haves"],1],
+['m',"We ___ English, history and geography, and music on Mondays.",["have","has","had","haves"],0]]},
+{n:16,t:"Find the mistake and correct it",i:[
+['f',"She have science, art and English.","She has science, art and English."],
+['f',"She doesn't has maths on Tuesday.","She doesn't have maths on Tuesday."],
+['f',"Music and Art is my favourite subjects.","Music and Art are my favourite subjects."],
+['f',"When do she have Science? She has it on Monday and Wednesday.","When does she have Science? She has it on Monday and Wednesday."],
+['f',"What subject do you have today?","What subjects do you have today?"]]},
+{n:17,t:"Reorder the words to make sentences",i:[
+['o',"What subjects do you have on Friday?"],['o',"John has geography and history today."],['o',"Do you have Vietnamese today?"],['o',"I do not have music and art on Mondays."],['o',"Maths is my favourite subject."]]},
+{n:18,t:"Complete the sentences by filling in the blank",i:[
+['b',"What is your ___ subject?",["favourite"]],
+['b',"___ is her favourite subject?",["what"]],
+['b',"His ___ subject is English.",["favourite"]],
+['b',"___ does Huy like Maths?",["why"]],
+['b',"She wants to be a ___ because she likes drawing.",["painter"]],
+['b',"Music is my ___ subject.",["favourite"]],
+['b',"We learn how to use computers in ___.",["it","ict","it class","ict class","informatics"]],
+['b',"Science is my favourite ___.",["subject"]],
+['b',"Ms. Hoa is my ___ teacher. She teaches us how to read and write.",["english","vietnamese"]],
+['b',"Mr. Long is my favourite ___.",["teacher"]]]}
+);
+EN.push(
+{n:5,t:"Match each question with a suitable answer",i:(()=>{const A=["I get up at 6 o'clock.","He plays chess with his friends.","No. I have breakfast at 6:15.","I'm well. And you?","It's seven o'clock."];return[
+['m',"Hi Nam! How are you?",A,3],['m',"What time is it?",A,4],['m',"What time do you get up today?",A,0],['m',"What does he do at 4 p.m.?",A,1],['m',"Do you have breakfast at 6:30?",A,2]]})()},
+{n:6,t:"Reorder the words to make sentences",i:[
+['o',"What time do you get up?"],['o',"My father gets up at 6 o'clock."],['o',"I go to school at 7 o'clock."],['o',"My brother goes to bed at ten o'clock."],['o',"What do you do at 9 p.m.?"]]},
+{n:7,t:"Read and circle the best answer",i:[
+['m',"___, Tuesday, Wednesday.",["Sunday","Monday","Thursday","Saturday"],1],
+['m',"Thursday, Friday, ___.",["Saturday","Sunday","Thursday","Wednesday"],0],
+['m',"Sunday, Saturday, ___.",["Monday","Friday","Tuesday","Wednesday"],1],
+['m',"Monday, ___, Wednesday.",["Friday","weekend","Thursday","Tuesday"],3],
+['m',"___ is after Tuesday.",["Sunday","Monday","Wednesday","Thursday"],2],
+['m',"___ is before Sunday.",["Saturday","Monday","Friday","weekday"],0],
+['m',"___ is between Friday and Sunday.",["Thursday","Monday","Saturday","Wednesday"],2],
+['m',"What day is it today? – It's ___.",["weekend","today","Sunday","morning"],2],
+['m',"What do you do on Sundays? – I ___ housework.",["go","do","help","study"],1],
+['m',"What do you do ___ Mondays?",["in","on","at","from"],1]]},
+{n:8,t:"Complete the sentences by filling in the blank",i:[
+['b',"What ___ is it today, Minh?",["day"]],
+['b',"___ is Friday.",["it"]],
+['b',"She ___ the piano on Sundays.",["plays"]],
+['b',"___ the morning, I go to school.",["in"]],
+['b',"___ Saturdays, John does housework.",["on"]],
+['b',"I usually go to the library ___ the weekend.",["at"]],
+['b',"What ___ you do on Thursdays?",["do"]],
+['b',"What day ___ it today?",["is"]],
+['b',"___ he go to school on Wednesdays?",["does"]],
+['b',"I visit my grandparents ___ Sundays.",["on"]]]},
+{n:9,t:"Match each question with a suitable answer",i:(()=>{const A=["They can play football.","I can play guitar, too.","Yes, he can.","No, she can't.","He can swim."];return[
+['m',"I can play guitar.",A,1],['m',"Can he draw?",A,2],['m',"Can she ride a bike?",A,3],['m',"What can they do?",A,0],['m',"What can your father do?",A,4]]})()},
+{n:10,t:"Read and circle the best answer",i:[
+['m',"___ you play chess?",["Can","What","Does","Are"],0],
+['m',"What can he ___?",["do","does","is","are"],0],
+['m',"___ can they do?",["What","When","How","Where"],0],
+['m',"What can ___ do?",["your","his","her","she"],3,"Sau “can” cần một chủ ngữ (she), không dùng tính từ sở hữu (your, his, her)."],
+['m',"Can he ride a ___?",["kite","horse","skate","car"],1],
+['m',"Can she draw a picture? – ___, she can.",["No","Yes","Can","What"],1],
+['m',"Can Peter swim? – No, he ___.",["No","Yes","can","can't"],3],
+['m',"Can they read a book? – Yes, ___ can.",["he","she","they","you"],2],
+['m',"Can they ___ a picture?",["draws","draw","drawing","drew"],1],
+['m',"My mother can ___.",["cooks","cook","cooking","cooked"],1]]},
+{n:11,t:"Reorder the words to make correct sentences",i:[
+['o',"What can you do, Jim?"],['o',"Can you ride a horse?"],['o',"I can cook, but I can't fly a kite."],['o',"What can dogs do?"],['o',"Monkey eats bananas and can climb the tree."]]}
+);
+EN.push(
+{n:1,t:"Look at the table and fill in the blank",note:"Bảng: Lucy – England · Ben – America · Akiko – Japan · Mary – America · Hoa – Viet Nam",i:[
+['b',"I am ___ Viet Nam.",["from"]],
+['b',"Lucy is from ___.",["england"]],
+['b',"Ben and Mary are from ___.",["america"]],
+['b',"___ is from Japan.",["akiko"]],
+['b',"___ is from Viet Nam.",["hoa"]]]},
+{n:2,t:"Read and circle the best answer",i:[
+['m',"Ben is ___ Australia.",["come","from","new","friend"],1],
+['m',"___ are you from?",["What","Who","Where","How"],2],
+['m',"They are from ___.",["Britain","friend","new","where"],0],
+['m',"John is my new ___.",["come","America","friend","from"],2],
+['m',"Where are you from? – I ___ from Vietnam.",["am","is","are","new"],0],
+['m',"Mary ___ from Malaysia.",["is","new","am","are"],0],
+['m',"Akiko and Mina ___ new friends.",["are","from","is","am"],0,"Hai người (Akiko and Mina) là số nhiều nên dùng “are”."],
+['m',"They ___ from Japan.",["friends","is","am","are"],3],
+['m',"Is Minh from Vietnam? – Yes, he ___.",["is","am","are","come"],0],
+['m',"___ you from Britain?",["Is","Am","Are","Do"],2,"Đi với “you” luôn dùng “are”: Are you from Britain?"]]},
+{n:3,t:"Reorder the words to make sentences",i:[
+['o',"Where are you from?"],['o',"I am from Britain."],['o',"Where is Quan from?"],['o',"She is from Singapore."],['o',"Are they from Thailand?"]]},
+{n:4,t:"Write the time in two ways",note:"Ví dụ: 7:10 – It's seven ten – It's ten past seven. Em viết một trong hai cách.",i:[
+['b',"4:15",["four fifteen","quarter past four","a quarter past four","fifteen past four"]],
+['b',"6:45",["six forty five","quarter to seven","a quarter to seven","fifteen to seven"]],
+['b',"5:30",["five thirty","half past five"]],
+['b',"11:50",["eleven fifty","ten to twelve"]],
+['b',"9:40",["nine forty","twenty to ten"]]]}
+);
+
+// Từ vựng và ngữ pháp: v = [từ, nghĩa], g = [tiêu đề, mẫu câu, ví dụ]
+const ENU=[
+{u:6,t:"Our school facilities",v:[["village","làng quê"],["town","thị trấn"],["city","thành phố"],["mountain","núi"],["computer room","phòng máy tính"],["building","toà nhà"],["garden","khu vườn"],["playground","sân chơi"]],g:[
+["Hỏi trường học của bạn ở đâu","Where's your school? – It's in the + nơi chốn.","Where is your school? – It's in the city."],
+["Hỏi trường học của ai đó ở đâu","Where's his/her school? – It's in the + nơi chốn.","Where is Long's school? – It's in the village."],
+["Hỏi số lượng phòng, khu trong trường","How many + danh từ số nhiều + are there at your school? – There is one. / There are + số (từ 2 trở lên).","How many gardens are there at your school? – There are two."]]},
+{u:7,t:"Our timetables",v:[["subject","môn học"],["art","môn Mỹ thuật"],["English","môn Tiếng Anh"],["maths","môn Toán"],["music","môn Âm nhạc"],["history and geography","môn Lịch sử và Địa lí"],["science","môn Khoa học"],["Vietnamese","môn Tiếng Việt"]],g:[
+["Hỏi hôm nay bạn có môn gì","What subjects do you have today? – I have + các môn.","What subjects do you have today? – I have maths, English and art."],
+["Hỏi hôm nay ai đó có môn gì","What subjects does he/she have today? – He/She has + các môn.","What subjects does he have today? – He has PE, English and music."],
+["Hỏi khi nào bạn có môn học nào đó","When do you have + môn? – I have it on + thứ.","When do you have English? – I have it on Mondays and Wednesdays."],
+["Hỏi khi nào ai đó có môn học nào đó","When does he/she have + môn? – He/She has it on + thứ.","When does she have maths? – She has it on Tuesdays and Fridays."]]},
+{u:8,t:"My favourite subjects",v:[["favourite","yêu thích nhất"],["PE (physical education)","môn Giáo dục thể chất"],["IT (information technology)","môn Tin học"],["teacher","giáo viên"],["painter","hoạ sĩ"],["singer","ca sĩ"]],g:[
+["Hỏi môn học yêu thích của bạn","What is your favourite subject? – It's + môn. / My favourite subject is + môn. / I like + môn.","What is your favourite subject? – It's maths."],
+["Hỏi môn học yêu thích của ai đó","What is his/her favourite subject? – It's + môn. / He/She likes + môn.","What is his favourite subject? – He likes English."],
+["Hỏi lí do bạn thích môn học","Why do you like + môn? – Because I want to be + nghề.","Why do you like art? – Because I want to be a painter."],
+["Hỏi lí do ai đó thích môn học","Why does he/she like + môn? – Because he/she wants to be + nghề.","Why does she like English? – Because she wants to be an English teacher."]]},
+{u:9,t:"Our sports day",v:[["sports day","ngày hội thể thao"],["May","tháng Năm"],["June","tháng Sáu"],["July","tháng Bảy"],["August","tháng Tám"],["September","tháng Chín"],["October","tháng Mười"],["November","tháng Mười Một"],["December","tháng Mười Hai"]],g:[
+["Hỏi hội thao của bạn có vào tháng nào đó không","Is your sports day in + tháng? – Yes, it is. / No, it isn't. It's in + tháng.","Is your sports day in March? – No, it isn't. It's in December."],
+["Hỏi hội thao của ai đó có vào tháng nào đó không","Is + his/her/our/their + sports day in + tháng? – Yes, it is. / No, it isn't.","Is our sports day in April? – No, it isn't. It's in November."],
+["Hỏi hội thao diễn ra khi nào","When's your/his/her/their sports day? – It's in + tháng.","When's their sports day? – It's in October."]]}
+];
+ENU.unshift(
+{u:3,t:"My week",v:[["Monday","thứ Hai"],["Tuesday","thứ Ba"],["Wednesday","thứ Tư"],["Thursday","thứ Năm"],["Friday","thứ Sáu"],["Saturday","thứ Bảy"],["Sunday","Chủ Nhật"],["listen to music","nghe nhạc"],["study at school","học ở trường"],["do housework","làm việc nhà"],["go to school","đi học"]],g:[
+["Hỏi hôm nay là thứ mấy","What day is it today? – It's + thứ.","What day is it today? – It's Monday."],
+["Hỏi bạn làm gì vào một ngày trong tuần","What do you do on + thứ? – I + động từ (+ on + thứ).","What do you do on Tuesdays? – I go to school."],
+["Hỏi ai đó làm gì vào một ngày trong tuần","What does he/she do on + thứ? – He/She + động từ thêm s/es.","What does Linda do on Wednesdays? – She listens to music."]]},
+{u:4,t:"My birthday party",v:[["January","tháng Một"],["February","tháng Hai"],["March","tháng Ba"],["April","tháng Tư"],["May","tháng Năm"],["chips","khoai tây chiên"],["grape","quả nho"],["water","nước"],["lemonade","nước chanh"],["jam","mứt"]],g:[
+["Hỏi sinh nhật của bạn","When's your birthday? – It's in + tháng.","When's your birthday? – It's in April."],
+["Hỏi sinh nhật của ai đó","When's his/her birthday? – It's in + tháng.","When's Ben's birthday? – It's in January."],
+["Hỏi bạn muốn ăn/uống gì","What do you want to eat/drink? – I want + đồ ăn/đồ uống.","What do you want to drink? – I want some juice."],
+["Hỏi ai đó muốn ăn/uống gì","What does he/she want to eat/drink? – He/She wants + đồ ăn/đồ uống.","What does Mary want to eat? – She wants some grapes."]]},
+{u:5,t:"Things we can do",v:[["cook","nấu ăn"],["draw","vẽ"],["ride a bike","đi xe đạp"],["ride a horse","cưỡi ngựa"],["play the piano","chơi đàn pi-a-nô"],["play the guitar","chơi đàn ghi-ta"],["swim","bơi"],["roller skate","trượt pa-tin"]],g:[
+["Hỏi ai đó có thể làm gì không","Can + chủ ngữ + động từ? – Yes, … can. / No, … can't, but … + động từ. (can't = cannot)","Can he fly a kite? – No, he can't, but he can swim."]]}
+);
+ENU.unshift(
+{u:1,t:"My friends",v:[["America","nước Mỹ"],["Australia","nước Úc"],["Britain","nước Anh"],["Japan","nước Nhật Bản"],["Malaysia","nước Ma-lai-xi-a"],["Singapore","nước Xin-ga-po"],["Thailand","nước Thái Lan"],["Viet Nam","nước Việt Nam"]],g:[
+["Hỏi bạn đến từ đâu","Where are you from? – I'm from + tên nước. (I'm = I am). Cũng có thể hỏi: Where do you come from? – I come from + tên nước.","Where are you from? – I'm from Viet Nam."],
+["Hỏi ai đó đến từ đâu","Where is he/she from? – He's/She's from + tên nước.","Where is Ben from? – He's from Singapore."]]},
+{u:2,t:"Time and daily routines",v:[["o'clock","giờ đúng"],["get up","thức dậy"],["have breakfast","ăn sáng"],["go to school","đi học"],["go to bed","đi ngủ"],["a quarter","15 phút (= fifteen)"],["a half","30 phút (= thirty)"],["a.m.","giờ từ 0h đến 12h"],["p.m.","giờ từ 13h đến 24h"]],g:[
+["Hỏi bây giờ là mấy giờ","What time is it? – It's + giờ (+ o'clock).","What time is it? – It's nine thirty-five."],
+["Nói giờ hơn, giờ kém","Giờ hơn: It's + số phút + past + giờ. Giờ kém: It's + số phút + to + giờ.","4:15 – It's a quarter past four. 8:50 – It's ten to nine."],
+["Hỏi bạn làm gì lúc mấy giờ","What time do you + động từ? – I + động từ + at + giờ.","What time do you get up? – I get up at 6 o'clock."],
+["Hỏi ai đó làm gì lúc mấy giờ","What time does he/she + động từ? – He/She + động từ thêm s/es + at + giờ.","What time does Hoa have breakfast? – She has breakfast at 6:30."],
+["Hỏi lúc mấy giờ ai đó làm gì","What do you do at + giờ? – I + động từ. / What does he/she do at + giờ? – He/She + động từ thêm s/es.","What does Lucy do at 4 p.m.? – She plays badminton."]]}
+);
+
+KH.push({b:"Bài 12: Nhiệt độ và sự truyền nhiệt",i:[
+['k',"Chọn từ điền vào chỗ trống (nóng – lạnh – nhiệt kế – nhiệt độ – độ C – °C): Nhiệt độ cho biết mức độ (1) ___ hoặc (2) ___ của một vật. Để đo nhiệt độ, người ta sử dụng (3) ___. Đơn vị đo nhiệt độ thường dùng là (4) ___. Kí hiệu của đơn vị này là (5) ___.",[["nong"],["lanh"],["nhiet ke"],["do c"],["°c","oc","0c","do c"]],"(1) nóng · (2) lạnh · (3) nhiệt kế · (4) độ C · (5) °C"],
+['sq',"Sắp xếp các bước đo nhiệt độ cơ thể người bằng nhiệt kế thuỷ ngân:",["Cầm thật chắc phần đuôi của nhiệt kế rồi vẩy mạnh cho nhiệt kế xuống dưới 35 °C.","Đặt nhiệt kế thuỷ ngân vào vị trí cần đo rồi giữ nguyên trong 5 – 7 phút.","Rút nhiệt kế ra và đọc kết quả."]],
+['m',"Muốn biết một vật nóng hay lạnh, ta dựa vào:",["Khối lượng của vật.","Chất liệu tạo nên vật.","Nhiệt độ của vật.","Nguồn gốc của vật."],2,"Nhiệt độ cho biết vật nóng hay lạnh."],
+['m',"Nhiệt độ cho ta biết:",["Mức độ nặng, nhẹ của vật.","Mức độ nóng, lạnh của vật.","Mức độ dài, ngắn của vật.","Mức độ cao, thấp của vật."],1,"Nhiệt độ cho biết mức độ nóng, lạnh của vật."],
+
+['m',"“Vật nóng hơn có nhiệt độ …(1)…, vật lạnh hơn có nhiệt độ …(2)…”. Trong chỗ trống (1), (2) là:",["(1) cao hơn, (2) thấp hơn.","(1) thấp hơn, (2) cao hơn.","(1) cao hơn, (2) càng cao hơn nữa.","(1) thấp hơn, (2) càng thấp hơn nữa."],0,"Vật nóng hơn có nhiệt độ cao hơn, vật lạnh hơn có nhiệt độ thấp hơn."],
+['m',"Dụng cụ đo nhiệt độ là:",["Tốc kế.","Lực kế.","Nhiệt kế.","Vôn kế."],2,"Nhiệt kế dùng để đo nhiệt độ."],
+['m',"Nhiệt kế có thể đo cái gì?",["Nhiệt độ cơ thể người.","Nhiệt độ không khí trong phòng.","Nhiệt độ của nước.","Cả A, B, C."],3,"Nhiệt kế đo được nhiệt độ cơ thể, không khí và nước."],
+['m',"Cho thìa kim loại vào cốc nước lạnh. Một thời gian sau, nhiệt độ của thìa:",["Không đổi.","Giảm đi.","Tăng lên.","Không xác định được."],1,"Thìa nóng hơn nước lạnh nên truyền nhiệt cho nước, thìa lạnh đi (nhiệt độ giảm)."],
+['m',"Khi cho vài viên đá vào cốc nước, ta thấy nước trong cốc lạnh hơn. Như vậy:",["Nước đã truyền nhiệt cho viên đá.","Viên đá truyền nhiệt cho nước.","Nhiệt độ của không khí làm cốc nước lạnh hơn.","Cốc nước không bị ảnh hưởng bởi nhiệt độ của viên đá."],0,"Nhiệt truyền từ vật nóng hơn (nước) sang vật lạnh hơn (đá), nên nước mất nhiệt và lạnh đi."],
+['m',"Trong các vật sau đây, vật nào có nhiệt độ thấp nhất?",["Cốc nước nguội.","Cốc nước đá.","Cốc nước nóng.","Không xác định được."],1,"Nước đá lạnh nhất nên có nhiệt độ thấp nhất."],
+['m',"Cho ba cốc gồm nước nóng, nước nguội và nước đá. Cốc nước có nhiệt độ cao hơn nước nóng là:",["Nước đá.","Nước nguội.","Không có cốc nào vì nước nóng có nhiệt độ cao nhất.","Cả A và B."],2,"Nước nóng có nhiệt độ cao nhất trong ba cốc."],
+['m',"Đâu <u>không phải</u> hành động làm thức ăn nhanh nguội?",["Thổi thức ăn.","Múc thức ăn từ nồi ra bát.","Cho cơm vào niêu đất và đậy vung.","Cả A và B."],2,"Niêu đất và vung giữ nhiệt, làm cơm lâu nguội."]]});
+KH.push({b:"Bài 12: Nhiệt độ và sự truyền nhiệt – câu hỏi tự luận",i:[
+['o',"Làm thế nào để biết được vật nào nóng hơn, vật nào lạnh hơn?","Nhiệt độ của một vật cho biết sự nóng, lạnh của vật đó. Vật nóng hơn thì có nhiệt độ cao hơn, vật lạnh hơn thì có nhiệt độ thấp hơn. Dùng nhiệt kế để đo nhiệt độ."],
+['o',"Có thể làm cho vật nóng lên hay lạnh đi như thế nào?","Nhiệt truyền từ vật nóng hơn sang vật lạnh hơn. Muốn vật nóng lên cần lấy vật khác nóng hơn truyền nhiệt sang cho vật; muốn vật lạnh đi thì truyền nhiệt từ vật sang vật khác lạnh hơn."],
+['o',"Số chỉ của nhiệt kế cho biết điều gì?","Số chỉ của nhiệt kế cho biết nhiệt độ của vật được đo."],
+['o',"Nếu đổ một phần nước nóng ở cốc này vào cốc nước nguội khác thì nhiệt độ của nước ở cốc nước nguội tăng lên hay giảm đi?","Tăng lên. Vì nước nóng có nhiệt độ cao hơn nên khi đổ sang, nhiệt đã truyền từ nước nóng sang làm cốc nước nguội tăng nhiệt độ."],
+['o',"Khi chạm vào cốc nước nóng, tay em cảm thấy nóng. Nhiệt truyền từ đâu đến tay em?","Nhiệt truyền từ cốc nước nóng đến tay em."],
+['o',"Vì sao khi được đun nấu thì nhiệt độ của thức ăn tăng lên?","Vì nhiệt từ bếp truyền tới thức ăn."],
+['o',"Vì sao mùa đông mọi người thích ngồi bên bếp lửa?","Vì bếp lửa toả ra nhiệt giúp sưởi ấm cơ thể."],
+['mt',"Xếp mỗi việc làm vào nhóm phù hợp:",["Phơi quần áo dưới ánh nắng","Đưa bánh mì vào lò nướng","Rót nước sôi vào cốc","Để rau, củ, quả vào tủ lạnh","Cho đá vào cốc nước"],["Làm vật nóng lên","Làm vật lạnh đi"],[0,0,0,1,1]],
+['o',"Mùa đông, gia đình em ngồi gần bếp lửa để sưởi ấm. a) Vì sao ngồi gần bếp lửa mọi người cảm thấy ấm hơn? b) Nhiệt truyền từ đâu đến cơ thể người? c) Nếu đứng xa bếp lửa hơn, em sẽ cảm thấy như thế nào? Vì sao?","a) Vì cơ thể nhận được nhiệt từ bếp lửa. b) Nhiệt truyền từ bếp lửa đến cơ thể người. c) Cảm thấy ít ấm hơn, vì cơ thể nhận được ít nhiệt từ bếp hơn."],
+['o',"Mẹ đặt một chiếc thìa kim loại vào bát canh nóng. Sau vài phút, khi cầm vào cán thìa, em thấy cán thìa nóng lên. a) Giải thích vì sao. b) Nhiệt đã truyền từ vật nào sang vật nào? c) Nếu thay thìa kim loại bằng thìa nhựa, hiện tượng sẽ khác thế nào?","a) Bát canh có nhiệt độ cao hơn thìa nên nhiệt truyền từ canh sang thìa, làm thìa nóng lên. b) Từ canh nóng sang thìa kim loại. c) Thìa nhựa cũng nóng lên nhưng chậm hơn, vì nhựa truyền nhiệt kém hơn kim loại."]]});
+KH.push({b:"Bài 11: Âm thanh trong cuộc sống",i:[
+['k',"Dùng các từ: âm thanh, báo hiệu, giảm, ích lợi, năng suất, nói chuyện, cách âm, nghe được, ô nhiễm, sức khoẻ, tiếng ồn để điền vào chỗ trống:<br>Âm thanh mang lại nhiều (1) ___ cho cuộc sống con người. Nhờ có (2) ___, chúng ta có thể (3) ___ với nhau, (4) ___ những bài hát, bản nhạc; học tập; truyền tin; (5) ___ những nguy hiểm cần tránh. Tiếng ồn ảnh hưởng đến (6) ___ và (7) ___ làm việc của con người. Một số biện pháp chống (8) ___ (9) ___ như: không gây tiếng ồn ở nơi công cộng; sử dụng các vật (10) ___ để làm (11) ___ tiếng ồn truyền đến tai.",[["ich loi","loi ich"],["am thanh"],["noi chuyen","nghe duoc"],["noi chuyen","nghe duoc"],["bao hieu"],["suc khoe"],["nang suat"],["o nhiem"],["tieng on"],["cach am"],["giam"]],"(1) ích lợi · (2) âm thanh · (3) nói chuyện · (4) nghe được · (5) báo hiệu · (6) sức khoẻ · (7) năng suất · (8) ô nhiễm · (9) tiếng ồn · (10) cách âm · (11) giảm",[2,3]],
+
+['m',"Khoanh vào chữ cái trước phát biểu <u>sai</u>:",["Nhờ có âm thanh, con người có thể nói chuyện với nhau, thưởng thức âm nhạc.","Nhờ có âm thanh, con người có thể truyền tin, báo hiệu những nguy hiểm cần tránh.","Âm thanh giúp con người vui vẻ, khoẻ mạnh hơn.","Âm thanh phát ra không đúng lúc hay quá lớn gây hại cho sức khoẻ con người."],2,"Không phải âm thanh nào cũng làm ta khoẻ hơn; âm thanh quá to, không đúng lúc còn gây hại."],
+['m',"Phát biểu nào sau đây <u>không đúng</u> khi nói về tiếng ồn?",["Tiếng ồn gây cảm giác khó chịu cho người nghe.","Thường phát ra không đúng lúc.","Tiếng ồn nhiều, kéo dài có thể gây bệnh cho con người.","Tiếng ồn gây cảm giác khó chịu cho người nghe nhưng con người vẫn chịu đựng được."],3,"Tiếng ồn kéo dài gây hại sức khoẻ, không phải lúc nào cũng chịu đựng được."],
+['m',"Ý nào sau đây <u>không phải</u> là ảnh hưởng của tiếng ồn đối với con người?",["Gia tăng tuổi thọ.","Tổn thương tai.","Chóng mặt.","Mất ngủ."],0,"Tiếng ồn gây hại, không làm tăng tuổi thọ."],
+['m',"Trống phát ra âm thanh từ:",["Mặt trống","Thân trống","Dùi trống","Tay người gõ"],0,"Khi gõ, mặt trống rung động và phát ra âm thanh."],
+['m',"Các loại nhạc cụ (nhạc cụ dây, nhạc cụ gõ, nhạc cụ hơi) được phân loại dựa vào:",["Cách làm nhạc cụ phát ra âm thanh.","Nguyên liệu làm nhạc cụ.","Nguồn gốc của nhạc cụ.","Người tạo ra nhạc cụ."],0,"Gảy dây, gõ hay thổi hơi là cách làm nhạc cụ phát ra âm thanh."],
+['m',"Gần nhà Nam có một xưởng rèn làm việc gần như suốt ngày đêm. Tiếng ồn từ xưởng có thể gây tác hại gì cho những người sống ở đó?",["Gây mất ngủ.","Ảnh hưởng đến năng suất lao động.","Ảnh hưởng đến khả năng trao đổi thông tin của con người.","Cả A, B, C."],3,"Tiếng ồn gây cả ba tác hại."],
+['m',"Tiếng ồn có thể gây:",["Mất ngủ, đau đầu, chóng mặt.","Ảnh hưởng tới năng suất, hiệu quả làm việc.","Ảnh hưởng đến việc trao đổi thông tin của con người.","Cả ba ý trên."],3,"Tiếng ồn gây cả ba ảnh hưởng."],
+['m',"Tại sao khi áp tai vào tường, ta có thể nghe được tiếng cười nói ở phòng bên cạnh, còn khi không áp tai vào tường lại không nghe được?",["Khi áp tai vào tường, âm truyền trực tiếp qua chất rắn là bức tường đến tai ta. Khi để tai tự do trong không khí, tường đóng vai trò vật cách âm nên ta khó nghe.","Khi áp tai vào tường, âm truyền trực tiếp qua chất khí đến tai ta. Khi để tai tự do trong không khí, tường đóng vai trò vật cách âm nên ta khó nghe.","Khi áp tai vào tường, âm truyền trực tiếp qua gỗ đến tai ta. Khi để tai tự do trong không khí, tai cách xa nguồn âm hơn nên ta khó nghe.","Khi áp tai vào tường, âm truyền trực tiếp qua chất lỏng đến tai ta. Khi để tai tự do trong không khí, tai gần nguồn âm nên nghe thấy âm thanh nhỏ hơn."],0,"Bức tường là chất rắn. Âm thanh truyền qua chất rắn tốt hơn qua không khí."],
+['m',"Nhà Phong nằm trên đoạn đường thường xuyên xảy ra ùn tắc giao thông, ngày nào cũng phải nghe tiếng còi xe rất khó chịu. Gia đình Phong có thể làm cách nào để giảm thiểu tình trạng trên?",["Xây tường cách âm.","Mở cửa để trao đổi không khí, giảm tiếng ồn.","Hát karaoke để không phải nghe tiếng còi xe nữa.","Không cho các phương tiện giao thông đi qua."],0,"Tường cách âm ngăn bớt tiếng ồn từ ngoài vào."],
+['m',"Những người khiếm thính gặp rất nhiều khó khăn trong sinh hoạt. Để vượt qua khó khăn đó, họ có thể:",["Học khẩu hình miệng.","Học ngôn ngữ kí hiệu.","Cố gắng nghe người khác nói gì.","Cả A và B."],3,"Người khiếm thính giao tiếp bằng khẩu hình miệng và ngôn ngữ kí hiệu."],
+['m',"Cho các phát biểu sau:<br>(1) Các quy định không gây tiếng ồn nơi công cộng chỉ áp dụng đối với các phương tiện, máy móc gây tiếng ồn lớn (như xe ô tô,…).<br>(2) Sử dụng các vật ngăn cách có thể làm giảm tiếng ồn.<br>(3) Tiếng ồn chỉ làm ta mất tập trung vào công việc chứ không làm ảnh hưởng tới sức khoẻ.<br>(4) Khi ở trong nhà mình thì có thể thoải mái hò hét, mở nhạc to.<br>(5) Xây dựng các nhà máy mới ở nơi xa các khu nhà ở có thể hạn chế ảnh hưởng của tiếng ồn.<br>Số phát biểu <u>không đúng</u> là:",["1","2","3","4"],2,"Các phát biểu (1), (3), (4) sai; (2) và (5) đúng."]]});
+KH.push({b:"Bài 11: Âm thanh trong cuộc sống – câu hỏi tự luận",i:[
+['o',"Nêu những lợi ích của âm thanh đối với con người.","Âm thanh giúp con người giao lưu văn hoá, văn nghệ; giúp học sinh nghe giáo viên giảng bài, lĩnh hội tri thức; giúp trao đổi tâm tư, tình cảm, chuyện trò với nhau; giúp nghe các tín hiệu đã quy định: tiếng trống trường, còi xe, tiếng kẻng, còi báo cháy, báo hiệu cấp cứu,…"],
+['o',"Người khiếm thính gặp khó khăn gì trong cuộc sống? Hãy đề xuất cách giúp họ vượt qua khó khăn này.","Họ khó khăn trong sinh hoạt, tiếp nhận thông tin; việc nghe giảng cũng rất khó, gây trở ngại trong học tập. Để vượt qua, họ có thể học khẩu hình miệng, ngôn ngữ kí hiệu, ngôn ngữ hình thể, học qua hình ảnh, sử dụng máy trợ thính,…"],
+['o',"Âm nhạc giúp ích gì cho em? Em biết những loại nhạc cụ nào?","Âm nhạc giúp em thư giãn, học ngôn ngữ, phát triển bản thân. Một số nhạc cụ: đàn ghi-ta, piano, kèn, trống, sáo,…"],
+['mt',"Nối nhạc cụ với bộ phận phát ra âm thanh:",["Đàn ghi-ta","Sáo","Trống","Đàn T'rưng"],["Dây đàn","Cột không khí trong sáo","Mặt trống","Ống đàn"],[0,1,2,3]],
+['mt',"Dựa trên cách làm phát ra âm thanh, xếp nhạc cụ vào nhóm phù hợp:",["Đàn tranh","Trống","Sáo","Đàn bầu","Đàn T'rưng","Kèn","Đàn vi-ô-lông","Đàn đá"],["Nhạc cụ dây","Nhạc cụ gõ","Nhạc cụ hơi"],[0,1,2,0,1,2,0,1]],
+['mt',"Nối nhạc cụ với cách làm phát ra âm thanh:",["Đàn tranh","Sáo trúc","Đàn T'rưng","Đàn bầu"],["Dùng móng bằng kim loại, đồi mồi hoặc sừng để gảy dây đàn","Thổi hơi và dùng tay bấm các nốt","Dùng 2 dùi bọc vải gõ lên các ống","Chơi bằng que hoặc miếng gảy để gảy dây đàn"],[0,1,2,3]],
+['o',"Khi phát ra âm thanh, bộ phận nào của các loại nhạc cụ dây, nhạc cụ gõ, nhạc cụ hơi rung động?","Nhạc cụ dây: dây đàn rung động. Nhạc cụ gõ: bề mặt bị gõ rung động. Nhạc cụ hơi: không khí trong ống rung động."],
+['o',"Con người đang chịu ảnh hưởng của những tiếng ồn gì?","Tiếng khoan, cắt, đập,… ở những công trình đang thi công; tiếng ồn từ xưởng cắt, cưa gỗ; tiếng ồn từ các phương tiện tham gia giao thông,…"],
+['o',"Hãy đề xuất một số biện pháp làm giảm tiếng ồn.","Không gây tiếng ồn ở nơi công cộng. Dùng các vật ngăn cách làm giảm tiếng ồn: nút bịt tai, cửa cách âm, tường vách cách âm. Đóng kín cửa sổ và cửa ra vào. Giảm bớt phương tiện cá nhân. Nghiên cứu vật liệu chống ồn để xây đường xá, tường cách âm,…"],
+['o',"Kể những tiếng ồn em thường nghe thấy ở trường và ở nhà.","Ở trường: tiếng học sinh nô đùa giờ ra chơi, tiếng xe cộ ngoài đường, tiếng ve kêu mùa hè,… Ở nhà: tiếng động cơ ô tô, xe máy, ti vi, loa đài, tiếng người nói, tiếng chó sủa,…"],
+['o',"Nêu tác hại của tiếng ồn đối với con người.","Gây mất ngủ, đau đầu, chóng mặt, tổn thương tai, gây khó chịu. Ảnh hưởng tới năng suất làm việc, trao đổi thông tin. Chịu tiếng ồn lâu dài sẽ ảnh hưởng tới thính lực."]]});
+KH.push({b:"Bài 9: Ánh sáng và sự truyền ánh sáng",i:[
+['k',"Dùng các từ: ánh sáng, đường thẳng, nhìn thấy, phía sau, phản chiếu để điền vào chỗ trống (mỗi từ có thể dùng nhiều lần):<br>Có vật phát ra (1) ___. Có những vật (2) ___ ánh sáng chiếu vào nó. Ánh sáng từ vật đến mắt giúp ta (3) ___ vật. Ánh sáng truyền trong không khí theo (4) ___. Khi được chiếu sáng, (5) ___ của vật cản (6) ___ có bóng của vật đó.",[["anh sang"],["phan chieu"],["nhin thay"],["duong thang"],["phia sau"],["anh sang"]],"(1) ánh sáng · (2) phản chiếu · (3) nhìn thấy · (4) đường thẳng · (5) phía sau · (6) ánh sáng"],
+['o',"Tìm 5 vật cho ánh sáng truyền qua và 5 vật không cho ánh sáng truyền qua.","Cho ánh sáng truyền qua (ví dụ): mặt kính đồng hồ, tấm kính trong, không khí, nước sạch, ly thuỷ tinh. Không cho ánh sáng truyền qua (ví dụ): tấm gỗ, bức tường, quyển sách, miếng sắt, rèm cửa dày."],
+['m',"Ta nhìn thấy các vật nhờ:",["Ánh sáng truyền từ không khí đến các vật.","Ánh sáng phản chiếu từ các vật đến mắt.","Ánh sáng phản chiếu từ mắt đến các vật.","Ánh sáng từ nước truyền vào mắt."],1,"Ánh sáng từ vật truyền đến mắt thì ta mới nhìn thấy vật."],
+['m',"Trong không khí, ánh sáng truyền đi theo đường nào?",["Đường chéo","Đường xiên","Đường cong","Đường thẳng"],3,"Ánh sáng truyền theo đường thẳng."],
+['mt',"Xếp các vật vào nhóm phù hợp (các đèn đều đã thắp sáng):",["Mặt Trời","Trái Đất","Mặt Trăng","Đèn điện","Đèn pin","Đèn dầu","Ngọn nến","Quyển sách","Ngôi nhà","Ô tô","Cái bàn"],["Vật phát sáng","Vật được chiếu sáng"],[0,1,1,0,0,0,0,1,1,1,1],"Mặt Trăng không tự phát sáng, nó được Mặt Trời chiếu sáng."],
+['m',"Vào buổi tối, vật nào sau đây là vật được chiếu sáng?",["Cái bàn.","Cây nến.","Đèn điện.","Con đom đóm."],0,"Cây nến, đèn điện, đom đóm tự phát sáng. Cái bàn chỉ được chiếu sáng."],
+['m',"Phát biểu nào sau đây là đúng khi nói về sự truyền ánh sáng?",["Trong không khí ánh sáng ưu tiên truyền qua đường cong.","Ánh sáng không truyền qua không khí.","Trong không khí ánh sáng truyền theo đường thẳng.","Ánh sáng chỉ truyền qua môi trường nước."],2,"Ánh sáng truyền theo đường thẳng."],
+['m',"Vật có bóng khi:",["Đó là vật cản sáng.","Đó là vật cho ánh sáng truyền qua.","Đó là vật phát sáng.","Cả B và C."],0,"Vật cản ánh sáng mới tạo ra bóng phía sau nó."],
+['m',"Vật <u>không</u> cho ánh sáng truyền qua là:",["Ly thuỷ tinh.","Nước sạch.","Không khí.","Miếng sắt."],3,"Miếng sắt cản ánh sáng; ba vật còn lại cho ánh sáng truyền qua."],
+['m',"Trong các vật sau, vật nào <u>không</u> cho ánh sáng truyền qua?",["Mặt kính đồng hồ.","Kính ở bể cá.","Rèm cửa.","Kính cận."],2,"Rèm cửa cản ánh sáng."],
+['m',"Mẹ Phong hay dùng tay để làm bóng có hình con vật phản chiếu lên tường, và bóng có thể to hoặc nhỏ. Phát biểu nào sau đây giải thích đúng?",["Bóng to dần lên nếu tay để xa tường. Ngược lại, bóng sẽ nhỏ đi nếu tay ở gần tường.","Bóng của các con vật càng to khi tay để gần tường. Ngược lại, bóng sẽ nhỏ đi nếu tay ở xa tường.","Bóng lớn dần khi tay ở gần vật phát sáng và nhỏ dần nếu tay ở xa vật phát sáng.","Cả A và C."],3,"Tay xa tường cũng là tay gần đèn, nên bóng to ra; A và C cùng đúng."],
+['m',"Khi nhìn một vật qua ống nhựa bị uốn cong, ta không nhìn được vật là do:",["Ánh sáng không truyền qua ống làm bằng nhựa.","Ánh sáng truyền theo đường thẳng. Khi dùng ống nhựa bị uốn cong, không có ánh sáng phản chiếu từ vật vào mắt nên ta không nhìn thấy vật.","Ánh sáng chỉ truyền qua các vật làm bằng giấy.","Ánh sáng chưa đủ mạnh nên không thể thấy vật."],1,"Ánh sáng đi thẳng nên không đi theo ống cong vào mắt được."],
+['o',"Kể tên một số vật phát sáng và vật được chiếu sáng.","Vật phát sáng: Mặt Trời (vật phát sáng tự nhiên); con người tạo ra ngọn đuốc, đèn dầu, cây nến, đèn điện,… Vật được chiếu sáng: nhà, cây cối, phương tiện giao thông, Mặt Trăng, tàu hoả, bàn ghế, tủ, con người, con vật,…"],
+['o',"Khi nào mắt ta nhìn thấy vật?","Khi ánh sáng truyền từ vật phát sáng đến các vật và phản chiếu từ các vật đến mắt ta."],
+['o',"Một người đứng bên đường nhìn thấy ô tô vào ban ngày. Vì sao người đó nhìn thấy ô tô? Ban đêm cần điều kiện gì để nhìn thấy ô tô?","Vì ánh sáng mặt trời chiếu tới ô tô và ô tô phản chiếu ánh sáng tới mắt người đó. Ban đêm cần có ánh sáng từ bóng đèn điện, ánh trăng hoặc ô tô bật đèn."],
+['o',"Kích thước bóng của vật phụ thuộc vào yếu tố nào?","Bóng của vật thay đổi kích thước khi vị trí của vật hoặc của vật phát sáng thay đổi."],
+['o',"Thông gió bằng thuỷ tinh của đèn, mặt kính đồng hồ, thành bể cá, mặt kính bức tranh cho ánh sáng truyền qua. Vì sao không làm các bộ phận đó bằng vật cản sáng?","Vì ánh sáng từ ngọn đèn cần truyền ra ngoài; ánh sáng từ bên ngoài cần chiếu tới mặt đồng hồ, cá, bức tranh và ánh sáng phản chiếu từ các vật này cần truyền ra ngoài tới mắt để ta nhìn thấy chúng."],
+['o',"Vì sao khi ánh sáng mặt trời chiếu sau lưng thì em thấy bóng của mình đổ về phía trước mặt?","Vì em là vật cản ánh sáng mặt trời, nên bóng đổ về phía ngược với Mặt Trời, tức phía trước mặt."],
+['o',"Vì sao có những ngày trời đang nắng bỗng tối sầm, sau ít phút lại thấy nắng?","Vì có đám mây che, cản ánh sáng mặt trời chiếu xuống mặt đất."],
+['o',"Vì sao buổi tối em không nhìn thấy mọi vật trong phòng khi tắt đèn đi?","Vì không có ánh sáng chiếu tới các vật, nên không có ánh sáng từ vật truyền đến mắt."],
+['o',"Vì sao từ sáng đến trưa em thấy chiều dài bóng cột cờ ở sân trường thay đổi?","Vì Mặt Trời di chuyển làm hướng ánh sáng chiếu tới cột cờ thay đổi."],
+['o',"Nhà bạn Minh quay về hướng Nam. Buổi sáng mùa hè, bóng của ngôi nhà đổ về hướng nào? Vì sao?","Bóng đổ về hướng tây. Vì buổi sáng Mặt Trời mọc ở phía đông, chiếu thẳng vào mặt bên phía đông của ngôi nhà, nên bóng đổ về phía còn lại là phía tây."]]});
+KH.push({b:"Bài 4: Không khí có ở đâu? Tính chất và thành phần của không khí",i:[
+['tf',"Viết Đ trước câu đúng, S trước câu sai:",[["Không khí chỉ có trong mọi chỗ rỗng bên trong vật.",0],["Không khí có xung quanh mọi vật và mọi chỗ rỗng bên trong vật.",1],["Tính chất giống nhau của không khí và nước là: trong suốt, không màu, không mùi, không vị, không có hình dạng nhất định.",1],["Không khí có thể bị nén lại hoặc dãn ra, còn nước thì không có tính chất này.",1],["Không khí chỉ gồm các khí: ni-tơ, ô-xi và các-bô-níc.",0]]],
+['k',"Dùng các từ: nén lại, không khí, dãn ra để điền vào chỗ trống (mỗi từ có thể dùng nhiều lần):<br>a. Khi dùng ngón tay ấn ruột bơm tiêm vào sâu trong vỏ bơm tiêm, (1) ___ bị (2) ___. Sau đó thả tay ra, không khí lại (3) ___, đẩy ruột bơm tiêm lên trên. Thí nghiệm chứng tỏ không khí có thể bị nén lại hoặc dãn ra.<br>b. Bạn Nam ấn ruột bơm xuống để đẩy (4) ___ vào bên trong lốp xe, làm lốp căng lên. Bạn Nam đã áp dụng tính chất (5) ___ của không khí.",[["khong khi"],["nen lai"],["dan ra"],["khong khi"],["nen lai","nen lai va dan ra","nen lai hoac dan ra","dan ra"]],"(1) không khí · (2) nén lại · (3) dãn ra · (4) không khí · (5) nén lại (và dãn ra)"],
+['m',"Khoanh vào ý <u>không đúng</u> khi nói về tính chất của không khí:",["Không khí không màu, không mùi, không vị.","Không khí có thể bị nén lại hoặc giãn ra.","Không khí trong suốt và có hình dạng nhất định.","Không khí có hình dạng của vật chứa nó."],2,"Không khí không có hình dạng nhất định, nó có hình dạng của vật chứa nó."],
+['m',"Khí nào chiếm lượng lớn nhất trong không khí?",["Khí ni-tơ","Khí ô-xi","Khí các-bô-níc","Hơi nước"],0,"Khí ni-tơ chiếm phần lớn nhất (khoảng 78%) trong không khí."],
+['m',"Ngoài các khí như oxygen, nitrogen, trong không khí còn có:",["Hơi nước","Khói bụi","Rác thải","Cả A và B"],3,"Không khí còn có hơi nước, khói, bụi,…"],
+['o',"Ngoài thức ăn và nước uống, con người cần không khí để duy trì sự sống. Vậy không khí có ở đâu?","Xung quanh mọi vật và mọi chỗ rỗng bên trong vật đều có không khí."],
+['o',"Không khí có những tính chất gì?","Không khí trong suốt, không màu, không mùi, không vị. Không khí không có hình dạng nhất định mà có hình dạng của vật chứa nó. Không khí có thể bị nén lại hoặc dãn ra."],
+['o',"Để lốp xe căng lên em cần kéo ruột bơm lên hay ấn ruột bơm xuống? Em đã áp dụng tính chất nào của không khí?","Ấn ruột bơm xuống để lốp xe căng lên. Áp dụng tính chất không khí có thể bị nén lại hoặc dãn ra."],
+['o',"Tại sao trong không khí em ngửi thấy các mùi thơm hay mùi khó chịu?","Mùi thơm (nước hoa, hoa, thức ăn chín,…) hay mùi khó chịu (rác thải, trứng ung,…) không phải là mùi của không khí mà là mùi của các chất khác lẫn trong không khí."],
+['o',"Không khí gồm những thành phần nào?","Khí ni-tơ (chiếm nhiều nhất), khí ô-xi, khí các-bô-níc. Ngoài ra không khí còn chứa hơi nước, bụi,…"],
+['o',"Vì sao cho đá vào cốc thì thành ngoài cốc xuất hiện những giọt nước nhỏ li ti?","Trong không khí có hơi nước; khi gặp lạnh (nước đá), hơi nước ngưng tụ lại tạo thành những giọt nước nhỏ li ti bám ở thành cốc."],
+['o',"Vì sao khi miết ngón tay trên một bàn để lâu ngày không lau chùi thì trên ngón tay bị bám những vết bụi bẩn?","Vì trong không khí có chứa bụi. Các hạt bụi lắng xuống và bám trên mặt bàn; khi miết tay, bụi bám vào ngón tay."],
+['o',"Làm cho phao bơi căng phồng khi sử dụng và làm nó xẹp đi khi không dùng đến như thế nào?","Không khí có thể bị nén lại hoặc dãn ra, nên muốn phao căng phồng chỉ cần bơm khí vào, muốn phao xẹp xuống chỉ cần xả khí trong phao ra."],
+['o',"Giải thích vì sao cốc kem có nhiều giọt nước li ti bám phía ngoài khi để vài phút trong không khí.","Vì trong không khí có hơi nước, khi hơi nước gặp lạnh (cốc kem) sẽ ngưng tụ tạo thành những giọt nước li ti bám phía ngoài."]]});
+KH.push({b:"Bài 2: Sự chuyển thể của nước và vòng tuần hoàn của nước trong tự nhiên",i:[
+['m',"Sự chuyển từ thể lỏng sang thể khí được gọi là hiện tượng:",["Đông đặc.","Bay hơi.","Nóng chảy.","Ngưng tụ."],1,"Lỏng → khí là bay hơi."],
+['m',"Hiện tượng đông đặc là sự chuyển thể của nước:",["Từ lỏng sang khí.","Từ rắn sang lỏng.","Từ khí sang lỏng.","Từ lỏng sang rắn."],3,"Đông đặc: lỏng → rắn (nước thành đá)."],
+['mt',"Quan sát và cho biết sự chuyển thể xảy ra trong mỗi trường hợp:",["Băng tan","Nước đóng băng","Sương đọng trên lá","Phơi quần áo cho khô"],["Sự nóng chảy","Sự đông đặc","Sự ngưng tụ","Sự bay hơi"],[0,1,2,3]],
+
+['m',"Hình ảnh viên đá trong cốc sau một thời gian chuyển thành nước mô tả hiện tượng nào?",["Ngưng tụ.","Bay hơi.","Đông đặc.","Nóng chảy."],3,"Nước đá (rắn) chuyển sang nước (lỏng) là nóng chảy."],
+['k',"Điền các từ: đám mây đen, bay hơi, ngưng tụ<br>a. Hơi nước trong không khí lạnh dần, (1) ___ thành những giọt nước nhỏ li ti và hợp thành những đám mây trắng.<br>b. Mặt Trời làm nước ở trên mặt đất, sông, hồ, biển nóng lên và (2) ___ vào không khí.<br>c. Mưa được tạo ra từ các hạt nước lớn trong (3) ___ rơi xuống.",[["ngung tu"],["bay hoi"],["dam may den","may den"]],"(1) ngưng tụ · (2) bay hơi · (3) đám mây đen"],
+['m',"Sự chuyển thể nào dưới đây <u>không</u> diễn ra ở vòng tuần hoàn của nước trong tự nhiên (theo sơ đồ trong bài)?",["Thể lỏng → thể khí.","Thể rắn → thể lỏng.","Thể khí → thể lỏng."],1,"Vòng tuần hoàn của nước gồm bay hơi (lỏng → khí) và ngưng tụ (khí → lỏng) rồi mưa rơi xuống."],
+['m',"Hơi nước sẽ trở thành những hạt nước nhỏ nhờ hiện tượng nào?",["Ngưng tụ.","Bay hơi.","Đông đặc.","Nóng chảy."],0,"Hơi nước gặp lạnh ngưng tụ thành hạt nước nhỏ."],
+['m',"Máy sấy tóc làm tóc khô nhanh hơn vì sao?",["Vì máy sấy tóc đẩy nhanh quá trình bay hơi.","Vì máy sấy tóc đẩy nhanh quá trình ngưng tụ.","Vì máy sấy tóc đẩy nhanh quá trình đông đặc.","Vì máy sấy tóc đẩy nhanh quá trình nóng chảy."],0,"Hơi nóng làm nước trên tóc bay hơi nhanh hơn."],
+['m',"Giải thích vì sao vào sáng sớm mùa đông thường có sương mù, làm hạn chế tầm nhìn?",["Do không khí bị ô nhiễm.","Do hơi nước trong không khí gặp lạnh, ngưng tụ thành những giọt nước li ti.","Do thời tiết lạnh, nước trong không khí không bay hơi được.","Do độ ẩm cao, sinh ra nhiều hơi nước."],1,"Sương mù là hơi nước ngưng tụ thành giọt nước li ti lơ lửng."],
+['m',"Quá trình nước ở thể lỏng chuyển sang thể khí gọi là:",["Sự ngưng tụ.","Sự bay hơi.","Sự đông đặc.","Sự nóng chảy."],1,"Lỏng → khí: bay hơi."],
+['m',"Quá trình nước ở thể hơi chuyển sang thể lỏng gọi là:",["Sự ngưng tụ.","Sự bay hơi.","Sự đông đặc.","Sự nóng chảy."],0,"Hơi → lỏng: ngưng tụ."],
+['m',"Quá trình nước ở thể lỏng chuyển sang thể rắn gọi là:",["Sự ngưng tụ.","Sự bay hơi.","Sự đông đặc.","Sự nóng chảy."],2,"Lỏng → rắn: đông đặc."],
+['m',"Nước đọng trên nắp vung khi nấu ăn là hiện tượng:",["Ngưng tụ.","Bay hơi.","Đông đặc.","Nóng chảy."],0,"Hơi nước bốc lên gặp nắp vung nguội hơn nên ngưng tụ thành giọt nước."],
+['m',"Hiện tượng nào sau đây <u>không phải</u> sự ngưng tụ?",["Sự tạo thành hơi nước.","Sương đọng trên lá cây.","Sự tạo thành sương mù.","Sự tạo thành mây."],0,"Tạo thành hơi nước là sự bay hơi."],
+['sq',"Sắp xếp các bước theo thứ tự đúng để hoàn chỉnh vòng tuần hoàn của nước:",["Nước ở mặt đất, biển, sông, hồ,… chuyển thể thành hơi nước bay lên cao do sức nóng của ánh sáng mặt trời.","Hơi nước ngưng tụ thành những hạt nước nhỏ và tạo thành mây.","Các hạt nước nhỏ hợp thành những hạt nước lớn hơn, nặng hơn và rơi xuống tạo thành mưa.","Nước mưa rơi xuống, cung cấp nước cho mặt đất, biển, sông, hồ,…"]]]});
+KH.push({b:"Bài 2: Sự chuyển thể của nước – câu hỏi tự luận",i:[
+['o',"Khi lau bảng bằng khăn ẩm, chỉ một lát sau bảng khô. Vậy nước ở bảng đã đi đâu?","Bảng khô vì nước ở bảng đã bay hơi vào không khí."],
+['o',"Rót nước nóng vào cốc, úp đĩa lên khoảng một phút rồi nhấc đĩa lên. Hiện tượng gì xảy ra? Chỉ ra sự chuyển thể của nước.","Rót nước nóng vào cốc thấy có hơi nước thoát ra: nước chuyển từ thể lỏng sang thể khí. Nhấc đĩa lên thấy có nước đọng trên đĩa: hơi nước chuyển từ thể khí sang thể lỏng (ngưng tụ)."],
+['m',"Nước có thể tồn tại ở những thể nào?",["Chỉ ở thể lỏng.","Thể lỏng và thể khí.","Thể rắn và thể lỏng.","Thể rắn, thể lỏng và thể khí."],3,"Nước tồn tại ở cả ba thể: rắn (nước đá), lỏng (nước), khí (hơi nước)."],
+['o',"Mây được hình thành như thế nào?","Mặt Trời làm nước ở mặt đất, sông, hồ, biển,… nóng lên và bay hơi vào không khí. Hơi nước trong không khí lạnh dần, ngưng tụ thành những giọt nước nhỏ li ti và hợp thành những đám mây trắng. Những giọt nước nhỏ tiếp tục ngưng tụ thành giọt lớn hơn, tạo thành đám mây đen."],
+['o',"Nước mưa từ đâu ra?","Những giọt nước lớn trong đám mây đen rơi xuống thành mưa."],
+['o',"Sự chuyển thể nào của nước diễn ra trong tự nhiên? Sự chuyển thể đó có lặp đi lặp lại không?","Mặt Trời làm nước nóng lên và bay hơi, hơi nước gặp lạnh ngưng tụ và rơi xuống thành mưa. Sự chuyển thể đó cứ lặp đi lặp lại tạo thành vòng tuần hoàn của nước trong tự nhiên."],
+['o',"Vì sao “vòng tuần hoàn của nước trong tự nhiên” quan trọng đối với chúng ta?","Vì nó rất quan trọng với đời sống con người và sinh vật trên Trái Đất: cung cấp nguồn nước cho tưới tiêu và sinh hoạt, các hoạt động thuỷ điện, thuỷ lợi; làm cho không khí trong lành hơn,…"],
+['o',"Vì sao trong quá trình sản xuất muối ăn, người dân phơi nước biển dưới ánh mặt trời lại thu được các hạt muối?","Nước biển chứa nhiều muối và nước. Khi phơi dưới nắng, nước bị bay hơi hết và người dân thu được các hạt muối còn lại."],
+['o',"Nêu một số ví dụ làm cho nước chuyển từ thể này sang thể khác để sử dụng trong cuộc sống hằng ngày.","Nước đông đặc thành đá để giải khát trong những ngày nắng nóng; nước bay hơi được dùng để xông hơi giúp cải thiện sức khoẻ,…"]]});
+
+LS.push({b:"Bài 12: Thăng Long – Hà Nội",i:[
+['m',"Nhà nước đầu tiên ra đời có tên là gì?",["Âu Lạc","Văn Lang","Đại Ngu","Đại Cồ Việt"],1,"Văn Lang là nhà nước đầu tiên của nước ta."],
+['m',"Thời nhà Lý, nhà vua nào đặt tên kinh đô là Thăng Long?",["Lý Thái Tổ","Lý Huệ Tông","Lý Nhân Tông","Lý Thánh Tông"],0,"Năm 1010, Lý Thái Tổ dời đô ra Đại La và đổi tên thành Thăng Long."],
+['m',"Ý nghĩa của tên gọi Thăng Long thời Lý là gì?",["Thanh bình, thịnh vượng.","Trường tồn, yên vui.","Rồng bay lên.","Rồng phượng về chầu."],2,"Thăng Long nghĩa là “rồng bay lên”."],
+['m',"Bác Hồ đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình vào thời gian nào?",["2/9/1944","2/9/1945","2/9/1946","2/9/1947"],1,"Ngày 2/9/1945 – ngày Quốc khánh của nước ta."],
+['m',"Yếu tố nào dưới đây <u>không phải</u> lợi thế của thành Đại La?",["Muôn vật phong phú, tốt tươi.","Đất rộng, bằng phẳng, màu mỡ.","Dân không khổ vì ngập lụt.","Có thể phòng thủ nhờ địa hình đồi núi."],3,"Đại La nằm giữa vùng đồng bằng rộng, bằng phẳng, không phải vùng đồi núi. Dân không khổ vì ngập lụt là một lợi thế được nêu trong Chiếu dời đô."],
+['tf',"Ghi Đ vào câu đúng, S vào câu sai:",[["Lý Thái Tổ dời đô từ Hoa Lư ra Đại La.",1],["Lý Thánh Tông đổi tên Đại La thành Thăng Long.",0],["Lý Thái Tổ đổi tên Đại La thành Hà Nội.",0],["Năm 2010, Hà Nội kỉ niệm 1000 năm Lý Thái Tổ dời đô ra Thăng Long.",1]]],
+['k',"Điền các từ “Thăng Long, Hoa Lư, Hậu Lê, kinh đô”: Năm 1010, vua Lý Thái Tổ dời đô từ (1) ___ (Ninh Bình) về thành Đại La (Hà Nội) và đổi tên là (2) ___. Từ đó, nơi đây là (3) ___ của các triều đại Lý, Trần, (4) ___. Ngày nay, Hà Nội là Thủ đô của nước Cộng hoà xã hội chủ nghĩa Việt Nam.",[["hoa lu"],["thang long"],["kinh do"],["hau le"]],"(1) Hoa Lư · (2) Thăng Long · (3) kinh đô · (4) Hậu Lê"],
+['mt',"Nối mốc thời gian với tên gọi của Thăng Long – Hà Nội:",["Năm 1010","Năm 1397","Năm 1408","Năm 1428","Năm 1831"],["Thăng Long","Đông Đô","Đông Quan","Đông Kinh","Hà Nội"],[0,1,2,3,4]],
+['o',"Kể tên những tỉnh tiếp giáp với Hà Nội.","Thái Nguyên, Phú Thọ, Bắc Ninh, Hưng Yên và Ninh Bình."],
+['o',"Kể một số sự kiện lịch sử quan trọng diễn ra tại Hà Nội.","Cuộc chiến đấu chống Pháp bảo vệ thành Hà Nội dưới sự lãnh đạo của Hoàng Diệu; Bác Hồ đọc bản Tuyên ngôn Độc lập; trận “Điện Biên Phủ trên không”."],
+['mt',"Nối mốc thời gian với sự kiện lịch sử tiêu biểu của Thăng Long – Hà Nội:",["Năm 1882","Ngày 2/9/1945","Cuối tháng 12/1972"],["Quân và dân chiến đấu bảo vệ thành Hà Nội dưới sự lãnh đạo của Tổng đốc Hoàng Diệu","Bác Hồ đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình khai sinh ra nước Việt Nam Dân chủ Cộng hoà","Quân và dân Hà Nội chiến đấu chống chiến tranh phá hoại của Mỹ"],[0,1,2]],
+['o',"Tại sao nói Hà Nội là trung tâm chính trị, kinh tế, văn hoá, giáo dục của đất nước?","Chính trị: Hà Nội là thủ đô, nơi đặt trụ sở làm việc của các cơ quan Trung ương. Kinh tế: có nhiều nhà máy, khu công nghệ cao, trung tâm thương mại, ngân hàng,… Văn hoá, giáo dục: tập trung nhiều trường đại học, viện nghiên cứu, bảo tàng, thư viện hàng đầu cả nước; có nhiều di tích lịch sử – văn hoá nhất cả nước."],
+['o',"Nêu một số đặc điểm tự nhiên nổi bật của khu vực thành Đại La – Thăng Long.","Ở giữa khu vực trời đất; chính giữa nam bắc đông tây. Thế rồng cuộn, hổ ngồi; tiện nghi núi sông sau trước. Mặt đất rộng, bằng phẳng; thế đất cao. Muôn vật tốt tươi, phồn thịnh."]]});
+LS.push({b:"Bài 9: Dân cư và hoạt động sản xuất ở vùng Đồng bằng Bắc Bộ",i:[
+['o',"Hãy kể tên một số dân tộc ở vùng Đồng bằng Bắc Bộ.","Dân cư chủ yếu là người Kinh và một số dân tộc như Mường, Sán Dìu,…"],
+['o',"Nhận xét sự phân bố dân cư của vùng Đồng bằng Bắc Bộ.","Đây là vùng có dân cư tập trung đông đúc nhất cả nước. Dân cư phân bố không đều giữa các tỉnh: Hà Nội có mật độ cao nhất, trên 1 500 người/km²; Hải Phòng, Hưng Yên từ 1 000 đến 1 500 người/km²; Quảng Ninh, Bắc Ninh, Ninh Bình dưới 1 000 người/km²."],
+['m',"Tỉnh, thành phố nào có mật độ dân số cao nhất vùng Đồng bằng Bắc Bộ (trên 1 500 người/km²)?",["Quảng Ninh","Ninh Bình","Hà Nội","Bắc Ninh"],2,"Hà Nội có mật độ dân số cao nhất vùng, trên 1 500 người/km²."],
+['o',"Vì sao vùng Đồng bằng Bắc Bộ có dân cư tập trung đông đúc nhất cả nước?","Do điều kiện tự nhiên thuận lợi cho sinh sống, giao thông và sản xuất: địa hình bằng phẳng; nguồn nước dồi dào; đất đai màu mỡ; vị trí thuận lợi cho giao lưu, sinh hoạt."],
+['o',"Hãy cho biết những điều kiện thuận lợi để phát triển hoạt động trồng lúa nước ở vùng Đồng bằng Bắc Bộ.","Đất đai màu mỡ; nguồn nước dồi dào; người dân giàu kinh nghiệm sản xuất."],
+['sq',"Sắp xếp đúng thứ tự một số công việc khi trồng lúa nước:",["Làm đất","Cấy lúa","Chăm sóc lúa","Thu hoạch lúa"]],
+['o',"Kể tên một số nghề thủ công truyền thống ở vùng Đồng bằng Bắc Bộ.","Làm gốm, đúc đồng, thêu ren, chạm bạc, làm nón, dệt lụa,…"],
+['o',"Mô tả một nghề thủ công truyền thống ở vùng Đồng bằng Bắc Bộ (chọn gốm sứ hoặc đúc đồng).","Gốm, sứ: sản phẩm tạo nên từ đất sét, trải qua tạo mẫu đất, làm khuôn, phơi sấy, nung và tráng men. Đúc đồng: thợ phải có tay nghề cao, nấu chảy đồng rồi rót vào khuôn; khi nguội, sản phẩm được sửa nguội, đánh bóng để thành đồ thờ cúng, chuông, tượng hoặc đồ mỹ nghệ."],
+['o',"Mô tả hệ thống đê sông Hồng.","Là hệ thống đê lớn nhất nước ta, dài hơn 1 000 km. Đê được đắp bằng đất thành những đường cao, to dọc hai bên bờ sông. Ngày nay, phần lớn mặt đê đã được trải nhựa hoặc bê tông và nâng cấp kiên cố hơn."],
+['m',"Hệ thống đê sông Hồng dài khoảng bao nhiêu?",["Hơn 100 km","Hơn 500 km","Hơn 1 000 km","Hơn 5 000 km"],2,"Đê sông Hồng là hệ thống đê lớn nhất nước ta, dài hơn 1 000 km."],
+['o',"Nêu vai trò của hệ thống đê ở vùng Đồng bằng Bắc Bộ.","Hệ thống đê giúp người dân ngăn lũ lụt và có thể trồng lúa nhiều vụ trong năm."],
+['mt',"Chọn ý ở cột A sao cho phù hợp với ý ở cột B để tạo thành thông tin hoàn chỉnh:",["Người dân ở vùng Đồng bằng Bắc Bộ chủ yếu là","Dân cư tập trung đông đúc ở vùng Đồng bằng Bắc Bộ do","Đồng bằng Bắc Bộ là","Vùng Đồng bằng Bắc Bộ có nhiều nghề thủ công truyền thống như","Hệ thống đê giúp vùng Đồng bằng Bắc Bộ"],["dân tộc Kinh.","điều kiện tự nhiên thuận lợi cho sinh sống và sản xuất.","vùng trồng lúa lớn thứ hai cả nước.","chạm bạc, đúc đồng, dệt lụa, làm gốm,…","hạn chế ngập lụt và có thể trồng lúa nhiều vụ trong năm."],[0,1,2,3,4]]]});
+LS.push({b:"Bài 6: Một số nét văn hoá ở vùng Trung du và miền núi phía Bắc",i:[
+['o',"Kể tên một số lễ hội tiêu biểu ở vùng Trung du và miền núi phía Bắc.","Lễ hội Gầu Tào, lễ hội Lồng Tồng,… nhằm cầu cho mọi người một năm khoẻ mạnh, nhiều may mắn, mùa màng bội thu. Ngoài ra còn có lễ hội Đền Hùng (Phú Thọ), lễ hội Hoa ban (Điện Biên),…"],
+['mt',"Nối lễ hội với nội dung phù hợp:",["Lễ hội Gầu Tào","Lễ hội Lồng Tồng (hội Xuống Đồng)","Lễ hội Đền Hùng","Lễ hội Hoa ban"],["Của người Mông, tổ chức đầu năm; có múa khèn, ném pao, đi thăng bằng, đẩy gậy","Của người Tày, Nùng, tổ chức trên cánh đồng; cày ruộng là nghi thức quan trọng; có tung còn, kéo co","Ở tỉnh Phú Thọ","Ở tỉnh Điện Biên"],[0,1,2,3]],
+['o',"Giới thiệu nét cơ bản của Hát Then, múa Xoè Thái.","Hát Then là loại hình diễn xướng âm nhạc dân gian của các dân tộc Tày, Nùng, Thái, thường tổ chức vào các dịp lễ quan trọng, thể hiện mong muốn may mắn, cuộc sống tốt lành. Xoè Thái là loại hình múa truyền thống đặc sắc của người Thái, biểu diễn trong dịp lễ tết, ngày vui của gia đình, dòng họ, bản mường; chứa đựng ước mơ, khát vọng và niềm tự hào của người Thái."],
+['o',"Em hãy mô tả cảnh chợ phiên ở vùng Trung du và miền núi phía Bắc.","Họp vào những ngày nhất định. Hàng hoá phần lớn là sản phẩm của người dân địa phương, nhiều nhất là hàng thổ cẩm, công cụ sản xuất. Có món ăn đặc trưng như thắng cố, cơm lam. Là nơi giao lưu, gặp gỡ sau những giờ lao động vất vả, nơi kết bạn của nam nữ thanh niên."],
+['m',"Chợ phiên Bắc Hà nổi tiếng ở vùng Tây Bắc họp vào ngày nào?",["Thứ Hai hằng tuần","Thứ Bảy hằng tuần","Chủ nhật hằng tuần","Mỗi ngày"],2,"Chợ phiên Bắc Hà họp vào Chủ nhật hằng tuần, là chợ lớn ở vùng cao."],
+['o',"So sánh phiên chợ vùng Trung du và miền núi phía Bắc với chợ nơi em sống.","Phiên chợ vùng núi: hàng hoá chủ yếu bày dưới đất; chủ yếu là sản phẩm của người dân địa phương; họp theo phiên (ngày cố định); rất đông người địa phương và vùng lân cận. Chợ nơi em sống (ví dụ): bày trên sạp, trong cửa hàng; hàng hoá từ địa phương và nhiều nơi khác chuyển đến; họp mỗi ngày từ sáng đến tối."],
+
+['mt',"Sơ đồ nét văn hoá nổi bật ở vùng Trung du và miền núi phía Bắc. Nối mỗi nét văn hoá với nội dung phù hợp:",["Chợ phiên","Lễ hội","Hát múa dân gian"],["Họp vào ngày nhất định, bán sản vật địa phương, nơi giao lưu của mọi người","Lễ hội Lồng Tồng, lễ hội Gầu Tào","Múa xoè của đồng bào Thái, hát Then của đồng bào Tày, Nùng, Thái"],[0,1,2]]]});
+LS.push({b:"Bài 4: Thiên nhiên vùng Trung du và miền núi phía Bắc",i:[
+['m',"Đỉnh núi Phan-xi-păng cao bao nhiêu mét?",["2 143 m","3 143 m","3 413 m","1 343 m"],1,"Phan-xi-păng cao 3 143 m, thuộc dãy Hoàng Liên Sơn ở vùng Tây Bắc."],
+['m',"Đỉnh Phan-xi-păng thuộc dãy núi nào?",["Trường Sơn","Hoàng Liên Sơn","Con Voi","Bạch Mã"],1,"Hoàng Liên Sơn là dãy núi cao và đồ sộ nhất nước ta."],
+['o',"Xác định vị trí của vùng Trung du và miền núi phía Bắc.","Là vùng lãnh thổ nằm ở phía bắc của đất nước Việt Nam."],
+['mt',"Vùng Trung du và miền núi phía Bắc giáp với:",["Phía Bắc","Phía Tây","Phía Nam","Phía Đông"],["Trung Quốc","Lào","Đồng bằng Bắc Bộ và vùng Bắc Trung Bộ","Vịnh Bắc Bộ"],[0,1,2,3]],
+['o',"Nêu đặc điểm địa hình vùng Trung du và miền núi phía Bắc.","Địa hình chủ yếu là đồi núi. Có nhiều dãy núi lớn, trong đó Hoàng Liên Sơn là dãy núi cao và đồ sộ nhất nước ta. Còn có một số cao nguyên và vùng đồi thấp. Các đồi có đỉnh tròn, sườn thoải, nằm ở nơi chuyển tiếp giữa vùng núi và đồng bằng, gọi là vùng trung du."],
+['o',"Nêu đặc điểm nổi bật của khí hậu vùng Trung du và miền núi phía Bắc.","Khí hậu nhiệt đới ẩm gió mùa với mùa đông lạnh nhất cả nước. Ở các vùng núi cao nhiệt độ hạ thấp, vào các tháng mùa đông đôi khi có tuyết rơi."],
+['m',"Vùng có mùa đông lạnh nhất cả nước là:",["Đồng bằng Bắc Bộ","Trung du và miền núi phía Bắc","Tây Nguyên","Nam Bộ"],1,"Trung du và miền núi phía Bắc có mùa đông lạnh nhất cả nước, núi cao đôi khi có tuyết rơi."],
+['o',"Nêu đặc điểm sông ngòi của vùng Trung du và miền núi phía Bắc.","Có nhiều sông lớn như sông Hồng, sông Đà, sông Chảy, sông Lô, sông Gâm,… Các sông đều có nhiều thác ghềnh, có khả năng phát triển thuỷ điện."],
+['o',"Kể tên một số khoáng sản chính ở vùng Trung du và miền núi phía Bắc.","Than đá, sắt, man-gan, ti-tan, vàng, đồng, thiếc, a-pa-tít, đá vôi,…"],
+['o',"Điều kiện tự nhiên có ảnh hưởng như thế nào đối với đời sống và sản xuất ở vùng Trung du và miền núi phía Bắc?","Thuận lợi: phát triển công nghiệp khai thác và chế biến khoáng sản, thuỷ điện; trồng và chế biến cây công nghiệp, cây ăn quả, dược liệu; phát triển du lịch. Khó khăn: địa hình bị chia cắt, nhiều thiên tai (lũ quét, sạt lở đất, sương muối, rét đậm, rét hại,…)."],
+
+['o',"Kể tên một số thiên tai thường xảy ra ở vùng Trung du và miền núi phía Bắc.","Lũ quét, sạt lở đất, sương muối, rét đậm, rét hại,…"],
+['m',"Thiên tai nào <u>không</u> thường xảy ra ở vùng Trung du và miền núi phía Bắc?",["Lũ quét","Sạt lở đất","Sương muối","Sóng thần"],3,"Vùng núi thường có lũ quét, sạt lở đất, sương muối, rét đậm, rét hại. Sóng thần xảy ra ở biển."],
+['o',"Nêu một số biện pháp góp phần bảo vệ thiên nhiên và phòng, chống thiên tai ở vùng Trung du và miền núi phía Bắc.","Trồng rừng và bảo vệ rừng; xây dựng các công trình thuỷ lợi; di chuyển người dân khỏi nơi có nguy cơ xảy ra thiên tai; sử dụng tiết kiệm, hiệu quả tài nguyên thiên nhiên; giáo dục ý thức bảo vệ tài nguyên và phòng, chống thiên tai."],
+['o',"Nếu đi du lịch ở thị xã Sa Pa, em sẽ chọn đi vào mùa nào trong năm? Vì sao?","Cuối mùa xuân và mùa hè (khoảng tháng 3 đến tháng 7 dương lịch) vì thời tiết ở Sa Pa tương đối ôn hoà: ban ngày nắng ấm, ban đêm se lạnh; đây cũng là lúc các thung lũng hoa mơ, mận, đỗ quyên,… khoe sắc."]]});
+
+// Công nghệ. m: trắc nghiệm; tf: đúng/sai; k: điền chỗ trống; mt: nối; o: tự luận
+CN.push(
+['m',"Khoanh vào đáp án <u>sai</u>: Dụng cụ để trồng hoa, cây cảnh là:",["Chậu trồng cây.","Găng tay làm vườn.","Kéo cắt cành.","Xô."],3,"Chậu, găng tay, kéo cắt cành đều là dụng cụ trồng hoa. Xô không nằm trong nhóm dụng cụ được học.",7],
+['m',"Trong các loài cây sau, loài cây nào có lợi ích làm sạch không khí?",["Hoa đào","Hoa mai","Cây hoa dâm bụt","Cây nha đam"],3,"Nha đam (lô hội) là cây giúp làm sạch không khí.",8],
+['m',"Đâu <u>không phải</u> là lợi ích của cây hoa cúc?",["Trang trí cảnh quan","Làm sạch không khí","Làm thuốc","Làm thức uống"],1,"Hoa cúc dùng để trang trí, làm thuốc và pha trà (thức uống).",9],
+['m',"Đâu <u>không phải</u> tên một loại giá thể dùng để trồng cây?",["Xơ dừa","Than đá","Mùn cưa","Trấu hun"],1,"Xơ dừa, mùn cưa, trấu hun là giá thể. Than đá là nhiên liệu, không dùng trồng cây.",10],
+['k',"Điền từ (màu sắc, kích thước, kiểu dáng, lỗ): Chậu trồng hoa, cây cảnh có thể được làm từ gốm, sứ, nhựa, xi măng,... Dưới đáy chậu có (1) ___ thoát nước. Chậu có nhiều (2) ___, (3) ___, (4) ___ khác nhau để chúng ta lựa chọn.",[["lo"],["kich thuoc","mau sac","kieu dang"],["kich thuoc","mau sac","kieu dang"],["kich thuoc","mau sac","kieu dang"]],"(1) lỗ; (2), (3), (4): kích thước, màu sắc, kiểu dáng (thứ tự nào cũng được).",11,[1,2,3]],
+['m',"Hoa, cây cảnh được dùng để ___ nhà ở, trường học, nơi làm việc, khu vui chơi, đường phố, mang lại không gian xanh mát, nhiều màu sắc, hương thơm cho con người, giúp con người gần gũi với thiên nhiên.",["trang trí","xây dựng","góp phần","lựa chọn"],0,"Hoa, cây cảnh dùng để trang trí.",12],
+['m',"Khi sử dụng dụng cụ trồng hoa, cây cảnh cần đúng cách và đảm bảo ___ lao động. Sau khi sử dụng cần ___ và cất dọn.",["an toàn, rửa","hoạt động, vệ sinh","an toàn, vệ sinh","hoạt động, dọn rửa"],2,"Đảm bảo an toàn lao động; dùng xong phải vệ sinh và cất dọn.",13],
+['m',"Loài hoa nào dưới đây <u>không thể</u> làm nguyên liệu sản xuất nước hoa?",["Hoa hồng","Hoa lưu ly","Hoa oải hương","Hoa chuối"],3,"Hoa hồng, oải hương có mùi thơm dùng làm nước hoa. Hoa chuối dùng làm thức ăn.",14],
+['tf',"Đúng ghi Đ, sai ghi S: Đặc điểm của chậu trồng hoa, cây cảnh",[["Có thể được làm từ gốm, sứ, nhựa, xi măng.",1],["Chậu có nhiều kích thước khác nhau.",1],["Chậu chỉ có một kiểu dáng nhất định.",0],["Dưới đáy chậu có lỗ thoát nước.",1]],15],
+['tf',"Đúng ghi Đ, sai ghi S:",[["Tặng hoa trong các dịp lễ, tết để thể hiện sự chúc mừng hoặc bày tỏ tình cảm với người được tặng.",1],["Một số loài hoa, cây cảnh có thể làm thuốc chữa bệnh.",1],["Hoạt động trồng và chăm sóc hoa, cây cảnh làm con người trở nên buồn chán.",0],["Không cần thiết phải trồng, chăm sóc hoa, cây cảnh.",0]],16],
+['mt',"Nối tên của hoa, cây cảnh ở cột A với lợi ích ở cột B cho phù hợp:",["Hoa mười giờ","Hoa hồng","Cây lưỡi hổ"],["Làm sạch không khí","Trang trí cảnh quan","Làm nước hoa"],[1,2,0],17],
+['k',"a) Nhiều loại hoa, cây cảnh có khả năng hấp thụ ___ mang lại cho chúng ta bầu không khí trong lành, tươi mát.<br>b) Khi cây quang hợp sẽ lấy khí ___ và tạo ra khí ___ cung cấp cho hoạt động hô hấp của con người và động vật.",[["khi doc","khoi bui","bui","khoi bui khi doc","bui ban","chat doc"],["cac bo nic","cacbonic","carbon dioxide","co2","cac-bo-nic"],["o xi","oxi","oxy","o2","o-xi"]],"a) khí độc, khói bụi · b) các-bô-níc; ô-xi.",18],
+['mt',"Nối vật liệu, dụng cụ trồng hoa hoặc giá thể trồng hoa với nhóm phù hợp:",["Chậu trồng hoa","Trấu hun","Bình tưới cây","Mùn cưa"],["Vật liệu và dụng cụ trồng hoa","Giá thể trồng hoa"],[0,1,0,1],19]
+);
+CN.push(
+['m',"Phát biểu nào <u>sai</u> về lợi ích của hoa, cây cảnh đối với đời sống?",["Giúp con người thể hiện tình cảm.","Cung cấp nguyên liệu cho sản xuất nước hoa.","Cung cấp lương thực cho con người.","Làm thuốc."],2,"Hoa, cây cảnh không cung cấp lương thực (gạo, ngô, khoai…).",1],
+['m',"Hoa, cây cảnh <u>không</u> được trang trí ở nơi nào sau đây?",["Phòng khách","Ruộng lúa","Công viên","Trường học"],1,"Ruộng lúa là nơi trồng lương thực, không dùng để trang trí hoa, cây cảnh.",2],
+['m',"Khoanh vào đáp án <u>sai</u>: Dụng cụ để trồng hoa, cây cảnh là:",["Chậu trồng cây.","Găng tay y tế.","Kéo cắt cành.","Găng tay làm vườn."],1,"Trồng hoa dùng găng tay làm vườn, không phải găng tay y tế.",3],
+['m',"Dụng cụ để trồng hoa, cây cảnh trong chậu gồm?",["Xẻng nhỏ, găng tay làm vườn, bình tưới cây.","Xẻng to, găng tay làm vườn, bình tưới cây.","Xẻng nhỏ, găng tay làm vườn.","Xẻng nhỏ, bình tưới cây."],0,"Cần đủ 3 dụng cụ: xẻng nhỏ, găng tay làm vườn, bình tưới cây.",4],
+['m',"Giá thể trồng hoa, cây cảnh có thể được làm từ?",["Trấu hun.","Đất.","Nước.","Cơm."],0,"Giá thể làm từ trấu hun, xơ dừa, mùn cưa, than bùn…",5],
+['m',"Trồng hoa, cây cảnh trong chậu gồm mấy bước?",["2 bước.","3 bước.","4 bước.","5 bước."],3,"Có 5 bước: chuẩn bị → lót lỗ thoát nước → cho giá thể → đặt cây, lấp gốc → tưới nước.",6]
+);
+const CNO=[
+{b:"Bài 3: Vật liệu và dụng cụ trồng hoa, cây cảnh",i:[
+['o',"Kể tên các loại giá thể trồng hoa, cây cảnh.","Giá thể xơ dừa, giá thể trấu hun, giá thể mùn cưa, giá thể than bùn, giá thể hỗn hợp."],
+['mt',"Nối tên dụng cụ với cách sử dụng:",["Xẻng nhỏ","Bình tưới cây","Kéo cắt tỉa cây cảnh","Kìm bấm cành cây","Cào đất"],["Trộn, xúc đất, đào lỗ, trồng cây, xới đất","Đổ nước vào bình rồi tưới/xịt lên cây","Tỉa tán lá để tạo hình, cắt tỉa hàng rào cây, cắt cỏ","Cắt cành lớn, cành chết, cành khô, bấm ngọn","San phẳng mặt đất sau khi xới, làm sạch cỏ, rác, lá khô"],[0,1,2,3,4]]]},
+{b:"Bài 4: Gieo hạt hoa, cây cảnh trong chậu",i:[
+['sq',"Sắp xếp đúng thứ tự các bước gieo hạt hoa, cây cảnh trong chậu:",["Chuẩn bị vật liệu, vật dụng và dụng cụ gieo hạt.","Cho giá thể vào chậu đến khi giá thể cách miệng chậu từ 2 cm đến 5 cm.","Gieo hạt giống đã được xử lí vào chậu, sau đó lấp giá thể kín hạt.","Tưới nhẹ nước (dạng phun sương) lên bề mặt giá thể, mỗi ngày 1–2 lần vào sáng sớm hoặc chiều mát."]],
+['o',"Kể tên các vật liệu, vật dụng, dụng cụ cần thiết để gieo hạt hoa, cây cảnh trong chậu.","Chậu cây, giá thể, hạt (hoặc cây), bình tưới nước, xẻng, găng tay làm vườn."],
+['o',"Em hãy mô tả các bước gieo trồng một loại hoa, cây cảnh mà em biết.","Ví dụ trồng hoa mười giờ: Bước 1: Chuẩn bị 10 cây con hoa mười giờ, chậu, giá thể hỗn hợp, kéo cắt cành, xẻng nhỏ, găng tay, bình tưới. Bước 2: Cho giá thể vào chậu đến khi cách miệng chậu khoảng 2–5 cm. Bước 3: Trồng cây hoa mười giờ vào chậu. Bước 4: Tưới nước."]]},
+{b:"Bài 5: Trồng hoa, cây cảnh trong chậu",i:[
+['sq',"Sắp xếp đúng thứ tự các bước trồng hoa, cây cảnh trong chậu:",["Chuẩn bị vật liệu, vật dụng và dụng cụ.","Đặt một tấm lưới nhỏ hoặc viên sỏi lớn hơn lỗ thoát nước lên lỗ thoát nước ở đáy chậu.","Cho một lượng giá thể vừa đủ vào chậu.","Đặt cây đứng thẳng giữa chậu, thêm giá thể đến khi lấp kín gốc và rễ, ấn nhẹ quanh gốc cho chắc.","Tưới nhẹ nước quanh gốc cây."]],
+['o',"Hãy kể tên các vật liệu, vật dụng và dụng cụ cần thiết để trồng hoa, cây cảnh trong chậu.","Găng tay làm vườn, xẻng nhỏ, chậu, cây giống, bình tưới nước, giá thể."],
+['o',"Sau khi trồng hoa, cây cảnh trong chậu cần chú ý vấn đề gì?","Đảm bảo an toàn lao động và vệ sinh môi trường trong quá trình trồng. Thu dọn dụng cụ và vệ sinh sạch sẽ sau khi trồng hoa, cây cảnh."]]}
+];
+CNO[0].i.unshift(
+['o',"Loại chậu nào phù hợp để kẹp ở lan can, loại chậu nào phù hợp trồng cây để ở bàn, loại chậu nào phù hợp trồng cây để treo?","Để ở bàn: chậu nhỏ, dễ đặt trên mặt bàn, không chiếm nhiều diện tích. Kẹp ở lan can: chậu có lỗ khoét ở giữa, gắn được vào thành lan can. Để treo: chậu có móc treo."],
+['mt',"Nối loại chậu với đặc điểm (chất liệu – độ nặng – màu sắc):",["Chậu bằng nhựa","Chậu bằng gốm, sứ","Chậu bằng xi măng"],["Nhẹ, nhiều màu sắc","Nặng, nhiều màu sắc","Nặng, màu ghi, xám"],[0,1,2]]);
+CNO.unshift(
+{b:"Bài 1: Lợi ích của hoa, cây cảnh đối với đời sống",i:[
+['o',"Hãy cho biết hoa, cây cảnh được dùng để trang trí ở những nơi nào?","Nhà ở, trường học, công viên, đường phố, văn phòng, nơi làm việc, khu vui chơi,…"],
+['o',"Hãy chia sẻ ý tưởng dùng hoa, cây cảnh để trang trí căn phòng hoặc ngôi nhà em đang ở.","Ví dụ: trồng hoa, cây cảnh vào chai hoặc lọ và treo chúng bằng dây trên tường."],
+['o',"Kể tên một số loại hoa, cây cảnh có khả năng làm sạch không khí mà em biết.","Cây kim tiền, cây ngọc ngân, cây nha đam, cây lan ý, cây lưỡi hổ, cây vạn niên thanh."],
+['o',"Lợi ích của việc trồng hoa, cây cảnh đối với đời sống?","Mang lại không gian xanh mát, nhiều màu sắc, hương thơm cho con người. Nhiều loại hoa, cây cảnh có khả năng hấp thụ một số loại khí có mùi hôi và khí độc, mang lại bầu không khí trong lành."],
+['o',"Hãy đề xuất ý tưởng trồng một loại hoa, cây cảnh có khả năng làm sạch không khí trong khuôn viên trường học của em.","Ví dụ: cây kim tiền trồng trong bồn hoa của trường giúp thanh lọc không khí."],
+['o',"Khi quang hợp, cây sẽ lấy khí gì và tạo ra khí gì?","Cây lấy khí các-bô-níc (carbon dioxide, CO₂) từ không khí và tạo ra khí ô-xi (oxygen) cung cấp cho hoạt động hô hấp của con người và động vật."]]},
+{b:"Bài 2: Một số loại hoa, cây cảnh phổ biến",i:[
+['o',"Hãy giới thiệu với các bạn một loại hoa hồng mà em biết.","Hoa hồng là loài hoa đẹp, nở quanh năm, có hình dáng và hương thơm nổi bật, được trồng ở hầu hết các nước trên thế giới. Ngoài trang trí, hoa hồng còn là biểu tượng của tình yêu và là nguyên liệu làm nước hoa, trà,…"],
+['o',"Nêu đặc điểm của cây hoa hồng.","Lá màu xanh, mép lá có hình răng cưa. Hoa có nhiều màu sắc (đỏ, vàng, hồng, trắng,…), mọc đơn lẻ hoặc thành chùm. Thân cây có gai."],
+['mt',"Nối loài hoa với đặc điểm:",["Hoa đào","Hoa mai","Hoa sen"],["Trồng phổ biến ở miền Bắc, hoa màu đỏ, trắng hoặc hồng nhạt, nở vào mùa xuân","Trồng phổ biến ở miền Nam, hoa màu vàng hoặc trắng, nở vào mùa xuân","Sống dưới nước (đầm, ao, hồ), nở vào mùa hè, nhị màu vàng"],[0,1,2]],
+['o',"Hãy giới thiệu một số loại hoa thường được trưng bày trong dịp Tết Nguyên đán của Việt Nam.","Vào dịp Tết Nguyên đán, trang trí nhà bằng cây hoặc cành đào (miền Bắc), mai (miền Nam) là nét đẹp văn hoá, làm không gian ngày Tết ấm cúng, tươi vui, tượng trưng cho may mắn, hạnh phúc."],
+['o',"Câu ca dao “Trong đầm gì đẹp bằng sen / Lá xanh, bông trắng lại chen nhị vàng…” mô tả những bộ phận nào của cây hoa sen?","Lá sen, bông sen, nhị sen."],
+['o',"Hoa sen thường được trồng ở đâu và nở vào mùa nào trong năm?","Cây hoa sen sống dưới nước, được trồng trong đầm, ao, hồ; hoa nở vào mùa hè. Cánh hoa thường màu hồng, trắng, vàng; nhị hoa màu vàng."],
+['o',"Lợi ích của hoa sen đối với đời sống?","Ngoài làm cảnh, hạt sen, ngó sen dùng chế biến món ăn; lá sen và tâm sen dùng làm thuốc chữa bệnh."],
+['o',"Làm thế nào để nhận ra các loại cây cảnh?","Nhận ra các loại cây cảnh nhờ các đặc điểm đặc trưng về thân, lá hoặc hoa của chúng."]]}
+);
+
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const strip=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9°]+/g,' ').trim();
+const L='ABCDE';
+
+/* ---------- Chuẩn hoá dữ liệu ---------- */
+function N(it){
+ const t=it[0];
+ if(t==='m')return{t,q:it[1],o:it[2],a:it[3],e:typeof it[4]==='string'?it[4]:''};
+ if(t==='tf')return{t,q:it[1],rows:it[2]};
+ if(t==='k'){const set=it.slice(4).find(Array.isArray)||null;return{t,q:it[1],ans:it[2],e:it[3]||'',set}}
+ if(t==='mt')return{t,q:it[1],L:it[2],R:it[3],a:it[4],e:typeof it[5]==='string'?it[5]:'',ord:shuffle(it[3].map((_,i)=>i))};
+ if(t==='sq')return{t,q:it[1],steps:it[2],ord:(()=>{let o=shuffle(it[2].map((_,i)=>i));if(o.every((v,i)=>v===i))o.reverse();return o})()};
+ if(t==='o')return{t,q:it[1],ans:it[2]};
+ if(t==='tx')return{t,q:it[1],s:it[2],ans:it[3]};
+ return null;
+}
+function NE(it){ // Tiếng Anh
+ const t=it[0];
+ if(t==='m')return{t,q:it[1],o:it[2],a:it[3],e:it[4]||''};
+ if(t==='o'){const s=it[1],end=(s.match(/[.?!]$/)||[''])[0],tk=s.slice(0,s.length-end.length).split(' ');let o=shuffle(tk.map((_,i)=>i));if(o.every((v,i)=>v===i))o.reverse();return{t:'ord',s,end,tk,ord:o}}
+ if(t==='f')return{t,w:it[1],s:it[2]};
+ if(t==='b')return{t:'k',q:it[1],ans:[it[2]],en:1};
+}
+const auto=it=>it.t!=='o';
+const bn=s=>+((s.match(/Bài (\d+)/)||[])[1]||0);
+
+/* Tin học */
+const TIN={id:'tin',name:'Tin học',color:'#1e6fd9',sec:[]};
+for(let b=1;b<B.length;b++)TIN.sec.push({t:'Bài '+b+': '+B[b],i:Q.filter(q=>q[0]===b).map(q=>({t:'m',q:q[1],o:q[2],a:q[3],e:q[4]}))});
+TIN.sec.push({t:'Điền khuyết – Trả lời ngắn',i:[
+ N(['k',"Các thiết bị như chuột, bàn phím, màn hình, máy in, loa là những ví dụ về (1) ___; trò chơi, phần mềm trình chiếu là những ví dụ về (2) ___.",[["phan cung"],["phan mem"]],"(1) phần cứng · (2) phần mềm"]),
+ N(['o',"Em hãy kể ba tác hại khi cố tình xem thông tin trên trang web không phù hợp với lứa tuổi.","1. Có suy nghĩ lệch lạc, học theo điều xấu.\n2. Có thể bị lừa đảo, dụ dỗ, bắt nạt.\n3. Lãng phí thời gian, ảnh hưởng đến học tập và sức khoẻ."]),
+ N(['k',"Em cần tìm hiểu về Thành nhà Hồ (Thanh Hoá). Em sẽ chọn từ khoá nào? ___",[["thanh nha ho"]],"Từ khoá: Thành nhà Hồ (có thể thêm Thanh Hoá)."]),
+ N(['sq',"Sắp xếp các bước tìm kiếm thông tin về Thành nhà Hồ trên Internet:",["Xác định từ khoá: Thành nhà Hồ","Truy cập máy tìm kiếm (ví dụ google.com)","Gõ từ khoá vào ô tìm kiếm, nhấn Enter","Nháy chuột vào siêu liên kết phù hợp để đọc thông tin"]]),
+ N(['k',"Khi muốn tệp và thư mục tồn tại ở cả thư mục cũ và thư mục mới, em sử dụng thao tác (1) ___; khi muốn chúng chỉ còn ở thư mục mới, em sử dụng thao tác (2) ___.",[["sao chep","copy","copy to"],["di chuyen","move","move to"]],"(1) sao chép (Copy to) · (2) di chuyển (Move to)"]),
+ N(['tx',"Em hãy viết cách gõ câu “Học đi đôi với hành” theo kiểu Telex.","học đi đôi với hành","Hocj ddi ddooi vowis hanhf"])]});
+TIN.extra=['Bàn phím','Luyện gõ Telex','Thực hành'];
+
+/* Tiếng Anh */
+const ENS={id:'en',name:'Tiếng Anh',color:'#ff6b57',sec:[]};
+ENU.sort((a,b)=>a.u-b.u).forEach(u=>{
+ const all=ENU.flatMap(x=>x.v.map(v=>v[1]));
+ ENS.sec.push({t:'Unit '+u.u+': '+u.t+' – Từ vựng',i:u.v.map(([w,m])=>{const pool=shuffle([...new Set((u.v.length>=4?u.v.map(v=>v[1]):all).filter(x=>x!==m))]).slice(0,3),o=shuffle([m,...pool]);return{t:'m',q:'“'+w+'” nghĩa là gì?',o,a:o.indexOf(m),e:w+' = '+m}})});
+});
+EN.sort((a,b)=>a.n-b.n).forEach(x=>ENS.sec.push({t:'Exercise '+x.n+': '+x.t,note:x.note,i:x.i.map(NE)}));
+ENS.extra=['Từ vựng & ngữ pháp'];
+
+/* Khoa học, Lịch sử & Địa lí, Công nghệ */
+const sorted=a=>[...a].sort((x,y)=>bn(x.b)-bn(y.b));
+const KHS={id:'kh',name:'Khoa học',color:'#22a861',sec:sorted(KH).map(x=>({t:x.b,i:x.i.map(N)}))};
+const LSS={id:'ls',name:'Lịch sử & Địa lí',color:'#e8912d',sec:sorted(LS).map(x=>({t:x.b,i:x.i.map(N)}))};
+const numIdx={m:5,k:4,tf:3,mt:5};
+const cnv=[...CN].sort((a,b)=>a[numIdx[a[0]]]-b[numIdx[b[0]]]);
+const CNS={id:'cn',name:'Công nghệ',color:'#0f9d8a',sec:[...CNO.map(x=>({t:x.b,i:x.i.map(N)})),{t:'Bài tập vận dụng (Câu 1 – 19)',i:cnv.map(N)}]};
+const SUBJ=[TIN,ENS,KHS,LSS,CNS];
+const ICONS={
+ tin:'<svg class="ic" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3" fill="#fff"/><rect x="10" y="13" width="28" height="16" fill="#1e6fd9" opacity=".35"/><path d="M18 39h12M24 33v6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+ en:'<svg class="ic" viewBox="0 0 48 48"><path d="M6 10h24a4 4 0 014 4v12a4 4 0 01-4 4H18l-8 7v-7H6a4 4 0 01-4-4V14a4 4 0 014-4z" fill="#fff"/><text x="18" y="25" text-anchor="middle" font-family="Arial" font-weight="800" font-size="12" fill="#ff6b57">ABC</text><circle cx="38" cy="34" r="8" fill="#fff" opacity=".7"/></svg>',
+ kh:'<svg class="ic" viewBox="0 0 48 48"><path d="M19 6h10M21 6v13L10 38a3 3 0 002.6 4.5h22.8A3 3 0 0038 38L27 19V6" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M14 32h20l4 7H10z" fill="#fff"/></svg>',
+ ls:'<svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 6c-7 6-7 30 0 36M24 6c7 6 7 30 0 36M7 18h34M7 30h34" stroke="#fff" stroke-width="3" fill="none"/></svg>',
+ cn:'<svg class="ic" viewBox="0 0 48 48"><path d="M14 30h20l-3 13H17z" fill="#fff"/><path d="M24 30V18" stroke="#fff" stroke-width="3"/><path d="M24 20c-8 0-12-6-12-12 8 0 12 5 12 12zM24 18c0-7 5-12 12-12 0 7-5 12-12 12z" fill="#fff"/></svg>'};
+
+/* ---------- Ngọc tri thức ---------- */
+const starsOf=(sc,n)=>{const r=sc/n;return r>=.9?3:r>=.7?2:r>=.5?1:0};
+let gid=0;
+function gem(c,lv,sz){ // lv: 0 trống, 1-2 ngọc, 3 ngọc sáng
+ const id='g'+(gid++),w=sz||28;
+ if(!lv)return `<svg class="gem empty" width="${w}" height="${w}" viewBox="0 0 40 40" aria-label="Chưa có ngọc"><path d="M12 6h16l8 10-16 20L4 16z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3" stroke-linejoin="round"/></svg>`;
+ return `<svg class="gem" width="${w}" height="${w}" viewBox="0 0 40 40" aria-label="${lv===3?'Ngọc sáng':'Ngọc'}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${lv===3?'<circle cx="20" cy="20" r="19" fill="#ffc93c" opacity=".35"/>':''}<path d="M12 6h16l8 10-16 20L4 16z" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 16h32M12 6l4 10 4-10 4 10 4-10M16 16l4 20 4-20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 6h16l8 10H4z" fill="url(#${id})"/>${lv===3?'<path d="M33 3l1.2 3 3 1.2-3 1.2L33 11.4l-1.2-3-3-1.2 3-1.2zM6 26l.9 2 2 .9-2 .9L6 32l-.9-2.2-2-.9 2-.9z" fill="#ffc93c"/>':''}</svg>`;
+}
+function points(bb){bb=bb||best;let p=0;SUBJ.forEach(s=>{const b=bb[s.id]||{};s.sec.forEach((x,k)=>{if(b[k]!=null)p+=starsOf(b[k],x.i.length)*10})});return p}
+function dcard(){const p=points(),l=lvOf(p),nx=LV[l+1];
+ $('#dcard').innerHTML=`<div class="dcard">${dragon(l,170)}<div><div class="lvl">Cấp ${l+1}/5</div><h3>${LV[l][1]}</h3><p style="margin:4px 0">${LV[l][2]}</p>${nx?`<div class="bar"><i style="width:${(p-LV[l][0])/(nx[0]-LV[l][0])*100}%"></i></div><small style="font-weight:700;color:var(--mut)">Còn ${nx[0]-p} điểm nữa để lên “${nx[1]}”</small>`:'<p style="font-weight:800;color:var(--ok)">Rồng đã đạt cấp cao nhất. Tuyệt vời!</p>'}<div class="dsteps">${LV.map((x,i)=>`<span class="${i<=l?'on':''}">${x[0]} điểm</span>`).join('')}</div></div></div>`;
+ if(U&&U.lv==null){U.lv=l;saveU()}
+}
+function collection(){
+ dcard();
+ let pts=0,cnt=0;
+ $('#gcol').innerHTML=SUBJ.map(s=>{const b=best[s.id]||{};let got=0;
+  const g=s.sec.map((x,k)=>{const lv=b[k]!=null?starsOf(b[k],x.i.length):0;if(lv){got++;pts+=lv*10}return gem(s.color,lv,26)}).join('');cnt+=got;
+  return `<div class="grow"><div><b style="color:${s.color}">${s.name}</b><small>${got}/${s.sec.length} viên ngọc</small></div><div class="gems">${g}</div></div>`}).join('');
+ $('#ptsN').textContent=pts+' điểm';$('#ptsG').textContent=cnt+' viên ngọc';
+ $('#lg1').innerHTML=gem('#999',0,20)+' Chưa có';$('#lg2').innerHTML=gem('#1e6fd9',1,20)+' 1–2 sao: 10–20 điểm';$('#lg3').innerHTML=gem('#1e6fd9',3,20)+' 3 sao: ngọc sáng, 30 điểm';
+}
+
+/* ---------- Rồng con ---------- */
+const LV=[[0,'Trứng rồng','Làm bài đạt sao để trứng nở nhé!'],[30,'Rồng con mới nở','Rồng con vừa chui ra khỏi vỏ!'],[200,'Rồng nhí','Rồng nhí đã biết đi và mọc cánh nhỏ.'],[600,'Rồng thiếu niên','Cánh to hơn, sừng dài hơn, sắp bay được rồi!'],[1200,'Rồng thần bay lượn','Rồng đã bay lên mây, giữ viên ngọc tri thức!']];
+const lvOf=p=>LV.reduce((l,x,i)=>p>=x[0]?i:l,0);
+function dragon(l,w){
+ const C='#21a89a',D='#167a70',B='#ffd56b',H='#f2a93b';
+ const eyes=`<circle cx="86" cy="64" r="10" fill="#fff"/><circle cx="114" cy="64" r="10" fill="#fff"/><circle cx="88" cy="66" r="6" fill="#1b2433"/><circle cx="116" cy="66" r="6" fill="#1b2433"/><circle cx="90" cy="63" r="2.2" fill="#fff"/><circle cx="118" cy="63" r="2.2" fill="#fff"/>`;
+ const head=`<path d="M78 40q-6-16 4-24 0 12 6 18zM122 40q6-16-4-24 0 12-6 18z" fill="${H}"/><path d="M88 34l4-12 6 10 4-12 4 12 6-10 2 12" fill="${B}" stroke="${H}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="100" cy="66" rx="38" ry="32" fill="${C}"/><ellipse cx="100" cy="84" rx="24" ry="14" fill="#5fd0c3"/><circle cx="92" cy="82" r="2.5" fill="${D}"/><circle cx="108" cy="82" r="2.5" fill="${D}"/><path d="M92 90q8 6 16 0" fill="none" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/><circle cx="72" cy="78" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="128" cy="78" r="6" fill="#ff8fa3" opacity=".7"/>${eyes}`;
+ const body=(wing)=>`${wing?`<path d="M62 112q-${30+wing}-${20+wing}-${44+wing}-${6+wing/2} ${16} 6 ${10+wing/3} ${22+wing/3} ${18} -6 ${8} ${16} 26 22z" fill="#7fe0d4" stroke="${D}" stroke-width="2"/><path d="M138 112q${30+wing}-${20+wing} ${44+wing}-${6+wing/2} -16 6 -${10+wing/3} ${22+wing/3} -18 -6 -8 16 -26 22z" fill="#7fe0d4" stroke="${D}" stroke-width="2"/>`:''}<path d="M138 150q34 4 40-18 4-12-8-14 6 14-10 20-14 4-26-2z" fill="${C}"/><path d="M170 118l8-6-2 10z" fill="${H}"/><ellipse cx="100" cy="138" rx="42" ry="44" fill="${C}"/><ellipse cx="100" cy="146" rx="26" ry="32" fill="${B}"/><path d="M80 134h40M78 148h44M82 162h36" stroke="${H}" stroke-width="2.5"/><ellipse cx="78" cy="178" rx="14" ry="9" fill="${D}"/><ellipse cx="122" cy="178" rx="14" ry="9" fill="${D}"/><path d="M66 128q-10 10-2 20" stroke="${D}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M134 128q10 10 2 20" stroke="${D}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+ let s='';
+ if(l===0)s=`<g class="wob"><ellipse cx="100" cy="112" rx="58" ry="74" fill="#fff4d6" stroke="${H}" stroke-width="3"/><circle cx="78" cy="88" r="10" fill="#7fe0d4"/><circle cx="118" cy="70" r="7" fill="#7fe0d4"/><circle cx="122" cy="130" r="12" fill="#7fe0d4"/><circle cx="82" cy="146" r="8" fill="#7fe0d4"/><circle cx="102" cy="108" r="5" fill="#7fe0d4"/></g>`;
+ if(l===1)s=`<g class="bob"><g transform="translate(0 44)">${head}</g></g><path d="M40 128l14-12 12 14 14-14 12 14 16-14 12 14 14-14 12 14 14-12v32q0 40-60 40t-60-40z" fill="#fff4d6" stroke="${H}" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="160" r="8" fill="#7fe0d4"/><circle cx="124" cy="150" r="10" fill="#7fe0d4"/>`;
+ if(l===2)s=`<g class="bob">${body(0)}<path d="M70 110q-16-10-18 4 10 0 18 6zM130 110q16-10 18 4-10 0-18 6z" fill="#7fe0d4" stroke="${D}" stroke-width="2"/>${head}</g>`;
+ if(l===3)s=`<g class="bob">${body(14)}${head}</g>`;
+ if(l===4)s=`<g class="fly"><g transform="translate(100 96) scale(.86) translate(-100 -110)">${body(30)}${head}</g></g><g transform="translate(150 28) scale(1.1)"><circle cx="20" cy="20" r="19" fill="#ffc93c" opacity=".35"/><path d="M12 6h16l8 10-16 20L4 16z" fill="#ff6b57" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 16h32M12 6l4 10 4-10 4 10 4-10M16 16l4 20 4-20" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/></g><g fill="#fff" stroke="#cfe3f5" stroke-width="2"><path d="M14 186q0-14 16-12 4-12 18-8 12-6 18 6 14 0 12 14z"/><path d="M136 190q0-12 14-10 6-10 18-4 14-2 14 14z"/></g>`;
+ return `<svg class="drg" width="${w}" height="${w}" viewBox="0 0 200 210" role="img" aria-label="${LV[l][1]}">${s}</svg>`;
+}
+
+/* ---------- Trang chủ ---------- */
+let best={},U=null,UL=store('on4-users')||{list:[],cur:null};
+const saveUL=()=>store('on4-users',UL);
+function loadU(id){U=store('on4-u-'+id)||{best:{},lv:null,log:[]};U.log=U.log||[];best=U.best=U.best||{};UL.cur=id;saveUL()}
+function saveU(){if(UL.cur)store('on4-u-'+UL.cur,U)}
+const curName=()=>(UL.list.find(u=>u.id===UL.cur)||{}).name||'';
+const total=s=>s.sec.reduce((n,x)=>n+x.i.length,0);
+function home(){
+ collection();if(U){honor();mine()}
+ $('#subs').innerHTML=SUBJ.map(s=>{const b=best[s.id]||{},done=s.sec.reduce((n,x,k)=>n+(b[k]||0),0);
+  return `<button class="sub" data-s="${s.id}" style="background:${s.color}">${ICONS[s.id]}<b>${s.name}</b><small>${s.sec.length} phần · ${total(s)} câu</small><span class="bar"><i style="width:${done/total(s)*100}%"></i></span></button>`}).join('');
+}
+let S=null,st=null;
+function openSubj(id){
+ S=SUBJ.find(s=>s.id===id);document.documentElement.style.setProperty('--c',S.color);
+ $('#home').hidden=true;$('#gband').hidden=true;$('#subj').hidden=false;$('#sname').textContent=S.name;
+ $('#stabs').innerHTML=['Luyện tập',...(S.extra||[])].map((t,i)=>`<button class="tab" role="tab" data-t="${i}" aria-selected="${i===0}">${t}</button>`).join('');
+ st=null;showTab(0);scrollTo(0,0);
+}
+function showTab(i){
+ $$('#stabs .tab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===i));
+ $('#pLuyen').hidden=i!==0;$('#pExtra').hidden=i===0;
+ if(i===0){if(!st)lessons()}else extra(S.extra[i-1]);
+}
+function lessons(){
+ $('#pick').hidden=false;$('#quizbox').hidden=true;
+ const b=best[S.id]||{};
+ $('#lessons').innerHTML=S.sec.map((x,k)=>{const m=x.t.match(/^(Bài \d+|Unit \d+|Exercise \d+)[:–]?\s*(.*)$/);
+  const lv=b[k]!=null?starsOf(b[k],x.i.length):0;
+  return `<button class="les" data-k="${k}"><span class="gm">${gem(S.color,lv,30)}</span><span class="num">${m?m[1]:'Phần '+(k+1)}</span><b>${esc(m?m[2]:x.t)}</b><small>${x.i.length} câu${b[k]!=null?` · Tốt nhất: ${b[k]}/${x.i.length}`:''}</small><span class="bar"><i style="width:${(b[k]||0)/x.i.length*100}%"></i></span></button>`}).join('');
+}
+function back(){st=null;$('#subj').hidden=true;$('#home').hidden=false;$('#gband').hidden=false;document.documentElement.style.setProperty('--c','#1e6fd9');home();scrollTo(0,0)}
+
+/* ---------- Làm bài ---------- */
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const fixed=o=>o.some(x=>/^(Cả |Không có cốc)|trên\.?$/i.test(String(x).replace(/<[^>]+>/g,'').trim()))||o.every(x=>/^\d+$/.test(x));
+const nonId=n=>{let o=shuffle([...Array(n).keys()]);if(n>1&&o.every((v,i)=>v===i))o.reverse();return o};
+function prep(it){
+ if(it.t==='m'&&!fixed(it.o)){const p=shuffle(it.o.map((_,i)=>i));return{...it,o:p.map(i=>it.o[i]),a:p.indexOf(it.a)}}
+ if(it.t==='mt')return{...it,ord:shuffle(it.R.map((_,i)=>i))};
+ if(it.t==='sq')return{...it,ord:nonId(it.steps.length)};
+ if(it.t==='ord')return{...it,ord:nonId(it.tk.length)};
+ return{...it};
+}
+function start(items,title,k,note){
+ items=items.map(prep);
+ const per=+$('#timeSel').value;
+ st={items,title,k,note,i:0,a:items.map(()=>({done:0,ok:0,v:[],pick:[]})),t0:Date.now(),end:per?Date.now()+items.length*per*1000:0};
+ $('#pick').hidden=true;$('#quizbox').hidden=false;render();$('#subj').scrollIntoView({behavior:'smooth'});
+}
+function tick(){
+ if(!st||st.done||!st.end)return;
+ const left=st.end-Date.now(),c=document.getElementById('clock');
+ if(c){c.textContent='⏱ '+fmt(left);c.classList.toggle('low',left<=60000)}
+ if(left<=0){st.done=true;st.timeout=true;render()}
+}
+setInterval(tick,500);
+const praise=['Chính xác!','Giỏi quá!','Tuyệt vời!','Đúng rồi!'];
+function ansText(it){
+ switch(it.t){
+  case'm':return L[it.a]+'. '+it.o[it.a];
+  case'tf':return it.rows.map(r=>r[0]+' → '+(r[1]?'Đ':'S')).join('<br>');
+  case'k':return it.e||it.ans.map(a=>a[0]).join(' · ');
+  case'mt':return it.L.map((l,i)=>l+' → '+it.R[it.a[i]]).join('<br>');
+  case'sq':return it.steps.map((s,i)=>(i+1)+'. '+s).join('<br>');
+  case'o':return it.ans;
+  case'ord':case'f':return it.s;
+  case'tx':return it.ans;
+ }
+}
+const qClean=q=>q.replace(/<div class="tree">[\s\S]*$/,'');
+function body(it,x,idx){
+ const d=x.done;
+ switch(it.t){
+ case'm':return `<div class="qt">${it.q}</div><div class="opts">${it.o.map((o,j)=>`<button class="op ${d?(j===it.a?'ok':j===x.v[0]?'no':'dim'):''}" data-act="m" data-j="${j}" ${d?'disabled':''}><span class="k">${L[j]}</span><span>${o}</span></button>`).join('')}</div>`;
+ case'tf':return `<div class="qt">${it.q}</div>${it.rows.map((r,j)=>`<div class="tfr ${d?(x.pick[j]===r[1]?'ok':'no'):''}"><span>${r[0]}</span><span class="tfb"><button data-act="tf" data-j="${j}" data-v="1" class="${x.pick[j]===1?'on':''}" ${d?'disabled':''}>Đ</button><button data-act="tf" data-j="${j}" data-v="0" class="${x.pick[j]===0?'on':''}" ${d?'disabled':''}>S</button></span></div>`).join('')}${d?'':`<button class="btn" data-act="chk" ${x.pick.filter(v=>v!=null).length<it.rows.length?'disabled':''}>Kiểm tra</button>`}`;
+ case'k':{let n=0;const one=it.ans.length===1&&!it.q.includes('___');
+  const inp=j=>{const c=d?(x.res[j]?'ok':'no'):'';return `<input class="bl ${c}" data-j="${j}" value="${esc(x.v[j]||'')}" ${d?'disabled':''} autocomplete="off" spellcheck="false" aria-label="Chỗ trống ${j+1}">`};
+  let h=it.q.replace(/___/g,()=>inp(n++));
+  if(one)h+='<br>'+inp(0);
+  return `<div class="qt" style="font-weight:700">${h}</div>${d?'':'<button class="btn" data-act="chk">Kiểm tra</button>'}`}
+ case'mt':return `<div class="qt">${it.q}</div>${it.L.map((l,j)=>`<div class="mtr ${d?(+x.v[j]===it.a[j]?'ok':'no'):''}"><b>${l}</b><select data-j="${j}" ${d?'disabled':''}><option value="">— chọn —</option>${it.ord.map(r=>`<option value="${r}" ${x.v[j]!=null&&+x.v[j]===r?'selected':''}>${it.R[r]}</option>`).join('')}</select></div>`).join('')}${d?'':`<button class="btn" data-act="chk">Kiểm tra</button>`}`;
+ case'sq':{const full=x.pick.length===it.steps.length;
+  return `<div class="qt">${it.q}</div><p class="hint" style="text-align:left;margin:-6px 0 10px">Bấm lần lượt theo thứ tự đúng.</p><div class="steps">${it.ord.map(i=>{const p=x.pick.indexOf(i);return `<button class="step ${p>=0?'on':''} ${d?(x.pick[p]===p?'ok':'no'):''}" data-act="sq" data-i="${i}" ${p>=0||d?'disabled':''}><span class="n">${p>=0?p+1:''}</span>${it.steps[i]}</button>`}).join('')}</div>${!d&&x.pick.length?'<div class="nav"><button class="btn g" data-act="sqr">Làm lại</button></div>':''}`}
+ case'ord':{const used=new Set(x.pick);
+  return `<div class="qt">Sắp xếp các từ thành câu đúng:</div><div class="chips ans ${d?(x.ok?'ok':'no'):''}">${x.pick.map((i,p)=>`<button class="chip" data-act="ordx" data-p="${p}" ${d?'disabled':''}>${esc(it.tk[i])}</button>`).join('')}<b>${it.end}</b></div><div class="chips">${it.ord.filter(i=>!used.has(i)).map(i=>`<button class="chip" data-act="ord" data-i="${i}" ${d?'disabled':''}>${esc(it.tk[i])}</button>`).join('')}</div>${d?'':`<button class="btn" data-act="chk" ${x.pick.length<it.tk.length?'disabled':''}>Kiểm tra</button>`}`}
+ case'f':return `<div class="qt">Tìm lỗi sai và viết lại câu đúng:</div><div class="wrong">${esc(it.w)}</div><input class="fullin ${d?(x.ok?'ok':'no'):''}" data-j="0" value="${esc(x.v[0]||'')}" ${d?'disabled':''} autocomplete="off" spellcheck="false" placeholder="Viết lại câu đúng"><div class="nav">${d?'':'<button class="btn" data-act="chk">Kiểm tra</button>'}</div>`;
+ case'tx':return `<div class="qt">${it.q}</div><input class="fullin ${d?(x.ok?'ok':'no'):''}" data-j="0" value="${esc(x.v[0]||'')}" ${d?'disabled':''} autocomplete="off" spellcheck="false" placeholder="Gõ bằng chữ không dấu, theo kiểu Telex"><div class="nav">${d?'':'<button class="btn" data-act="chk">Kiểm tra</button>'}</div>${x.msg?`<p class="msg">${esc(x.msg)}</p>`:''}`;
+ case'o':return `<div class="qt">${it.q}</div><textarea rows="3" data-j="0" placeholder="Em viết câu trả lời ra đây (hoặc ra giấy) rồi bấm Xem đáp án" ${d?'disabled':''}>${esc(x.v[0]||'')}</textarea>${x.show?`<div class="fb neu mans"><b>Đáp án gợi ý:</b>\n${it.ans}</div>${d?'':'<p style="font-weight:800;margin:12px 0 6px">Em tự chấm bài của mình:</p><div class="acts"><button class="btn" data-act="self" data-v="1" style="background:var(--ok)">Em trả lời đúng ý</button><button class="btn" data-act="self" data-v="0" style="background:var(--no)">Em trả lời chưa đúng</button></div>'}`:'<div class="nav"><button class="btn" data-act="show">Xem đáp án</button></div>'}`;
+ }
+}
+function render(){
+ const box=$('#quizbox');
+ if(st.done){
+  if(!st.t1)st.t1=Math.min(Date.now(),st.end||Infinity);
+  const ok=st.items.filter((_,i)=>st.a[i].ok),wr=st.items.map((it,i)=>[it,i]).filter(([_,i])=>!st.a[i].ok),r=ok.length/st.items.length,s=r>=.9?3:r>=.7?2:r>=.5?1:0;
+  let win='';
+  if(!st.logged&&U){st.hadToday=mySet().has(dkey(Date.now()));st.logged=1;st.logEntry={t:Date.now(),q:S.id,k:st.k==null?undefined:st.k,s:S.name,c:S.color,p:st.title,ok:ok.length,n:st.items.length,d:Math.round((st.t1-st.t0)/1000)};U.log.unshift(st.logEntry);U.log=U.log.slice(0,200);saveU()}
+  if(st.k!=null&&!st.saved){st.saved=1;const b=best[S.id]=best[S.id]||{},prev=b[st.k]!=null?starsOf(b[st.k],st.items.length):0;b[st.k]=Math.max(b[st.k]||0,ok.length);saveU();
+   if(s>prev)st.win=`<div class="win">${gem(S.color,s,84)}<b>${prev?'Viên ngọc của em sáng hơn rồi!':'Em nhận được 1 viên Ngọc '+S.name+'!'}</b>+${(s-prev)*10} điểm${s===3?' · Ngọc sáng lấp lánh!':' · Đạt 3 sao để ngọc sáng lấp lánh nhé.'}</div>`;
+   else if(!s)st.win=`<div class="fb neu">Đạt từ 1 sao (đúng một nửa số câu) để nhận ngọc nhé!</div>`}
+  if(st.k!=null&&st.lvup==null){const l=lvOf(points()),old=U.lv||0;st.lvup=l>old?l:0;if(l>old){U.lv=l;saveU()}}
+  if(ONLINE&&st.logEntry&&!st.synced){st.synced=1;U.pend=(U.pend||[]).concat([st.logEntry]);saveU();sync()}
+  if(st.lvup&&!st.lvshown){st.lvshown=1;st.win=(st.win||'')+`<div class="win">${dragon(st.lvup,150)}<b>Rồng của em đã lên cấp ${st.lvup+1}: ${LV[st.lvup][1]}!</b>${LV[st.lvup][2]}</div>`}
+  if(st.logged&&U&&!st.hadToday&&st.sw==null){const n=streakOf(mySet()),m=MILES.find(x=>x[0]===n);st.sw=`<div class="win sw"><span class="fire">🔥</span><b>${n>1?'Chuỗi học tăng lên '+n+' ngày liên tiếp!':'Em đã bắt đầu chuỗi ngày học!'}</b>${m?m[1]:'Ngày mai quay lại để chuỗi dài thêm nhé.'}</div>`}
+  win=(st.sw||'')+(st.win||'');
+  box.innerHTML=`<div class="qcard res"><p class="tag">${esc(st.title)}</p>${st.timeout?'<p style="font-size:22px;font-weight:800;color:var(--no);margin:4px 0">Hết giờ! Các câu chưa làm được tính là sai.</p>':''}<p style="font-weight:700;color:var(--mut);margin:0 0 8px">Thời gian làm bài: ${fmt(st.t1-st.t0)}${st.end?' / '+fmt(st.end-st.t0):''}</p><div class="big">${ok.length}/${st.items.length}</div><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div>${win}
+  <p style="font-size:19px;font-weight:800">${s===3?'Xuất sắc! Em đã nắm rất chắc bài.':s===2?'Khá lắm! Xem lại vài câu sai là ổn.':s===1?'Cố lên! Làm lại các câu sai nhé.':'Đừng nản! Đọc lại bài rồi thử lại nhé.'}</p>
+  ${wr.length?`<div class="wl"><b>Các câu cần xem lại:</b>${wr.map(([it,i])=>`<div><b>Câu ${i+1}:</b> ${it.t==='ord'?'Sắp xếp câu':it.t==='f'?esc(it.w):qClean(it.q)}<br>${st.a[i].done?'':'<i>Chưa làm.</i> '}<b>Đáp án:</b> ${ansText(it)}</div>`).join('')}</div>`:''}
+  <div class="nav" style="justify-content:center">${wr.length?'<button class="btn" data-act="retry">Làm lại câu sai</button>':''}<button class="btn y" data-act="again">Làm lại từ đầu</button><button class="btn g" data-act="back">Chọn phần khác</button></div></div>`;
+  return;
+ }
+ const it=st.items[st.i],x=st.a[st.i],d=x.done;
+ let fb='';
+ if(d&&it.t!=='o')fb=`<div class="fb ${x.ok?'good':'bad'}"><b>${x.ok?praise[st.i%4]:'Chưa đúng rồi!'}</b> ${it.t==='m'?'Đáp án đúng là <b>'+L[it.a]+'</b>. ':''}${it.t!=='m'?'<br><b>Đáp án:</b> '+ansText(it):''}${it.e&&it.t!=='k'?'<br>'+it.e:''}</div>`;
+ if(d&&it.t==='o')fb=`<div class="fb ${x.ok?'good':'bad'}"><b>${x.ok?'Tốt lắm!':'Đọc kĩ đáp án để nhớ nhé!'}</b></div>`;
+ box.innerHTML=`<div class="qcard"><div class="qtop"><button class="btn g" data-act="back" style="min-height:40px;padding:6px 14px">← Chọn phần</button><span>${esc(st.title)}</span><span>Câu ${st.i+1}/${st.items.length}</span>${st.end?'<span class="clock" id="clock" role="timer"></span>':''}</div>
+ <div class="prog"><i style="width:${st.a.filter(a=>a.done).length/st.items.length*100}%"></i></div>
+ ${st.note&&st.i===0?`<p class="fb neu" style="margin:0 0 12px">${esc(st.note)}</p>`:''}
+ ${body(it,x,st.i)}${fb}
+ <div class="nav"><button class="btn g" data-act="prev" ${st.i?'':'style="visibility:hidden"'}>← Câu trước</button><button class="btn" data-act="next">${st.i===st.items.length-1?'Nộp bài':(d?'Câu tiếp →':'Bỏ qua →')}</button></div></div>
+ <p class="hint">Hết giờ bài sẽ tự nộp. Câu bỏ qua có thể quay lại làm trước khi nộp.</p>`;
+ tick();
+}
+const enN=s=>strip(s).replace(/\bfavorite\b/g,'favourite').replace(/^(it s|it is) /,'').replace(/\bforty five\b/,'forty five');
+function check(){
+ const it=st.items[st.i],x=st.a[st.i];
+ const vals=$$('#quizbox [data-j]').filter(e=>e.matches('input,select,textarea')).map(e=>e.value);
+ if(it.t==='k'){
+  x.v=vals;const f=it.en?enN:strip;
+  x.res=it.ans.map((acc,j)=>{const v=f(vals[j]||'');return !!v&&acc.some(a=>{const A=f(a);return v===A||(A.length>=5&&v.includes(A))})});
+  if(it.set){const vs=it.set.map(j=>f(vals[j]||''));it.set.forEach((j,n)=>{if(x.res[j]&&vs.indexOf(vs[n])!==n)x.res[j]=false})}
+  x.ok=x.res.every(Boolean);
+ }else if(it.t==='mt'){if(vals.some(v=>v===''))return alertMsg('Em hãy chọn đủ tất cả các ô nhé.');x.v=vals;x.ok=vals.every((v,j)=>+v===it.a[j])}
+ else if(it.t==='tf'){x.ok=it.rows.every((r,j)=>x.pick[j]===r[1])}
+ else if(it.t==='ord'){x.ok=x.pick.map(i=>it.tk[i]).join(' ')===it.tk.join(' ')}
+ else if(it.t==='f'){x.v=vals;x.ok=strip(vals[0])===strip(it.s)}
+ else if(it.t==='tx'){x.v=vals;if(/[^\x00-\x7f]/.test(vals[0])){x.msg='Hãy gõ bằng chữ không dấu theo kiểu Telex nhé.';return render()}const r=telex(vals[0]);x.ok=r.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim()===it.s;x.msg='Máy sẽ hiện: '+r}
+ x.done=1;render();
+}
+function alertMsg(m){let p=$('#quizbox .msg.tmp');if(!p){p=document.createElement('p');p.className='msg bad tmp';$('#quizbox .qcard').append(p)}p.textContent=m}
+function act(a,el){
+ const it=st&&st.items[st.i],x=st&&st.a[st.i];
+ if(a==='back')return st=null,lessons();
+ if(a==='m'){if(x.done)return;x.v=[+el.dataset.j];x.ok=+el.dataset.j===it.a;x.done=1;return render()}
+ if(a==='tf'){x.pick[+el.dataset.j]=+el.dataset.v;return render()}
+ if(a==='chk')return check();
+ if(a==='sq'){x.pick.push(+el.dataset.i);if(x.pick.length===it.steps.length){x.ok=x.pick.every((v,i)=>v===i);x.done=1}return render()}
+ if(a==='sqr'){x.pick=[];return render()}
+ if(a==='ord'){x.pick.push(+el.dataset.i);return render()}
+ if(a==='ordx'){x.pick.splice(+el.dataset.p,1);return render()}
+ if(a==='show'){const t=$('#quizbox textarea');if(t)x.v=[t.value];x.show=1;return render()}
+ if(a==='self'){x.ok=+el.dataset.v===1;x.done=1;return render()}
+ if(a==='prev'&&st.i>0){saveTyping();st.i--;return render()}
+ if(a==='next'){saveTyping();if(st.i<st.items.length-1)st.i++;else{const left=st.a.filter(z=>!z.done).length;if(left&&!st.confirm){st.confirm=1;return alertMsg('Còn '+left+' câu chưa làm. Bấm “Nộp bài” lần nữa để nộp.')}st.done=true}render();$('#quizbox').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(a==='retry'){const w=st.items.filter((_,i)=>!st.a[i].ok).map(it=>({...it}));start(w,st.title+' – câu sai',null)}
+ if(a==='again'){start(st.k==null&&st.title.startsWith('Thi thử')?exam():st.items,st.title,st.k,st.note)}
+}
+function saveTyping(){const x=st.a[st.i];if(x.done)return;const v=$$('#quizbox [data-j]').filter(e=>e.matches('input,select,textarea')).map(e=>e.value);if(v.length)x.v=v}
+const exam=()=>shuffle(S.sec.flatMap(x=>x.i).filter(auto)).slice(0,20);
+$('#quizbox').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b)});
+$('#quizbox').addEventListener('change',e=>{if(e.target.matches('select')){const x=st.a[st.i];x.v[+e.target.dataset.j]=e.target.value}});
+$('#quizbox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();check()}});
+addEventListener('keydown',e=>{
+ if(!st||st.done||$('#pLuyen').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const it=st.items[st.i],k=e.key.toLowerCase(),m={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3};
+ if(it.t==='m'&&!st.a[st.i].done&&k in m&&m[k]<it.o.length){act('m',{dataset:{j:m[k]}})}
+ else if(k==='enter'&&st.a[st.i].done){e.preventDefault();act('next')}
+});
+$('#lessons').addEventListener('click',e=>{const b=e.target.closest('.les');if(!b)return;const k=+b.dataset.k,x=S.sec[k];start(x.i,x.t,k,x.note)});
+$('#examBtn').onclick=()=>start(exam(),'Thi thử 20 câu – '+S.name,null);
+$('#subs').addEventListener('click',e=>{const b=e.target.closest('.sub');if(b)openSubj(b.dataset.s)});
+$('#back').onclick=back;
+$('#stabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showTab(+b.dataset.t)});
+
+/* ---------- Telex ---------- */
+const TV={a:'aáàảãạ',ă:'ăắằẳẵặ',â:'âấầẩẫậ',e:'eéèẻẽẹ',ê:'êếềểễệ',i:'iíìỉĩị',o:'oóòỏõọ',ô:'ôốồổỗộ',ơ:'ơớờởỡợ',u:'uúùủũụ',ư:'ưứừửữự',y:'yýỳỷỹỵ'};
+function tw(w){
+ const up=w.length>1&&w===w.toUpperCase(),cap=w[0]!==w[0].toLowerCase();
+ let s=w.toLowerCase(),fv=s.search(/[aeiouy]/);
+ if(fv<0)return w.replace(/^dd/i,m=>m[0]==='D'?'Đ':'đ');
+ let out=s.slice(0,fv),tone=0;
+ for(const c of s.slice(fv)){const k='sfrxj'.indexOf(c);if(k>=0)tone=k+1;else if(c==='z')tone=0;else out+=c}
+ out=out.replace(/^dd/,'đ').replace('aa','â').replace('ee','ê').replace('oo','ô').replace('uow','ươ').replace('aw','ă').replace('ow','ơ').replace('uw','ư');
+ if(out.includes('w')){out=out.replace(/w/g,'');if(out.includes('uo'))out=out.replace('uo','ươ');else{const m=out.search(/[oua](?!.*[oua])/);if(m>=0)out=out.slice(0,m)+{o:'ơ',u:'ư',a:'ă'}[out[m]]+out.slice(m+1)}}
+ if(tone){
+  const ch=[...out],idx=[];ch.forEach((c,i)=>{if(TV[c])idx.push(i)});
+  if((out.startsWith('qu')||out.startsWith('gi'))&&idx[0]===1&&idx.length>1)idx.shift();
+  const run=idx.length?[idx[0]]:[];for(let k=1;k<idx.length&&idx[k]===run[run.length-1]+1;k++)run.push(idx[k]);
+  if(run.length){const sp=run.filter(i=>'ăâêôơư'.includes(ch[i]));let pos;
+   if(sp.length)pos=sp[sp.length-1];else if(run[run.length-1]<ch.length-1)pos=run[run.length-1];else if(run.length>=3)pos=run[1];else pos=run[0];
+   ch[pos]=TV[ch[pos]][tone];out=ch.join('')}
+ }
+ return up?out.toUpperCase():cap?out[0].toUpperCase()+out.slice(1):out;
+}
+const telex=s=>s.replace(/[A-Za-z]+/g,tw);
+
+/* ---------- Phần thêm ---------- */
+function extra(name){
+ const p=$('#pExtra');
+ if(name==='Bàn phím'){
+  const nums=[['1',1,'Út trái'],['2',2,'Áp út trái'],['3',3,'Giữa trái'],['4',4,'Trỏ trái'],['5',4,'Trỏ trái'],['6',5,'Trỏ phải'],['7',5,'Trỏ phải'],['8',3,'Giữa phải'],['9',2,'Áp út phải'],['0',1,'Út phải']];
+  const home=[['A',1],['S',2],['D',3],['F',4],['G',4],['H',5],['J',5],['K',3],['L',2],[';',1]];
+  p.innerHTML=`<div class="blk" style="max-width:760px"><h3>Ngón nào gõ phím nào?</h3><div class="row">${nums.map(([k,f,n])=>`<div class="key f${f}">${k}<small>${n}</small></div>`).join('')}</div><div class="row h">${home.map(([k,f])=>`<div class="key f${f}">${k==='F'||k==='J'?'<u>'+k+'</u>':k}</div>`).join('')}</div><div class="leg"><span><i class="f1"></i>Ngón út</span><span><i class="f2"></i>Ngón áp út</span><span><i class="f3"></i>Ngón giữa</span><span><i class="f4"></i>Ngón trỏ trái</span><span><i class="f5"></i>Ngón trỏ phải</span></div><p>Gõ xong phím số, ngón tay <b>trở về hàng phím cơ sở</b>. Hai phím có gờ: <b>F</b> và <b>J</b>. Ngón cái gõ phím cách.</p></div>`;
+ }
+ if(name==='Luyện gõ Telex'){
+  p.innerHTML=`<div class="blk"><h3>Bảng quy tắc Telex</h3><table class="tbl"><tbody><tr><td><span class="mono">s</span> dấu sắc</td><td><span class="mono">aa</span> → â</td></tr><tr><td><span class="mono">f</span> dấu huyền</td><td><span class="mono">aw</span> → ă</td></tr><tr><td><span class="mono">r</span> dấu hỏi</td><td><span class="mono">ee</span> → ê</td></tr><tr><td><span class="mono">x</span> dấu ngã</td><td><span class="mono">oo</span> → ô</td></tr><tr><td><span class="mono">j</span> dấu nặng</td><td><span class="mono">ow</span> → ơ</td></tr><tr><td><span class="mono">dd</span> → đ</td><td><span class="mono">uw</span> → ư</td></tr></tbody></table></div>
+  <div class="blk"><h3>Gõ thử tự do</h3><input id="tp" style="width:100%" placeholder="Ví dụ: Vieetj Nam" autocomplete="off" spellcheck="false"><div class="out" id="to"></div></div>
+  <div class="blk"><h3>Thử thách: gõ đúng từ sau</h3><div class="target" id="tg"></div><input id="tc" style="width:100%" placeholder="Gõ kiểu Telex rồi nhấn Enter" autocomplete="off" spellcheck="false"><div class="msg" id="tm"></div><div class="acts" style="margin-top:10px"><button class="btn" id="tcCheck">Kiểm tra</button><button class="btn g" id="tcNext">Từ khác</button><button class="btn g" id="tcShow">Xem cách gõ</button></div><p style="font-weight:800">Điểm: <span id="tsc">0</span></p></div>`;
+  const words=[['bạn bè','banj bef'],['học sinh','hocj sinh'],['máy tính','mays tinhs'],['Việt Nam','Vieetj Nam'],['phần mềm','phaanf meemf'],['trình chiếu','trinhf chieeus'],['bàn phím','banf phims'],['thư mục','thuw mucj'],['siêu liên kết','sieeu lieen keets'],['tìm kiếm','timf kieems'],['đồng hồ','ddoongf hoof'],['phần cứng','phaanf cuwngs'],['Hạ Long','Haj Long'],['trường học','truwowngf hocj'],['bản quyền','banr quyeenf']];
+  let wi=0,sc=0;const nm=s=>s.normalize('NFC').toLowerCase().trim();
+  const next=()=>{wi=Math.floor(Math.random()*words.length);$('#tg').textContent=words[wi][0];$('#tc').value='';$('#tm').textContent='';$('#tm').className='msg'};
+  const chk=()=>{const v=$('#tc').value,m=$('#tm');if(/[^\x00-\x7f]/.test(v)){m.className='msg bad';m.textContent='Hãy gõ bằng chữ không dấu theo kiểu Telex nhé.';return}const r=telex(v);if(nm(r)===nm(words[wi][0])){sc++;$('#tsc').textContent=sc;m.className='msg good';m.textContent='Chính xác! Máy hiện: '+r;setTimeout(next,1200)}else{m.className='msg bad';m.textContent='Máy hiện: “'+r+'”. Thử lại nhé!'}};
+  $('#tp').oninput=e=>$('#to').textContent=telex(e.target.value);
+  $('#tcCheck').onclick=chk;$('#tcNext').onclick=next;$('#tc').onkeydown=e=>{if(e.key==='Enter')chk()};
+  $('#tcShow').onclick=()=>{$('#tm').className='msg';$('#tm').textContent='Cách gõ: '+words[wi][1]};next();
+ }
+ if(name==='Thực hành'){
+  const CK=['Trang 1 có tiêu đề, họ tên, lớp','Tiêu đề: Times New Roman, cỡ 50, màu đỏ, đậm, nghiêng','Họ tên, lớp: Times New Roman, cỡ 30, màu xanh, nghiêng','Trang 2 nêu 2–3 điểm nổi bật, Times New Roman cỡ 30, chữ thường','Trang 3 có một hình ảnh và chú thích cỡ 30, màu xanh, chữ thường','Trang 4 có lời mời: Times New Roman, cỡ 50, màu cam, đậm, nghiêng','Đã lưu tệp trình chiếu và thử trình chiếu bằng F5'];
+  let ck=store('tin4-ck')||[];
+  p.innerHTML=`<div class="blk"><h3>Bài trình chiếu Văn Miếu – Quốc Tử Giám (mẫu)</h3><div class="slides">
+   <div><div class="sl" style="text-align:center"><span class="lb">Trang 1</span><div style="color:#d71920;font-weight:700;font-style:italic;font-size:22px;line-height:1.1">VĂN MIẾU – QUỐC TỬ GIÁM</div><div style="color:#1d4ed8;font-style:italic;font-size:13px;margin-top:10px">Họ tên: Nguyễn Văn A – Lớp: 4A</div></div><div class="note">Tiêu đề cỡ 50, đỏ, đậm + nghiêng · Họ tên, lớp cỡ 30, xanh, nghiêng</div></div>
+   <div><div class="sl"><span class="lb">Trang 2</span><div style="color:#7c3aed;font-size:14px;margin-top:8px">Những điểm nổi bật</div><ul style="color:#7c3aed"><li>Văn Miếu được xây dựng năm 1070, thời nhà Lý.</li><li>Quốc Tử Giám (1076) là trường đại học đầu tiên của nước ta.</li><li>Có 82 bia đá khắc tên các tiến sĩ, được UNESCO công nhận là di sản tư liệu thế giới.</li></ul></div><div class="note">Cỡ 30, màu tuỳ chọn, chữ thường, dùng Bullets</div></div>
+   <div><div class="sl" style="text-align:center"><span class="lb">Trang 3</span><svg viewBox="0 0 160 70" width="62%" style="margin:0 auto" aria-label="Hình minh hoạ Khuê Văn Các"><rect width="160" height="70" fill="#dbeafe"/><rect y="56" width="160" height="14" fill="#86c66b"/><path d="M40 30h80l-10-10H50z" fill="#9b2c2c"/><rect x="55" y="30" width="50" height="16" fill="#f5d08a"/><circle cx="80" cy="38" r="6" fill="#fff" stroke="#9b2c2c" stroke-width="1.5"/><path d="M35 50h90l-12-6H47z" fill="#9b2c2c"/><rect x="50" y="50" width="8" height="8" fill="#f5d08a"/><rect x="102" y="50" width="8" height="8" fill="#f5d08a"/><rect x="72" y="50" width="16" height="8" fill="#f5d08a"/></svg><div style="color:#1d4ed8;font-size:12px;margin-top:6px">Khuê Văn Các – biểu tượng của Thủ đô Hà Nội</div></div><div class="note">Một hình ảnh + chú thích cỡ 30, xanh, chữ thường</div></div>
+   <div><div class="sl" style="text-align:center"><span class="lb">Trang 4</span><div style="color:#f97316;font-weight:700;font-style:italic;font-size:19px;line-height:1.2">Mời các bạn đến thăm<br>Văn Miếu – Quốc Tử Giám!</div></div><div class="note">Cỡ 50, màu cam, đậm + nghiêng</div></div></div>
+   <p class="note">Họ tên, lớp là ví dụ; hình ở trang 3 là hình vẽ minh hoạ, khi làm bài em chèn ảnh thật.</p></div>
+  <div class="blk"><h3>Tự kiểm tra trước khi nộp bài</h3><div class="chk">${CK.map((t,i)=>`<label><input type="checkbox" data-c="${i}" ${ck[i]?'checked':''}><span>${t}</span></label>`).join('')}</div></div>
+  <div class="blk"><h3>Thao tác cần nhớ</h3><p><b>Thêm trang:</b> Home → New Slide. <b>Định dạng chữ:</b> chọn (bôi đen) chữ trước, rồi Home → nhóm Font: phông, cỡ, B đậm, I nghiêng, A màu chữ. <b>Chèn ảnh:</b> Insert → Pictures. <b>Trình chiếu:</b> F5, thoát bằng Esc.</p></div>`;
+  p.querySelector('.chk').onchange=e=>{ck[+e.target.dataset.c]=e.target.checked;store('tin4-ck',ck)};
+ }
+ if(name==='Từ vựng & ngữ pháp'){
+  p.innerHTML=ENU.map(u=>`<div class="blk"><h3>Unit ${u.u}: ${esc(u.t)}</h3><p class="hint" style="text-align:left;margin:0 0 8px">Bấm vào thẻ để xem nghĩa.</p><div class="cards">${u.v.map(([w,m])=>`<button class="fc" data-w="${esc(w)}" data-m="${esc(m)}">${esc(w)}</button>`).join('')}</div><h3 style="font-size:18px;margin:16px 0 8px">Mẫu câu</h3><div class="gram">${u.g.map(([t,c,ex])=>`<div><b>${esc(t)}</b><code>${esc(c)}</code><i>Ví dụ: ${esc(ex)}</i></div>`).join('')}</div></div>`).join('');
+  p.onclick=e=>{const c=e.target.closest('.fc');if(!c)return;const f=c.classList.toggle('flip');c.textContent=f?c.dataset.m:c.dataset.w};
+ }
+}
+/* ---------- Người học ---------- */
+function gemsOf(b){return SUBJ.reduce((n,s)=>n+s.sec.filter((x,k)=>(b[s.id]||{})[k]!=null&&starsOf(b[s.id][k],x.i.length)>0).length,0)}
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function daysOf(log,extra){const s=new Set((log||[]).map(l=>dkey(+l.t)));(extra||[]).forEach(d=>s.add(d));return s}
+const mySet=()=>daysOf(U&&U.log,U&&U.sdays);
+function streakOf(set){let n=0;const d=new Date();if(!set.has(dkey(d))){d.setDate(d.getDate()-1);if(!set.has(dkey(d)))return 0}while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function longestOf(set){const a=[...set].sort();let best=0,cur=0,prev=null;for(const k of a){const t=new Date(k+'T12:00:00').getTime();cur=prev!=null&&Math.round((t-prev)/864e5)===1?cur+1:1;best=Math.max(best,cur);prev=t}return best}
+const MILES=[[3,'Chuỗi 3 ngày đầu tiên. Khởi đầu tuyệt vời!'],[7,'Tròn 1 tuần học liên tục. Quá giỏi!'],[14,'2 tuần không nghỉ ngày nào!'],[30,'Cả tháng học đều đặn. Nhà vô địch!']];
+function streakCard(){
+ const set=mySet(),n=streakOf(set),today=set.has(dkey(Date.now())),lg=longestOf(set);
+ $('#mstk').textContent=n;
+ const wd=['T2','T3','T4','T5','T6','T7','CN'],now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+ $('#swk').innerHTML=wd.map((w,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=dkey(d),fut=d>now&&k!==dkey(now);return `<span class="${set.has(k)?'on':''} ${k===dkey(now)?'td':''} ${fut?'fu':''}"><i>${set.has(k)?'🔥':''}</i>${w}</span>`}).join('');
+ $('#smsg').textContent=today?(n>1?'Hôm nay em đã học rồi. Ngày mai nhớ quay lại để chuỗi lên '+(n+1)+' ngày nhé!':'Em đã bắt đầu chuỗi ngày học. Ngày mai học tiếp nhé!'):(n>0?'Làm 1 bài hôm nay để giữ chuỗi '+n+' ngày, không thì chuỗi sẽ về 0!':'Làm 1 bài hôm nay để bắt đầu chuỗi ngày học!');
+ $('#smsg').className='smsg '+(today?'ok':'warn');
+ $('#slong').textContent=lg>1?'Kỷ lục của em: '+lg+' ngày liên tiếp':'';
+}
+function mine(){streakCard();const p=points();$('#mname').textContent=curName();$('#mpts').textContent=p;$('#mgem').textContent=gemsOf(best);$('#mlv').textContent=lvOf(p)+1}
+/* ---------- Quản trị ---------- */
+const hashPin=s=>{let h=5381;for(const c of 'on4:'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
+function admOpen(){if(ONLINE){$('#bkBlk').hidden=true;$('#pwBlk').hidden=true}$('#who').hidden=true;$('#adm').hidden=false;$('#admBody').hidden=true;$('#admLock').hidden=false;$('#pinIn').value='';$('#admU').value='';$('#pinMsg').textContent='';
+ const has=ONLINE||!!store('on4-adm');$('#pinTitle').textContent=has?'Đăng nhập tài khoản quản trị':'Tạo tài khoản quản trị';$('#pinHint').textContent=has?'':'Lần đầu sử dụng trên máy này: đặt tên đăng nhập và mật khẩu (ít nhất 6 kí tự) cho tài khoản quản trị.';$('#pinGo').textContent=has?'Đăng nhập':'Tạo tài khoản';setTimeout(()=>$('#admU').focus(),50)}
+function pinGo(){if(ONLINE)return onAdmLogin();const u=$('#admU').value.trim().toLowerCase(),v=$('#pinIn').value,has=store('on4-adm');
+ if(!u||v.length<6){$('#pinMsg').textContent='Cần tên đăng nhập và mật khẩu ít nhất 6 kí tự.';return}
+ if(!has)store('on4-adm',{u,h:hashPin(u+':'+v)});else if(has.u!==u||has.h!==hashPin(u+':'+v)){$('#pinMsg').textContent='Tên đăng nhập hoặc mật khẩu chưa đúng.';$('#pinIn').value='';return}
+ $('#admLock').hidden=true;$('#admBody').hidden=false;admSel=UL.cur||(UL.list[0]||{}).id;admUsers();diary()}
+function admUsers(){
+ if(ONLINE)return onAdmUsers();
+ const fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+ $('#admUsers').innerHTML=UL.list.length?UL.list.map(u=>{const d=store('on4-u-'+u.id)||{},b=d.best||{},lg=d.log||[];const days=new Set(lg.map(l=>new Date(l.t).toDateString())).size,tot=lg.reduce((n,l)=>n+l.d,0);
+  return `<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td>${u.code?esc(u.code):'–'}</td><td>${points(b)}</td><td>${gemsOf(b)}</td><td>🔥${streakOf(daysOf(lg))}</td><td>${lg.length}</td><td>${days}</td><td>${Math.round(tot/60)} phút</td><td>${lg[0]?fmtD(lg[0].t):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${u.id}">Xem nhật ký</button><button class="btn g" data-r="${u.id}">Đặt lại mã</button><button class="btn g" data-x="${u.id}">Xoá</button></div></td></tr>`}).join(''):'<tr><td colspan="10">Chưa có người học nào.</td></tr>';
+ [...$('#admUsers').querySelectorAll('td b')].forEach((b,i)=>b.textContent=UL.list[i].name);
+}
+$('#admClose').onclick=()=>{$('#adm').hidden=true;$('#admBody').hidden=true;if(location.hash==='#quan-tri')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}hello();home();if(!UL.cur)who(true)};
+const admHash=()=>{if(location.hash==='#quan-tri')admOpen()};addEventListener('hashchange',admHash);
+{let n=0,tm;$('#ttl').addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(n>=5){n=0;admOpen()}})}
+$('#pinGo').onclick=pinGo;$('#pinIn').onkeydown=e=>{if(e.key==='Enter')pinGo()};
+$('#admUsers').onclick=e=>{const b=e.target.closest('[data-v]'),r=e.target.closest('[data-r]'),x=e.target.closest('[data-x]');
+ if(ONLINE)return onAdmAct(b,r,x);
+ if(b){admSel=b.dataset.v;admUsers();diary()}
+ if(r){const u=UL.list.find(v=>v.id===r.dataset.r);if(r.dataset.sure){u.code=String(Math.floor(1000+Math.random()*9000));saveUL();admUsers()}else{r.dataset.sure=1;r.textContent='Bấm lần nữa để tạo mã mới';r.style.color='var(--no)'}}
+ if(x){if(x.dataset.sure){const id=x.dataset.x;UL.list=UL.list.filter(v=>v.id!==id);try{localStorage.removeItem('on4-u-'+id)}catch(err){}if(UL.cur===id){UL.cur=null;U=null;best={}}if(admSel===id)admSel=(UL.list[0]||{}).id;saveUL();admUsers();diary()}else{x.dataset.sure=1;x.textContent='Bấm lần nữa để xoá hẳn';x.style.color='var(--no)'}}};
+$('#pinSave').onclick=()=>{const v=$('#pinNew').value,ad=store('on4-adm');if(v.length<6){$('#pinMsg2').textContent='Mật khẩu ít nhất 6 kí tự.';return}store('on4-adm',{u:ad.u,h:hashPin(ad.u+':'+v)});$('#pinNew').value='';$('#pinMsg2').textContent='Đã lưu mật khẩu mới.'};
+function who(open){
+ $('#who').hidden=!open;if(!open)return;
+ $('#wclose').hidden=!UL.cur;$('#wname').value='';$('#wcode').value='';$('#wmsg').textContent='';setTimeout(()=>$('#wname').focus(),50);
+}
+function pick(id){loadU(id);who(false);hello();home()}
+function addUser(){
+ if(ONLINE)return onLogin();
+ const n=$('#wname').value.replace(/\s+/g,' ').trim().slice(0,30),c=$('#wcode').value.trim(),m=$('#wmsg');
+ if(!n){m.textContent='Em hãy nhập tên nhé.';return}
+ if(!/^\d{4}$/.test(c)){m.textContent='Mã bí mật gồm đúng 4 chữ số.';return}
+ const ex=UL.list.find(u=>u.name.toLowerCase()===n.toLowerCase());
+ if(ex){
+  if(ex.code&&ex.code!==c){m.textContent='Tên này đã có người dùng và mã chưa đúng. Nếu là bạn mới, em hãy dùng tên khác (ví dụ thêm họ hoặc chữ cái).';$('#wcode').value='';return}
+  if(!ex.code){ex.code=c;saveUL()}
+  return pick(ex.id);
+ }
+ const id='u'+Date.now().toString(36);UL.list.push({id,name:n,code:c});
+ if(UL.list.length===1){const ob=store('on4-best');if(ob){store('on4-u-'+id,{best:ob,lv:store('on4-lv'),log:[]})}}
+ saveUL();pick(id);
+}
+function hello(){$('#hname').textContent=curName();$('.hello').hidden=!curName()}
+$('#wgo').onclick=addUser;$('#wname').onkeydown=e=>{if(e.key==='Enter')$('#wcode').focus()};$('#wcode').onkeydown=e=>{if(e.key==='Enter')addUser()};
+$('#wclose').onclick=()=>{if(UL.cur)who(false)};
+$('#hswitch').onclick=()=>{if(ONLINE){store('on4-tok',null);UL={list:[],cur:null}}UL.cur=null;U=null;best={};saveUL();hello();home();who(true)};
+function honor(){
+ if(ONLINE)return onHonor();
+ const rows=UL.list.map(u=>{const d=store('on4-u-'+u.id)||{};const b=d.best||{};return{name:u.name,st:streakOf(daysOf(d.log)),p:points(b),g:SUBJ.reduce((n,s)=>n+s.sec.filter((x,k)=>(b[s.id]||{})[k]!=null&&starsOf(b[s.id][k],x.i.length)>0).length,0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p||b.g-a.g||a.name.localeCompare(b.name,'vi'));
+ $('#honor').innerHTML=rows.length?rows.slice(0,10).map((r,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><b></b>${r.st>=2?`<span class="hs" title="Chuỗi ngày học">🔥${r.st}</span>`:''}<span class="hp">${r.p} điểm<small>${r.g} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
+ [...$('#honor').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i].name);
+}
+let admSel=null;
+function diary(){
+ if(ONLINE)return onDiary();
+ const id=admSel||UL.cur,d=store('on4-u-'+id)||{log:[]},Ux=d;Ux.log=Ux.log||[];
+ const fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+ $('#dname').textContent=(UL.list.find(u=>u.id===id)||{}).name||'';
+ $('#diary').innerHTML=Ux.log.length?Ux.log.slice(0,30).map(l=>`<tr><td>${fmtD(+l.t)}</td><td><b style="color:${/^#[0-9a-f]{6}$/i.test(l.c)?l.c:'#1e6fd9'}">${esc(l.s)}</b><br><small>${esc(l.p)}</small></td><td>${+l.ok|0}/${+l.n|0}</td><td>${Math.floor((+l.d|0)/60)}′${String((+l.d|0)%60).padStart(2,'0')}″</td></tr>`).join(''):'<tr><td colspan="4">Chưa có lượt ôn tập nào.</td></tr>';
+ {const days=new Set(Ux.log.map(l=>new Date(l.t).toDateString())).size,tot=Ux.log.reduce((n,l)=>n+l.d,0);$('#dsum').textContent=Ux.log.length+' lượt làm bài · '+days+' ngày ôn tập · tổng '+Math.round(tot/60)+' phút'}
+}
+$('#bkCopy').onclick=async()=>{const all={v:1,users:UL.list.map(u=>({name:u.name,code:u.code,data:store('on4-u-'+u.id)}))};const s=JSON.stringify(all);$('#bkText').value=s;try{await navigator.clipboard.writeText(s);$('#bkMsg').textContent='Đã sao chép mã sao lưu. Hãy dán vào Zalo hoặc ghi chú để giữ lại.'}catch(e){$('#bkText').select();$('#bkMsg').textContent='Hãy bôi đen mã bên dưới rồi sao chép (Ctrl+C).'}};
+$('#bkLoad').onclick=()=>{let o;try{o=JSON.parse($('#bkText').value)}catch(e){$('#bkMsg').textContent='Mã sao lưu không đúng. Hãy dán lại toàn bộ mã.';return}
+ if(!o||!Array.isArray(o.users)){$('#bkMsg').textContent='Mã sao lưu không đúng.';return}
+ o.users.forEach(x=>{if(!x||!x.name||!x.data)return;let u=UL.list.find(v=>v.name.toLowerCase()===String(x.name).toLowerCase());
+  if(!u){u={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:String(x.name).slice(0,30),code:/^\d{4}$/.test(x.code)?x.code:undefined};UL.list.push(u)}else if(!u.code&&/^\d{4}$/.test(x.code))u.code=x.code;
+  const cur=store('on4-u-'+u.id)||{best:{},lv:null,log:[]},nb=x.data.best||{};
+  for(const s in nb){cur.best[s]=cur.best[s]||{};for(const k in nb[s])cur.best[s][k]=Math.max(cur.best[s][k]||0,+nb[s][k]||0)}
+  const seen=new Set((cur.log||[]).map(l=>l.t));cur.log=[...(cur.log||[]),...(x.data.log||[]).filter(l=>!seen.has(l.t))].sort((a,b)=>b.t-a.t).slice(0,200);
+  cur.lv=Math.max(cur.lv||0,x.data.lv||0);store('on4-u-'+u.id,cur)});
+ saveUL();if(UL.cur)loadU(UL.cur);home();admUsers();diary();$('#bkMsg').textContent='Đã khôi phục dữ liệu cho '+o.users.length+' người học.'};
+/* ---------- Chế độ trực tuyến (Netlify) ---------- */
+let ONLINE=false;
+const api=async(path,body,tok)=>{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+ try{const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'content-type':'application/json',...(tok?{authorization:'Bearer '+tok}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:ctl.signal});let j={};try{j=await r.json()}catch(e){}j.status=r.status;return j}
+ catch(e){return{status:0,error:'network'}}finally{clearTimeout(tm)}};
+function mergeServer(id,name,data){
+ UL={list:[{id,name}],cur:id};saveUL();
+ const loc=store('on4-u-'+id)||{best:{},lv:null,log:[]};const sb=data.best||{};
+ for(const s in sb){loc.best[s]=loc.best[s]||{};for(const k in sb[s])loc.best[s][k]=Math.max(loc.best[s][k]||0,+sb[s][k]||0)}
+ loc.lv=Math.max(loc.lv||0,data.lv||0);loc.sdays=Array.isArray(data.days)?data.days.slice(0,400):[];store('on4-u-'+id,loc);loadU(id);
+}
+async function sync(){
+ const tok=store('on4-tok');if(!tok||!U)return;
+ const r=await api('save',{logs:(U.pend||[]).slice(0,50)},tok);
+ if(r.ok){U.pend=(U.pend||[]).slice(50);if(Array.isArray(r.data.days))U.sdays=r.data.days.slice(0,400);const sb=r.data.best||{};for(const s in sb){best[s]=best[s]||{};for(const k in sb[s])best[s][k]=Math.max(best[s][k]||0,+sb[s][k]||0)}saveU();if(U.pend.length)return sync();if(!$('#home').hidden)honor()}
+ else if(r.status===401){store('on4-tok',null);UL={list:[],cur:null};saveUL();U=null;best={};hello();who(true);$('#wmsg').textContent='Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.'}
+}
+async function onLogin(){
+ const n=$('#wname').value.replace(/\s+/g,' ').trim().slice(0,30),c=$('#wcode').value.trim(),m=$('#wmsg');
+ if(n.length<2){m.textContent='Em hãy nhập tên (ít nhất 2 chữ cái).';return}
+ if(!/^\d{4}$/.test(c)){m.textContent='Mã bí mật gồm đúng 4 chữ số.';return}
+ $('#wgo').disabled=true;m.textContent='Đang kiểm tra…';
+ const r=await api('login',{name:n,code:c});$('#wgo').disabled=false;
+ if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();return}
+ $('#wcode').value='';
+ m.textContent={wrong:'Tên này đã có bạn dùng và mã chưa đúng. Nếu là bạn mới, em hãy thêm họ hoặc chữ cái để tên khác đi.',locked:'Em nhập sai quá nhiều lần. Hãy đợi 15 phút hoặc nhờ thầy cô giúp.',too_many_new:'Máy này tạo quá nhiều tên mới. Hãy thử lại sau.',network:'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'}[r.error]||'Có lỗi, em thử lại nhé.';
+}
+async function onHonor(){
+ const r=await api('leaderboard');if(!r.ok)return;const rows=r.rows||[];
+ $('#honor').innerHTML=rows.length?rows.map((x,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><b></b>${(+x.st|0)>=2?`<span class="hs" title="Chuỗi ngày học">🔥${+x.st|0}</span>`:''}<span class="hp">${+x.p|0} điểm<small>${+x.g|0} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
+ [...$('#honor').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i].name);
+ $('.hon .lead').textContent='Những bạn chăm chỉ và giỏi nhất. Cố gắng để vượt lên nhé!';
+}
+const admTok=()=>{try{return sessionStorage.getItem('on4-admtok')}catch(e){return null}};
+async function onAdmLogin(){
+ const r=await api('admin/login',{user:$('#admU').value,pass:$('#pinIn').value});
+ if(r.ok){try{sessionStorage.setItem('on4-admtok',r.token)}catch(e){}$('#admLock').hidden=true;$('#admBody').hidden=false;admSel=null;onAdmUsers();return}
+ $('#pinIn').value='';$('#pinMsg').textContent={wrong:'Tên đăng nhập hoặc mật khẩu chưa đúng.',locked:'Sai quá nhiều lần. Hãy đợi 15 phút.',not_configured:'Chưa cài tài khoản quản trị trên Netlify (biến ADMIN_USER và ADMIN_PASS, mật khẩu ít nhất 10 kí tự).',network:'Không kết nối được máy chủ.'}[r.error]||'Có lỗi, thử lại nhé.';
+}
+let ADM=[];
+function admAuthFail(){try{sessionStorage.removeItem('on4-admtok')}catch(e){}admOpen();$('#pinMsg').textContent='Phiên quản trị đã hết hạn, hãy đăng nhập lại.'}
+async function onAdmUsers(){
+ const r=await api('admin/students',null,admTok());if(r.status===401)return admAuthFail();if(!r.ok)return;
+ ADM=r.rows||[];if(!admSel&&ADM[0])admSel=ADM[0].id;
+ const fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+ $('#admUsers').innerHTML=ADM.length?ADM.map(u=>`<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td class="cd">Ẩn</td><td>${+u.p|0}</td><td>${+u.g|0}</td><td>🔥${+u.st|0}</td><td>${+u.n|0}</td><td>${+u.days|0}</td><td>${Math.round((+u.sec|0)/60)} phút</td><td>${u.last?fmtD(+u.last):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${esc(u.id)}">Xem nhật ký</button><button class="btn g" data-r="${esc(u.id)}">Đặt lại mã</button><button class="btn g" data-x="${esc(u.id)}">Xoá</button></div></td></tr>`).join(''):'<tr><td colspan="10">Chưa có người học nào.</td></tr>';
+ [...$('#admUsers').querySelectorAll('td b')].forEach((b,i)=>b.textContent=ADM[i].name);
+ onDiary();
+}
+async function onDiary(){
+ if(!admSel){$('#dname').textContent='';$('#diary').innerHTML='<tr><td colspan="4">Chưa có dữ liệu.</td></tr>';$('#dsum').textContent='';return}
+ const r=await api('admin/student?id='+encodeURIComponent(admSel),null,admTok());if(r.status===401)return admAuthFail();if(!r.ok)return;
+ const lg=r.log||[],fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+ $('#dname').textContent=r.name;
+ $('#diary').innerHTML=lg.length?lg.slice(0,100).map(l=>`<tr><td>${fmtD(+l.t)}</td><td><b style="color:${/^#[0-9a-f]{6}$/i.test(l.c)?l.c:'#1e6fd9'}">${esc(l.s)}</b><br><small>${esc(l.p)}</small></td><td>${+l.ok|0}/${+l.n|0}</td><td>${Math.floor((+l.d|0)/60)}′${String((+l.d|0)%60).padStart(2,'0')}″</td></tr>`).join(''):'<tr><td colspan="4">Chưa có lượt ôn tập nào.</td></tr>';
+ const days=new Set(lg.map(l=>new Date(l.t).toDateString())).size,tot=lg.reduce((n,l)=>n+(+l.d|0),0);$('#dsum').textContent=lg.length+' lượt làm bài · '+days+' ngày ôn tập · tổng '+Math.round(tot/60)+' phút';
+}
+async function onAdmAct(b,r,x){
+ if(b){admSel=b.dataset.v;[...$('#admUsers').rows].forEach(tr=>tr.classList.toggle('sel',!!tr.querySelector(`[data-v="${CSS.escape(admSel)}"]`)));return onDiary()}
+ if(r){if(!r.dataset.sure){r.dataset.sure=1;r.textContent='Bấm lần nữa để tạo mã mới';r.style.color='var(--no)';return}
+  const q=await api('admin/reset',{id:r.dataset.r},admTok());if(q.status===401)return admAuthFail();
+  if(q.ok){const td=r.closest('tr').querySelector('.cd');td.textContent='Mã mới: '+q.code;td.style.fontWeight='800';td.style.color='var(--ok)';r.textContent='Đã đặt lại';r.disabled=true}}
+ if(x){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Bấm lần nữa để xoá hẳn';x.style.color='var(--no)';return}
+  const q=await api('admin/delete',{id:x.dataset.x},admTok());if(q.status===401)return admAuthFail();if(q.ok){if(admSel===x.dataset.x)admSel=null;onAdmUsers()}}
+}
+(async()=>{
+ const isHttp=/^https?:$/.test(location.protocol);
+ const pg=isHttp?await api('ping'):{};
+ if(pg.online){
+  ONLINE=true;
+  const tok=store('on4-tok');
+  if(tok){const r=await api('me',null,tok);if(r.ok){mergeServer(r.id,r.data.name,r.data);hello();home();sync();admHash();return}if(r.status===401)store('on4-tok',null)}
+  UL={list:[],cur:null};U=null;best={};hello();home();who(true);admHash();return;
+ }
+ if(UL.cur&&UL.list.some(u=>u.id===UL.cur)){loadU(UL.cur);hello();home()}else{UL.cur=null;hello();home();who(true)}
+ admHash();
+})();
+}
+
+</script>
+</body>
+</html>

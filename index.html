@@ -190,6 +190,14 @@ main{padding-bottom:60px}
  </div>
 </div>
 
+<div id="mig" hidden role="dialog" aria-modal="true" aria-labelledby="migT" style="position:fixed;inset:0;z-index:56;background:rgba(10,20,40,.6);display:grid;place-items:center;padding:16px"><div class="wcard" style="width:min(520px,100%)">
+ <h2 id="migT">Tìm thấy bài làm cũ!</h2>
+ <p style="margin:0 0 12px;color:var(--mut)">Máy này còn dữ liệu ôn tập từ bản trước. Nếu là của em, bấm vào để chuyển điểm, ngọc và lịch sử vào tài khoản <b id="migName"></b>.</p>
+ <div id="migList" style="display:grid;gap:8px"></div>
+ <p style="text-align:center;margin:12px 0 0"><button class="btn g" id="migNo">Không phải của em</button></p>
+</div></div>
+<div id="migDone" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;background:var(--ok);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.2)"></div>
+
 <div id="petm" hidden role="dialog" aria-modal="true" aria-labelledby="petT"><div class="wcard" style="width:min(640px,100%)">
  <h2 id="petT">Chọn bạn đồng hành</h2>
  <p style="margin:0 0 12px;color:var(--mut)">Bạn đồng hành lớn lên cùng em qua 10 cấp, mỗi cấp được thêm quà mới. Em có thể đổi bạn bất cứ lúc nào.</p>
@@ -1347,7 +1355,7 @@ async function onLogin(){
  if(!/^\d{4}$/.test(c)){m.textContent='Mã bí mật gồm đúng 4 chữ số.';return}
  $('#wgo').disabled=true;m.textContent='Đang kiểm tra…';
  const r=await api('login',{name:n,code:c});$('#wgo').disabled=false;
- if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();if(!U.pet)petPick(true);return}
+ if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();if(!U.pet)petPick(true);offerMigrate(c);return}
  $('#wcode').value='';
  m.textContent={wrong:'Tên này đã có bạn dùng và mã chưa đúng. Nếu là bạn mới, em hãy thêm họ hoặc chữ cái để tên khác đi.',locked:'Em nhập sai quá nhiều lần. Hãy đợi 15 phút hoặc nhờ thầy cô giúp.',too_many_new:'Máy này tạo quá nhiều tên mới. Hãy thử lại sau.',network:'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'}[r.error]||'Có lỗi, em thử lại nhé.';
 }
@@ -1438,13 +1446,40 @@ $('#phKids').onclick=e=>{const t=e.target.closest('.tab');if(t)return phLoad(+t.
 $('#wph').onclick=phOpen;
 $('#phClose').onclick=()=>{$('#ph').hidden=true;if(location.hash==='#phu-huynh')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!UL.cur)who(true)};
 const phHash=()=>{if(location.hash==='#phu-huynh')phOpen()};addEventListener('hashchange',phHash);
+/* ---------- Chuyển dữ liệu cũ (lưu trên máy) lên tài khoản trực tuyến ---------- */
+const LEGID=/^u[0-9a-z]{4,}$/;
+(()=>{try{const ul=JSON.parse(localStorage.getItem('on4-users')||'null'),nm=JSON.parse(localStorage.getItem('on4-legacy-names')||'{}');
+ if(ul&&Array.isArray(ul.list))ul.list.forEach(u=>{if(LEGID.test(u.id))nm[u.id]={name:u.name,code:u.code||null}});
+ localStorage.setItem('on4-legacy-names',JSON.stringify(nm))}catch(e){}})();
+function legacyList(){const out=[],nm=store('on4-legacy-names')||{};
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=k.match(/^on4-u-(u[0-9a-z]{4,})$/);if(!m)continue;
+  const d=store(k);if(!d||d.migrated||!Array.isArray(d.log)||!d.log.length)continue;
+  out.push({id:m[1],name:(nm[m[1]]||{}).name||'',code:(nm[m[1]]||{}).code||null,log:d.log,best:d.best||{},n:d.log.length,p:points(d.best||{}),last:Math.max(...d.log.map(l=>+l.t||0))})}}catch(e){}
+ return out}
+function offerMigrate(code){
+ if(!U||!UL.cur)return;const skip=store('on4-mig-skip-'+UL.cur)||[];
+ const c=legacyList().filter(x=>!skip.includes(x.id)&&(!x.code||x.code===code));if(!c.length)return;
+ const me=curName().toLowerCase();c.sort((x,y)=>(y.name.toLowerCase()===me)-(x.name.toLowerCase()===me)||y.last-x.last);
+ const fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+ $('#migName').textContent=curName();
+ $('#migList').innerHTML=c.map(x=>`<button class="pcard mig" data-id="${esc(x.id)}" style="text-align:left;align-items:flex-start"><b class="mn"></b><span>${x.n} lượt làm bài · ${x.p} điểm · học gần nhất ${fmtD(x.last)}</span></button>`).join('');
+ [...$('#migList').querySelectorAll('.mn')].forEach((b,i)=>b.textContent=c[i].name?'Tên cũ: '+c[i].name:'Dữ liệu cũ (không rõ tên)');
+ $('#mig').hidden=false}
+$('#migList').onclick=e=>{const b=e.target.closest('.mig');if(!b)return;const id=b.dataset.id,d=store('on4-u-'+id);if(!d)return;
+ const logs=(d.log||[]).filter(l=>l&&+l.t>0);U.pend=(U.pend||[]).concat(logs);U.log=[...logs,...(U.log||[])].sort((x,y)=>y.t-x.t).slice(0,1000);
+ for(const s in d.best||{}){best[s]=best[s]||{};for(const k in d.best[s])best[s][k]=Math.max(best[s][k]||0,+d.best[s][k]||0)}
+ saveU();d.migrated=UL.cur;store('on4-u-'+id,d);$('#mig').hidden=true;
+ $('#migDone').hidden=false;$('#migDone').textContent='Đã chuyển '+logs.length+' lượt làm bài cũ vào tài khoản của em!';setTimeout(()=>$('#migDone').hidden=true,5000);
+ home();sync()};
+$('#migNo').onclick=()=>{const k='on4-mig-skip-'+UL.cur,s=store(k)||[];[...$('#migList').querySelectorAll('.mig')].forEach(b=>s.push(b.dataset.id));store(k,s);$('#mig').hidden=true};
+
 (async()=>{
  const isHttp=/^https?:$/.test(location.protocol);
  const pg=isHttp?await api('ping'):{};
  if(pg.online){
   ONLINE=true;
   const tok=store('on4-tok');
-  if(tok){const r=await api('me',null,tok);if(r.ok){mergeServer(r.id,r.data.name,r.data);hello();home();sync();admHash();phHash();return}if(r.status===401)store('on4-tok',null)}
+  if(tok){const r=await api('me',null,tok);if(r.ok){mergeServer(r.id,r.data.name,r.data);hello();home();sync();offerMigrate(null);admHash();phHash();return}if(r.status===401)store('on4-tok',null)}
   UL={list:[],cur:null};U=null;best={};hello();home();who(true);admHash();phHash();return;
  }
  if(UL.cur&&UL.list.some(u=>u.id===UL.cur)){loadU(UL.cur);hello();home()}else{UL.cur=null;hello();home();who(true)}

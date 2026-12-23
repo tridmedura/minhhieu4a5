@@ -139,8 +139,8 @@ main{padding-bottom:60px}
  <div class="glegend"><span id="lg1"></span><span id="lg2"></span><span id="lg3"></span></div>
  <div class="two">
   <div class="blk hon"><h3>Bảng vinh danh</h3><p class="lead" style="margin:0 0 10px">Những bạn chăm chỉ và giỏi nhất trên máy này. Cố gắng để vượt lên nhé!</p><ol id="honor"></ol></div>
-  <div class="blk me"><h3>Thành tích của <span id="mname"></span></h3><div class="mstat"><div class="fire-s"><b id="mstk">0</b><span>🔥 ngày liên tiếp</span></div><div><b id="mpts">0</b><span>điểm</span></div><div><b id="mgem">0</b><span>viên ngọc</span></div><div><b id="mlv">1</b><span>cấp rồng</span></div></div>
-  <div class="swk" id="swk"></div><p class="smsg" id="smsg"></p><p class="note" id="slong" style="text-align:center"></p></div></div>
+  <div class="blk me"><h3>Thành tích của <span id="mname"></span></h3><div class="mstat"><div class="fire-s"><b id="mstk">0</b><span>🔥 ngày liên tiếp</span></div><div><b id="mpts">0</b><span>điểm</span></div><div><b id="mgem">0</b><span>viên ngọc</span></div><div><b id="mlv">1</b><span>cấp bạn đồng hành</span></div></div>
+  <div class="swk" id="swk"></div><p class="smsg" id="smsg"></p><p class="note" id="slong" style="text-align:center"></p><div class="pcode"><button class="btn g" id="pcBtn">Lấy mã cho bố mẹ xem kết quả</button><p id="pcOut" class="pcout"></p></div></div></div>
  </div>
 </div></section>
 
@@ -149,6 +149,24 @@ main{padding-bottom:60px}
 .wcard{background:var(--card);border-radius:24px;padding:24px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .wcard h2{font-size:30px;margin:6px 0}
 .wcard input{width:100%;font-size:18px;margin:10px 0}
+#petm{position:fixed;inset:0;z-index:55;background:rgba(10,20,40,.6);display:grid;place-items:center;padding:16px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:480px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:10px 6px;font-weight:800}
+.pcard:hover{border-color:var(--sun)}.pcard.on{border-color:var(--ok);background:var(--okbg)}
+.pcode{margin-top:12px;text-align:center}.pcout{font-weight:700;margin:8px 0 0}.pcout .pcd{font:800 28px "Baloo 2",sans-serif;letter-spacing:4px;color:var(--coral)}
+#honor .hpet{flex:none;line-height:0}
+#ph{position:fixed;inset:0;z-index:58;background:var(--bg);overflow:auto}
+#ph .top{background:#0f9d8a;color:#fff;padding:16px 0}#ph .top .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#ph .top h2{flex:1;font-size:28px}
+#ph .top .btn{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6)}
+.phkids .btn{min-height:44px;padding:8px 14px}
+.phhead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.phhead h3{font-size:30px}
+@media(max-width:520px){.phhead{grid-template-columns:minmax(0,1fr);text-align:center}}
+.phst{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.phst div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center}.phst b{display:block;font:800 30px "Baloo 2",sans-serif;color:#0f9d8a;line-height:1.1}.phst span{font-weight:700;color:var(--mut);font-size:14px}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:170px;padding-top:6px}
+.cb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}.cb i{display:block;width:70%;background:#0f9d8a;border-radius:6px 6px 0 0;min-height:2px}.cb small{font-size:11px;color:var(--mut)}.cv{font-size:11px;font-weight:800}
+.subjr{display:grid;gap:12px}.sj{background:var(--bg);border-radius:14px;padding:12px 14px}.sj .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.sj .bar i{display:block;height:100%}.sj small{color:var(--mut);font-weight:700}.weak{margin:6px 0 0;font-size:14px}
+.pcc .btn{min-height:32px;padding:2px 10px;font-size:13px}
 .wl2{display:block;font-weight:800;margin-top:12px}.wcard input{margin:6px 0}
 .wrow{display:flex;gap:8px;margin-bottom:6px}.wrow .wpick{flex:1;text-align:left}.wrow .wdel{flex:none;font-size:14px;padding:8px 12px}
 </style>
@@ -160,7 +178,7 @@ main{padding-bottom:60px}
    <label class="wl2" for="pinIn">Mật khẩu</label><input id="pinIn" type="password" autocomplete="off" style="letter-spacing:0;font-size:18px;text-align:left">
    <p class="msg bad" id="pinMsg"></p><button class="btn" id="pinGo" style="width:100%;background:#14213d">Đăng nhập</button></div>
   <div id="admBody" hidden>
-   <div class="blk"><h3>Danh sách người học</h3><div class="scroll"><table class="ul"><thead><tr><th>Tên</th><th>Mã</th><th>Điểm</th><th>Ngọc</th><th>Chuỗi</th><th>Lượt làm bài</th><th>Số ngày học</th><th>Tổng thời gian</th><th>Lần học gần nhất</th><th></th></tr></thead><tbody id="admUsers"></tbody></table></div></div>
+   <div class="blk"><h3>Danh sách người học</h3><div class="scroll"><table class="ul"><thead><tr><th>Tên</th><th>Mã</th><th>Mã phụ huynh</th><th>Điểm</th><th>Ngọc</th><th>Chuỗi</th><th>Lượt làm bài</th><th>Số ngày học</th><th>Tổng thời gian</th><th>Lần học gần nhất</th><th></th></tr></thead><tbody id="admUsers"></tbody></table></div></div>
    <div class="blk"><h3>Nhật ký ôn tập của <span id="dname"></span></h3><p class="lead" id="dsum" style="margin:0 0 8px"></p><div class="scroll" style="max-height:420px;overflow-y:auto"><table class="tbl dia"><thead><tr><th>Ngày</th><th>Môn · Phần</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody id="diary"></tbody></table></div></div>
    <div class="blk bk" id="bkBlk"><h3>Sao lưu và chuyển dữ liệu sang máy khác</h3>
     <p>Bấm “Sao chép mã sao lưu”, gửi mã sang máy kia, dán vào ô bên dưới rồi bấm “Khôi phục”. Trùng tên sẽ được gộp và giữ kết quả tốt hơn.</p>
@@ -169,6 +187,24 @@ main{padding-bottom:60px}
     <p class="msg" id="bkMsg"></p></div>
    <div class="blk" id="pwBlk"><h3>Đổi mật khẩu quản trị</h3><div class="acts"><input id="pinNew" type="password" placeholder="Mật khẩu mới (ít nhất 6 kí tự)" aria-label="Mật khẩu mới" autocomplete="new-password"><button class="btn g" id="pinSave">Lưu mật khẩu mới</button></div><p class="msg" id="pinMsg2"></p></div>
   </div>
+ </div>
+</div>
+
+<div id="petm" hidden role="dialog" aria-modal="true" aria-labelledby="petT"><div class="wcard" style="width:min(640px,100%)">
+ <h2 id="petT">Chọn bạn đồng hành</h2>
+ <p style="margin:0 0 12px;color:var(--mut)">Bạn đồng hành lớn lên cùng em qua 10 cấp, mỗi cấp được thêm quà mới. Em có thể đổi bạn bất cứ lúc nào.</p>
+ <div class="pgrid" id="petGrid"></div>
+ <p style="text-align:center;margin:12px 0 0"><button class="btn g" id="petClose">Để sau</button></p>
+</div></div>
+
+<div id="ph" hidden>
+ <div class="top"><div class="wrap"><h2>Bố mẹ theo dõi học tập</h2><button class="btn" id="phClose">Đóng</button></div></div>
+ <div class="wrap" style="padding-top:20px;padding-bottom:40px">
+  <div id="phLogin" class="blk" style="max-width:440px;margin:30px auto"><h3>Đăng nhập phụ huynh</h3><p class="lead" style="margin:0">Nhập tên của con và <b>mã phụ huynh 6 số</b>. Con lấy mã ở mục “Thành tích của em”, hoặc nhờ thầy cô cấp.</p>
+   <label class="wl2" for="phName">Tên của con</label><input id="phName" maxlength="30" autocomplete="off" style="width:100%">
+   <label class="wl2" for="phCode">Mã phụ huynh</label><input id="phCode" type="password" inputmode="numeric" maxlength="6" autocomplete="off" style="width:100%">
+   <p class="msg bad" id="phMsg"></p><button class="btn" id="phGo" style="width:100%;background:#14213d">Xem kết quả học tập</button></div>
+  <div id="phBody" hidden><div class="tabs phkids" id="phKids" style="flex-wrap:wrap;border:0"></div><div id="phRep"></div></div>
  </div>
 </div>
 
@@ -183,6 +219,7 @@ main{padding-bottom:60px}
  <p class="msg bad" id="wmsg"></p>
  <button class="btn" id="wgo" style="width:100%">Vào học</button>
  <p class="note" style="text-align:center;font-size:13px">Quên mã? Em hãy hỏi bố mẹ hoặc thầy cô nhé.</p>
+ <button class="btn g" id="wph" style="width:100%;margin-top:6px">Bố mẹ xem kết quả học tập</button>
  <p style="text-align:center;margin:12px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn g" id="wclose">Đóng</button></p>
 </div></div>
 
@@ -864,10 +901,17 @@ function gem(c,lv,sz){ // lv: 0 trống, 1-2 ngọc, 3 ngọc sáng
  return `<svg class="gem" width="${w}" height="${w}" viewBox="0 0 40 40" aria-label="${lv===3?'Ngọc sáng':'Ngọc'}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${lv===3?'<circle cx="20" cy="20" r="19" fill="#ffc93c" opacity=".35"/>':''}<path d="M12 6h16l8 10-16 20L4 16z" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 16h32M12 6l4 10 4-10 4 10 4-10M16 16l4 20 4-20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 6h16l8 10H4z" fill="url(#${id})"/>${lv===3?'<path d="M33 3l1.2 3 3 1.2-3 1.2L33 11.4l-1.2-3-3-1.2 3-1.2zM6 26l.9 2 2 .9-2 .9L6 32l-.9-2.2-2-.9 2-.9z" fill="#ffc93c"/>':''}</svg>`;
 }
 function points(bb){bb=bb||best;let p=0;SUBJ.forEach(s=>{const b=bb[s.id]||{};s.sec.forEach((x,k)=>{if(b[k]!=null)p+=starsOf(b[k],x.i.length)*10})});return p}
-function dcard(){const p=points(),l=lvOf(p),nx=LV[l+1];
- $('#dcard').innerHTML=`<div class="dcard">${dragon(l,170)}<div><div class="lvl">Cấp ${l+1}/5</div><h3>${LV[l][1]}</h3><p style="margin:4px 0">${LV[l][2]}</p>${nx?`<div class="bar"><i style="width:${(p-LV[l][0])/(nx[0]-LV[l][0])*100}%"></i></div><small style="font-weight:700;color:var(--mut)">Còn ${nx[0]-p} điểm nữa để lên “${nx[1]}”</small>`:'<p style="font-weight:800;color:var(--ok)">Rồng đã đạt cấp cao nhất. Tuyệt vời!</p>'}<div class="dsteps">${LV.map((x,i)=>`<span class="${i<=l?'on':''}">${x[0]} điểm</span>`).join('')}</div></div></div>`;
+function dcard(){const p=points(),l=lvOf(p),nx=LV[l+1],pet=curPet(),P=PETS[pet];
+ $('#dcard').innerHTML=`<div class="dcard">${petSVG(pet,l,170)}<div><div class="lvl">${P.n} của em · Cấp ${l+1}/${LV.length}</div><h3>${LV[l][1]}</h3><p style="margin:4px 0">${lvDesc(l)}</p>${nx?`<div class="bar"><i style="width:${(p-LV[l][0])/(nx[0]-LV[l][0])*100}%"></i></div><small style="font-weight:700;color:var(--mut)">Còn ${nx[0]-p} điểm nữa để lên cấp ${l+2}: “${nx[1]}”</small>`:'<p style="font-weight:800;color:var(--ok)">Đã đạt cấp cao nhất. Tuyệt vời!</p>'}<div class="dsteps">${LV.map((x,i)=>`<span class="${i<=l?'on':''}" title="${x[1]} – ${x[0]} điểm">${i+1}</span>`).join('')}</div><button class="btn g" id="petBtn" style="margin-top:10px;min-height:40px">Đổi bạn đồng hành</button></div></div>`;
+ $('#petBtn').onclick=()=>petPick(true);
  if(U&&U.lv==null){U.lv=l;saveU()}
 }
+function petPick(open){
+ $('#petm').hidden=!open;if(!open)return;const l=Math.max(2,lvOf(points()));
+ $('#petGrid').innerHTML=PET_IDS.map(id=>`<button class="pcard ${U&&U.pet===id?'on':''}" data-p="${id}">${petSVG(id,l,110)}<b>${PETS[id].n}</b></button>`).join('');
+}
+$('#petGrid').onclick=e=>{const b=e.target.closest('.pcard');if(!b||!U)return;U.pet=b.dataset.p;saveU();if(ONLINE){const t=store('on4-tok');if(t)api('pet',{pet:U.pet},t)}petPick(false);home()};
+$('#petClose').onclick=()=>{if(U&&!U.pet){U.pet='rong';saveU()}petPick(false);home()};
 function collection(){
  dcard();
  let pts=0,cnt=0;
@@ -878,22 +922,77 @@ function collection(){
  $('#lg1').innerHTML=gem('#999',0,20)+' Chưa có';$('#lg2').innerHTML=gem('#1e6fd9',1,20)+' 1–2 sao: 10–20 điểm';$('#lg3').innerHTML=gem('#1e6fd9',3,20)+' 3 sao: ngọc sáng, 30 điểm';
 }
 
-/* ---------- Rồng con ---------- */
-const LV=[[0,'Trứng rồng','Làm bài đạt sao để trứng nở nhé!'],[30,'Rồng con mới nở','Rồng con vừa chui ra khỏi vỏ!'],[200,'Rồng nhí','Rồng nhí đã biết đi và mọc cánh nhỏ.'],[600,'Rồng thiếu niên','Cánh to hơn, sừng dài hơn, sắp bay được rồi!'],[1200,'Rồng thần bay lượn','Rồng đã bay lên mây, giữ viên ngọc tri thức!']];
+/* ---------- Bạn đồng hành (6 con vật, 10 cấp) ---------- */
+const PETS={
+ rong:{n:'Rồng con',c:'#21a89a',d:'#167a70',b:'#ffd56b',a:'#f2a93b'},
+ meo:{n:'Mèo con',c:'#f4a259',d:'#b8682a',b:'#fff1dc',a:'#ff8fa3'},
+ cun:{n:'Cún con',c:'#c98b5a',d:'#7f5130',b:'#f5e3cf',a:'#ff7a7a'},
+ tho:{n:'Thỏ con',c:'#efeaf6',d:'#a99cbf',b:'#ffffff',a:'#ff9ec4'},
+ cut:{n:'Cánh cụt',c:'#2f3b52',d:'#141b28',b:'#ffffff',a:'#ffb02e'},
+ cu:{n:'Cú mèo',c:'#9b6b43',d:'#5e3b20',b:'#f3dfc1',a:'#ffb02e'}};
+const PET_IDS=Object.keys(PETS);
+const LV=[[0,'Quả trứng bí ẩn','Làm bài đạt sao để trứng nở nhé!'],[30,'Mới nở','{n} vừa chui ra khỏi vỏ!'],[100,'Tập đi','{n} đã biết đi rồi.'],[200,'Học trò nhỏ','Được tặng khăn quàng đỏ của học trò ngoan.'],[320,'Chăm ngoan','Có quyển sách để học cùng em.'],[460,'Thông thái','Đeo kính thông thái, đọc thật nhiều sách.'],[620,'Siêu nhân nhí','Khoác áo choàng siêu nhân nhí!'],[800,'Nhà vô địch','Đeo huy chương nhà vô địch!'],[1000,'Hoàng gia','Đội vương miện hoàng gia!'],[1250,'Huyền thoại','Bay trên mây cạnh cầu vồng, trở thành huyền thoại!']];
 const lvOf=p=>LV.reduce((l,x,i)=>p>=x[0]?i:l,0);
-function dragon(l,w){
- const C='#21a89a',D='#167a70',B='#ffd56b',H='#f2a93b';
- const eyes=`<circle cx="86" cy="64" r="10" fill="#fff"/><circle cx="114" cy="64" r="10" fill="#fff"/><circle cx="88" cy="66" r="6" fill="#1b2433"/><circle cx="116" cy="66" r="6" fill="#1b2433"/><circle cx="90" cy="63" r="2.2" fill="#fff"/><circle cx="118" cy="63" r="2.2" fill="#fff"/>`;
- const head=`<path d="M78 40q-6-16 4-24 0 12 6 18zM122 40q6-16-4-24 0 12-6 18z" fill="${H}"/><path d="M88 34l4-12 6 10 4-12 4 12 6-10 2 12" fill="${B}" stroke="${H}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="100" cy="66" rx="38" ry="32" fill="${C}"/><ellipse cx="100" cy="84" rx="24" ry="14" fill="#5fd0c3"/><circle cx="92" cy="82" r="2.5" fill="${D}"/><circle cx="108" cy="82" r="2.5" fill="${D}"/><path d="M92 90q8 6 16 0" fill="none" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/><circle cx="72" cy="78" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="128" cy="78" r="6" fill="#ff8fa3" opacity=".7"/>${eyes}`;
- const body=(wing)=>`${wing?`<path d="M62 112q-${30+wing}-${20+wing}-${44+wing}-${6+wing/2} ${16} 6 ${10+wing/3} ${22+wing/3} ${18} -6 ${8} ${16} 26 22z" fill="#7fe0d4" stroke="${D}" stroke-width="2"/><path d="M138 112q${30+wing}-${20+wing} ${44+wing}-${6+wing/2} -16 6 -${10+wing/3} ${22+wing/3} -18 -6 -8 16 -26 22z" fill="#7fe0d4" stroke="${D}" stroke-width="2"/>`:''}<path d="M138 150q34 4 40-18 4-12-8-14 6 14-10 20-14 4-26-2z" fill="${C}"/><path d="M170 118l8-6-2 10z" fill="${H}"/><ellipse cx="100" cy="138" rx="42" ry="44" fill="${C}"/><ellipse cx="100" cy="146" rx="26" ry="32" fill="${B}"/><path d="M80 134h40M78 148h44M82 162h36" stroke="${H}" stroke-width="2.5"/><ellipse cx="78" cy="178" rx="14" ry="9" fill="${D}"/><ellipse cx="122" cy="178" rx="14" ry="9" fill="${D}"/><path d="M66 128q-10 10-2 20" stroke="${D}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M134 128q10 10 2 20" stroke="${D}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
- let s='';
- if(l===0)s=`<g class="wob"><ellipse cx="100" cy="112" rx="58" ry="74" fill="#fff4d6" stroke="${H}" stroke-width="3"/><circle cx="78" cy="88" r="10" fill="#7fe0d4"/><circle cx="118" cy="70" r="7" fill="#7fe0d4"/><circle cx="122" cy="130" r="12" fill="#7fe0d4"/><circle cx="82" cy="146" r="8" fill="#7fe0d4"/><circle cx="102" cy="108" r="5" fill="#7fe0d4"/></g>`;
- if(l===1)s=`<g class="bob"><g transform="translate(0 44)">${head}</g></g><path d="M40 128l14-12 12 14 14-14 12 14 16-14 12 14 14-14 12 14 14-12v32q0 40-60 40t-60-40z" fill="#fff4d6" stroke="${H}" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="160" r="8" fill="#7fe0d4"/><circle cx="124" cy="150" r="10" fill="#7fe0d4"/>`;
- if(l===2)s=`<g class="bob">${body(0)}<path d="M70 110q-16-10-18 4 10 0 18 6zM130 110q16-10 18 4-10 0-18 6z" fill="#7fe0d4" stroke="${D}" stroke-width="2"/>${head}</g>`;
- if(l===3)s=`<g class="bob">${body(14)}${head}</g>`;
- if(l===4)s=`<g class="fly"><g transform="translate(100 96) scale(.86) translate(-100 -110)">${body(30)}${head}</g></g><g transform="translate(150 28) scale(1.1)"><circle cx="20" cy="20" r="19" fill="#ffc93c" opacity=".35"/><path d="M12 6h16l8 10-16 20L4 16z" fill="#ff6b57" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 16h32M12 6l4 10 4-10 4 10 4-10M16 16l4 20 4-20" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/></g><g fill="#fff" stroke="#cfe3f5" stroke-width="2"><path d="M14 186q0-14 16-12 4-12 18-8 12-6 18 6 14 0 12 14z"/><path d="M136 190q0-12 14-10 6-10 18-4 14-2 14 14z"/></g>`;
- return `<svg class="drg" width="${w}" height="${w}" viewBox="0 0 200 210" role="img" aria-label="${LV[l][1]}">${s}</svg>`;
+const curPet=()=>(U&&PETS[U.pet])?U.pet:'rong';
+const lvDesc=(l,pet)=>LV[l][2].replace('{n}',PETS[pet||curPet()].n);
+let pid=0;
+function petHead(pet,o){const P=PETS[pet],c=P.c,d=P.d,b=P.b,a=P.a;let s='';
+ // tai, sừng phía sau đầu
+ if(pet==='meo')s+=`<path d="M64 66 72 24 96 50Z M136 66 128 24 104 50Z" fill="${c}" stroke="${d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M71 56 75 36 88 50Z M129 56 125 36 112 50Z" fill="${a}"/>`;
+ if(pet==='tho')s+=`<ellipse cx="82" cy="30" rx="12" ry="34" fill="${c}" stroke="${d}" stroke-width="2.5"/><ellipse cx="118" cy="30" rx="12" ry="34" fill="${c}" stroke="${d}" stroke-width="2.5"/><ellipse cx="82" cy="32" rx="5" ry="24" fill="${a}"/><ellipse cx="118" cy="32" rx="5" ry="24" fill="${a}"/>`;
+ if(pet==='rong')s+=`<path d="M78 46q-6-18 4-26 0 12 6 20zM122 46q6-18-4-26 0 12-6 20z" fill="${a}"/><path d="M88 40l4-12 6 10 4-12 4 12 6-10 2 12" fill="${b}" stroke="${a}" stroke-width="2" stroke-linejoin="round"/>`;
+ if(pet==='cu')s+=`<path d="M62 60 66 30 86 50Z M138 60 134 30 114 50Z" fill="${d}"/>`;
+ // đầu
+ s+=pet==='cu'?`<ellipse cx="100" cy="82" rx="44" ry="40" fill="${c}" stroke="${d}" stroke-width="2.5"/>`:`<circle cx="100" cy="82" r="40" fill="${c}" stroke="${d}" stroke-width="2.5"/>`;
+ if(pet==='cun')s+=`<ellipse cx="62" cy="88" rx="13" ry="27" transform="rotate(18 62 88)" fill="${d}"/><ellipse cx="138" cy="88" rx="13" ry="27" transform="rotate(-18 138 88)" fill="${d}"/>`;
+ // mặt
+ if(pet==='cut')s+=`<path d="M100 60c-14-8-34 0-34 22s14 34 34 34 34-12 34-34-20-30-34-22z" fill="${b}"/>`;
+ else if(pet==='cu')s+=`<circle cx="83" cy="80" r="18" fill="${b}" stroke="${a}" stroke-width="2"/><circle cx="117" cy="80" r="18" fill="${b}" stroke="${a}" stroke-width="2"/>`;
+ else s+=`<ellipse cx="100" cy="97" rx="21" ry="14" fill="${pet==='rong'?'#5fd0c3':b}"/>`;
+ const big=pet==='cu',er=big?10:9,pr=big?6.5:5.5,ex=big?83:86,ex2=big?117:114;
+ s+=`<circle cx="${ex}" cy="${big?80:78}" r="${er}" fill="#fff"/><circle cx="${ex2}" cy="${big?80:78}" r="${er}" fill="#fff"/><circle cx="${ex+1.5}" cy="${big?81:80}" r="${pr}" fill="#1b2433"/><circle cx="${ex2+1.5}" cy="${big?81:80}" r="${pr}" fill="#1b2433"/><circle cx="${ex+3.5}" cy="${big?78:77}" r="2.2" fill="#fff"/><circle cx="${ex2+3.5}" cy="${big?78:77}" r="2.2" fill="#fff"/>`;
+ if(pet==='meo')s+=`<path d="M96 91h8l-4 5z" fill="${a}"/><path d="M94 99q3 4 6 0q3 4 6 0" fill="none" stroke="${d}" stroke-width="2" stroke-linecap="round"/><path d="M60 92h18M60 99l18-3M140 92h-18M140 99l-18-3" stroke="${d}" stroke-width="1.6"/>`;
+ if(pet==='cun')s+=`<ellipse cx="100" cy="92" rx="7" ry="5" fill="#1b2433"/><path d="M93 100q7 6 14 0" fill="none" stroke="${d}" stroke-width="2" stroke-linecap="round"/><path d="M97 103q3 8 6 0z" fill="${a}"/>`;
+ if(pet==='tho')s+=`<path d="M96 92h8l-4 4z" fill="${a}"/><path d="M95 99q5 4 10 0" fill="none" stroke="${d}" stroke-width="2"/><rect x="96" y="100" width="4" height="6" rx="1" fill="#fff" stroke="${d}"/><rect x="100.5" y="100" width="4" height="6" rx="1" fill="#fff" stroke="${d}"/>`;
+ if(pet==='rong')s+=`<circle cx="93" cy="95" r="2.5" fill="${d}"/><circle cx="107" cy="95" r="2.5" fill="${d}"/><path d="M92 103q8 6 16 0" fill="none" stroke="${d}" stroke-width="2.5" stroke-linecap="round"/>`;
+ if(pet==='cut')s+=`<path d="M91 94h18l-9 11z" fill="${a}"/>`;
+ if(pet==='cu')s+=`<path d="M95 92h10l-5 11z" fill="${a}"/>`;
+ if(pet!=='cu'&&pet!=='cut')s+=`<circle cx="72" cy="96" r="6" fill="#ff8fa3" opacity=".6"/><circle cx="128" cy="96" r="6" fill="#ff8fa3" opacity=".6"/>`;
+ if(o&&o.glasses){const r=big?20:13;s+=`<g fill="none" stroke="#1b2433" stroke-width="2.5"><circle cx="${ex}" cy="${big?80:78}" r="${r}"/><circle cx="${ex2}" cy="${big?80:78}" r="${r}"/><path d="M${ex+r} 78h${ex2-ex-2*r}"/></g>`}
+ if(o&&o.crown)s+=`<path d="M74 50 78 24 90 38 100 18 110 38 122 24 126 50Z" fill="#ffc93c" stroke="#e09f00" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="40" r="4" fill="#e63946"/><circle cx="84" cy="43" r="3" fill="#3a86ff"/><circle cx="116" cy="43" r="3" fill="#3a86ff"/>`;
+ return s}
+function petBody(pet,l){const P=PETS[pet],c=P.c,d=P.d,b=P.b,a=P.a;let s='';
+ if(l>=6)s+=`<path d="M62 118Q100 110 138 118L160 196Q100 210 40 196Z" fill="#7b2cbf" stroke="#4a1680" stroke-width="2"/>`;
+ if(pet==='rong'){const w=l>=6?26:l>=4?14:6;s+=`<path d="M62 132q-${30+w}-${18+w}-${44+w}-${6+w/2} 16 6 ${10+w/3} ${22+w/3} 18-6 8 16 26 22z" fill="#7fe0d4" stroke="${d}" stroke-width="2"/><path d="M138 132q${30+w}-${18+w} ${44+w}-${6+w/2}-16 6-${10+w/3} ${22+w/3}-18-6-8 16-26 22z" fill="#7fe0d4" stroke="${d}" stroke-width="2"/><path d="M138 170q34 4 40-18 4-12-8-14 6 14-10 20-14 4-26-2z" fill="${c}"/>`}
+ if(pet==='meo')s+=`<path d="M136 172q40-4 32-46" fill="none" stroke="${d}" stroke-width="13" stroke-linecap="round"/><path d="M136 172q40-4 32-46" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`;
+ if(pet==='cun')s+=`<path d="M138 168q24-6 24-30" fill="none" stroke="${d}" stroke-width="10" stroke-linecap="round"/>`;
+ if(pet==='tho')s+=`<circle cx="142" cy="178" r="11" fill="#fff" stroke="${d}" stroke-width="2"/>`;
+ s+=`<ellipse cx="100" cy="152" rx="44" ry="42" fill="${c}" stroke="${d}" stroke-width="2.5"/>`;
+ s+=pet==='cut'?`<ellipse cx="100" cy="158" rx="32" ry="34" fill="${b}"/>`:`<ellipse cx="100" cy="160" rx="27" ry="29" fill="${b}"/>`;
+ if(pet==='rong')s+=`<path d="M80 150h40M78 163h44M82 176h36" stroke="${a}" stroke-width="2.5"/>`;
+ if(pet==='cu')s+=`<path d="M88 148l5 5 5-5M102 148l5 5 5-5M88 164l5 5 5-5M102 164l5 5 5-5M95 178l5 5 5-5" fill="none" stroke="${a}" stroke-width="2"/>`;
+ const ft=(pet==='cut'||pet==='cu')?a:d;
+ s+=`<ellipse cx="78" cy="192" rx="15" ry="8" fill="${ft}"/><ellipse cx="122" cy="192" rx="15" ry="8" fill="${ft}"/>`;
+ if(pet==='cut')s+=`<path d="M58 132q-16 26-6 46 8-10 12-24zM142 132q16 26 6 46-8-10-12-24z" fill="${d}"/>`;
+ else if(pet==='cu')s+=`<path d="M58 130q-10 30 6 50 10-18 8-44zM142 130q10 30-6 50-10-18-8-44z" fill="${d}"/>`;
+ else s+=`<ellipse cx="60" cy="152" rx="10" ry="17" transform="rotate(18 60 152)" fill="${c}" stroke="${d}" stroke-width="2"/><ellipse cx="140" cy="152" rx="10" ry="17" transform="rotate(-18 140 152)" fill="${c}" stroke="${d}" stroke-width="2"/>`;
+ if(l>=3)s+=`<path d="M66 118q34 14 68 0l-2 10q-32 13-64 0z" fill="#e63946"/><path d="M116 124l12 24-13-3z" fill="#c1121f"/>`;
+ if(l>=4)s+=`<g transform="rotate(-14 136 162)"><rect x="124" y="146" width="26" height="32" rx="3" fill="#3a86ff" stroke="#1d4ed8" stroke-width="2"/><path d="M129 154h16M129 160h16M129 166h10" stroke="#fff" stroke-width="2"/></g>`;
+ if(l>=7)s+=`<path d="M92 130l8 14 8-14" fill="none" stroke="#3a86ff" stroke-width="4"/><circle cx="100" cy="150" r="10" fill="#ffc93c" stroke="#e09f00" stroke-width="2"/><path d="M100 144l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#fff"/>`;
+ return s}
+function petSVG(pet,l,w){
+ pet=PETS[pet]?pet:'rong';const P=PETS[pet];w=w||170;let s='';
+ if(l===0)s=`<g class="wob"><ellipse cx="100" cy="116" rx="58" ry="74" fill="#fff4d6" stroke="${P.a}" stroke-width="3"/><circle cx="78" cy="92" r="10" fill="${P.c}"/><circle cx="118" cy="74" r="7" fill="${P.c}"/><circle cx="122" cy="134" r="12" fill="${P.c}"/><circle cx="82" cy="150" r="8" fill="${P.c}"/><circle cx="102" cy="112" r="5" fill="${P.c}"/></g>`;
+ else if(l===1)s=`<g class="bob"><g transform="translate(0 46)">${petHead(pet)}</g></g><path d="M40 132l14-12 12 14 14-14 12 14 16-14 12 14 14-14 12 14 14-12v32q0 40-60 40t-60-40z" fill="#fff4d6" stroke="${P.a}" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="164" r="8" fill="${P.c}"/><circle cx="124" cy="154" r="10" fill="${P.c}"/>`;
+ else{const sc=[0,0,.8,.86,.9,.94,.97,1,1,1][l];
+  let pre='';if(l>=9)pre=`<path d="M10 170a90 90 0 0 1 180 0" fill="none" stroke="#ff6b57" stroke-width="7" opacity=".85"/><path d="M20 170a80 80 0 0 1 160 0" fill="none" stroke="#ffc93c" stroke-width="7" opacity=".85"/><path d="M30 170a70 70 0 0 1 140 0" fill="none" stroke="#22a861" stroke-width="7" opacity=".85"/><path d="M40 170a60 60 0 0 1 120 0" fill="none" stroke="#3a86ff" stroke-width="7" opacity=".85"/>`;
+  const lift=l>=9?-14:0;
+  s=pre+`<g class="${l>=9?'fly':'bob'}"><g transform="translate(0 ${lift}) translate(100 200) scale(${sc}) translate(-100 -200)">${petBody(pet,l)}${petHead(pet,{glasses:l>=5,crown:l>=8})}</g></g>`;
+  if(l>=9)s+=`<g fill="#fff" stroke="#cfe3f5" stroke-width="2"><path d="M30 204q0-14 16-12 4-12 18-8 12-6 18 6 14 0 12 14z"/><path d="M110 206q0-12 14-10 6-10 18-4 14-2 14 14z"/></g><path d="M24 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM176 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM160 18l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#ffc93c"/>`;
+ }
+ return `<svg class="drg" width="${w}" height="${w}" viewBox="0 0 200 212" role="img" aria-label="${P.n} – ${LV[l][1]}">${s}</svg>`;
 }
+const dragon=(l,w,pet)=>petSVG(pet||curPet(),l,w);
 
 /* ---------- Trang chủ ---------- */
 let best={},U=null,UL=store('on4-users')||{list:[],cur:null};
@@ -998,7 +1097,7 @@ function render(){
    else if(!s)st.win=`<div class="fb neu">Đạt từ 1 sao (đúng một nửa số câu) để nhận ngọc nhé!</div>`}
   if(st.k!=null&&st.lvup==null){const l=lvOf(points()),old=U.lv||0;st.lvup=l>old?l:0;if(l>old){U.lv=l;saveU()}}
   if(ONLINE&&st.logEntry&&!st.synced){st.synced=1;U.pend=(U.pend||[]).concat([st.logEntry]);saveU();sync()}
-  if(st.lvup&&!st.lvshown){st.lvshown=1;st.win=(st.win||'')+`<div class="win">${dragon(st.lvup,150)}<b>Rồng của em đã lên cấp ${st.lvup+1}: ${LV[st.lvup][1]}!</b>${LV[st.lvup][2]}</div>`}
+  if(st.lvup&&!st.lvshown){st.lvshown=1;st.win=(st.win||'')+`<div class="win">${dragon(st.lvup,150)}<b>${PETS[curPet()].n} của em lên cấp ${st.lvup+1}: ${LV[st.lvup][1]}!</b>${lvDesc(st.lvup)}</div>`}
   if(st.logged&&U&&!st.hadToday&&st.sw==null){const n=streakOf(mySet()),m=MILES.find(x=>x[0]===n);st.sw=`<div class="win sw"><span class="fire">🔥</span><b>${n>1?'Chuỗi học tăng lên '+n+' ngày liên tiếp!':'Em đã bắt đầu chuỗi ngày học!'}</b>${m?m[1]:'Ngày mai quay lại để chuỗi dài thêm nhé.'}</div>`}
   win=(st.sw||'')+(st.win||'');
   box.innerHTML=`<div class="qcard res"><p class="tag">${esc(st.title)}</p>${st.timeout?'<p style="font-size:22px;font-weight:800;color:var(--no);margin:4px 0">Hết giờ! Các câu chưa làm được tính là sai.</p>':''}<p style="font-weight:700;color:var(--mut);margin:0 0 8px">Thời gian làm bài: ${fmt(st.t1-st.t0)}${st.end?' / '+fmt(st.end-st.t0):''}</p><div class="big">${ok.length}/${st.items.length}</div><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div>${win}
@@ -1160,14 +1259,17 @@ function admUsers(){
  if(ONLINE)return onAdmUsers();
  const fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
  $('#admUsers').innerHTML=UL.list.length?UL.list.map(u=>{const d=store('on4-u-'+u.id)||{},b=d.best||{},lg=d.log||[];const days=new Set(lg.map(l=>new Date(l.t).toDateString())).size,tot=lg.reduce((n,l)=>n+l.d,0);
-  return `<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td>${u.code?esc(u.code):'–'}</td><td>${points(b)}</td><td>${gemsOf(b)}</td><td>🔥${streakOf(daysOf(lg))}</td><td>${lg.length}</td><td>${days}</td><td>${Math.round(tot/60)} phút</td><td>${lg[0]?fmtD(lg[0].t):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${u.id}">Xem nhật ký</button><button class="btn g" data-r="${u.id}">Đặt lại mã</button><button class="btn g" data-x="${u.id}">Xoá</button></div></td></tr>`}).join(''):'<tr><td colspan="10">Chưa có người học nào.</td></tr>';
+  return `<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td>${u.code?esc(u.code):'–'}</td><td class="pcc">${u.pc?esc(u.pc):'–'} <button class="btn g" data-pc="${u.id}">Tạo mã</button></td><td>${points(b)}</td><td>${gemsOf(b)}</td><td>🔥${streakOf(daysOf(lg))}</td><td>${lg.length}</td><td>${days}</td><td>${Math.round(tot/60)} phút</td><td>${lg[0]?fmtD(lg[0].t):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${u.id}">Xem nhật ký</button><button class="btn g" data-r="${u.id}">Đặt lại mã</button><button class="btn g" data-x="${u.id}">Xoá</button></div></td></tr>`}).join(''):'<tr><td colspan="11">Chưa có người học nào.</td></tr>';
  [...$('#admUsers').querySelectorAll('td b')].forEach((b,i)=>b.textContent=UL.list[i].name);
 }
 $('#admClose').onclick=()=>{$('#adm').hidden=true;$('#admBody').hidden=true;if(location.hash==='#quan-tri')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}hello();home();if(!UL.cur)who(true)};
 const admHash=()=>{if(location.hash==='#quan-tri')admOpen()};addEventListener('hashchange',admHash);
 {let n=0,tm;$('#ttl').addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(n>=5){n=0;admOpen()}})}
 $('#pinGo').onclick=pinGo;$('#pinIn').onkeydown=e=>{if(e.key==='Enter')pinGo()};
-$('#admUsers').onclick=e=>{const b=e.target.closest('[data-v]'),r=e.target.closest('[data-r]'),x=e.target.closest('[data-x]');
+$('#admUsers').onclick=async e=>{const b=e.target.closest('[data-v]'),r=e.target.closest('[data-r]'),x=e.target.closest('[data-x]'),pc=e.target.closest('[data-pc]');
+ if(pc){if(!pc.dataset.sure){pc.dataset.sure=1;pc.textContent='Bấm lần nữa (mã cũ hết hiệu lực)';pc.style.color='var(--no)';return}
+  let code;if(ONLINE){const q=await api('admin/pcode',{id:pc.dataset.pc},admTok());if(q.status===401)return admAuthFail();code=q.code}else{const u=UL.list.find(v=>v.id===pc.dataset.pc);code=String(Math.floor(100000+Math.random()*900000));u.pc=code;saveUL()}
+  if(code){const td=pc.closest('td');td.textContent='Mã mới: '+code;td.style.fontWeight='800';td.style.color='var(--ok)'}return}
  if(ONLINE)return onAdmAct(b,r,x);
  if(b){admSel=b.dataset.v;admUsers();diary()}
  if(r){const u=UL.list.find(v=>v.id===r.dataset.r);if(r.dataset.sure){u.code=String(Math.floor(1000+Math.random()*9000));saveUL();admUsers()}else{r.dataset.sure=1;r.textContent='Bấm lần nữa để tạo mã mới';r.style.color='var(--no)'}}
@@ -1177,7 +1279,7 @@ function who(open){
  $('#who').hidden=!open;if(!open)return;
  $('#wclose').hidden=!UL.cur;$('#wname').value='';$('#wcode').value='';$('#wmsg').textContent='';setTimeout(()=>$('#wname').focus(),50);
 }
-function pick(id){loadU(id);who(false);hello();home()}
+function pick(id){loadU(id);who(false);hello();home();if(!U.pet)petPick(true)}
 function addUser(){
  if(ONLINE)return onLogin();
  const n=$('#wname').value.replace(/\s+/g,' ').trim().slice(0,30),c=$('#wcode').value.trim(),m=$('#wmsg');
@@ -1193,14 +1295,14 @@ function addUser(){
  if(UL.list.length===1){const ob=store('on4-best');if(ob){store('on4-u-'+id,{best:ob,lv:store('on4-lv'),log:[]})}}
  saveUL();pick(id);
 }
-function hello(){$('#hname').textContent=curName();$('.hello').hidden=!curName()}
+function hello(){$('#hname').textContent=curName();$('.hello').hidden=!curName();$('#pcOut').textContent='';const b=$('#pcBtn');delete b.dataset.sure;b.textContent='Lấy mã cho bố mẹ xem kết quả';if(!curName())$('#mname').textContent=''}
 $('#wgo').onclick=addUser;$('#wname').onkeydown=e=>{if(e.key==='Enter')$('#wcode').focus()};$('#wcode').onkeydown=e=>{if(e.key==='Enter')addUser()};
 $('#wclose').onclick=()=>{if(UL.cur)who(false)};
 $('#hswitch').onclick=()=>{if(ONLINE){store('on4-tok',null);UL={list:[],cur:null}}UL.cur=null;U=null;best={};saveUL();hello();home();who(true)};
 function honor(){
  if(ONLINE)return onHonor();
- const rows=UL.list.map(u=>{const d=store('on4-u-'+u.id)||{};const b=d.best||{};return{name:u.name,st:streakOf(daysOf(d.log)),p:points(b),g:SUBJ.reduce((n,s)=>n+s.sec.filter((x,k)=>(b[s.id]||{})[k]!=null&&starsOf(b[s.id][k],x.i.length)>0).length,0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p||b.g-a.g||a.name.localeCompare(b.name,'vi'));
- $('#honor').innerHTML=rows.length?rows.slice(0,10).map((r,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><b></b>${r.st>=2?`<span class="hs" title="Chuỗi ngày học">🔥${r.st}</span>`:''}<span class="hp">${r.p} điểm<small>${r.g} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
+ const rows=UL.list.map(u=>{const d=store('on4-u-'+u.id)||{};const b=d.best||{};return{name:u.name,pet:d.pet,st:streakOf(daysOf(d.log)),p:points(b),g:SUBJ.reduce((n,s)=>n+s.sec.filter((x,k)=>(b[s.id]||{})[k]!=null&&starsOf(b[s.id][k],x.i.length)>0).length,0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p||b.g-a.g||a.name.localeCompare(b.name,'vi'));
+ $('#honor').innerHTML=rows.length?rows.slice(0,10).map((r,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><span class="hpet">${petSVG(r.pet,Math.max(2,lvOf(r.p)),40)}</span><b></b>${r.st>=2?`<span class="hs" title="Chuỗi ngày học">🔥${r.st}</span>`:''}<span class="hp">${r.p} điểm<small>${r.g} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
  [...$('#honor').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i].name);
 }
 let admSel=null;
@@ -1212,7 +1314,7 @@ function diary(){
  $('#diary').innerHTML=Ux.log.length?Ux.log.slice(0,30).map(l=>`<tr><td>${fmtD(+l.t)}</td><td><b style="color:${/^#[0-9a-f]{6}$/i.test(l.c)?l.c:'#1e6fd9'}">${esc(l.s)}</b><br><small>${esc(l.p)}</small></td><td>${+l.ok|0}/${+l.n|0}</td><td>${Math.floor((+l.d|0)/60)}′${String((+l.d|0)%60).padStart(2,'0')}″</td></tr>`).join(''):'<tr><td colspan="4">Chưa có lượt ôn tập nào.</td></tr>';
  {const days=new Set(Ux.log.map(l=>new Date(l.t).toDateString())).size,tot=Ux.log.reduce((n,l)=>n+l.d,0);$('#dsum').textContent=Ux.log.length+' lượt làm bài · '+days+' ngày ôn tập · tổng '+Math.round(tot/60)+' phút'}
 }
-$('#bkCopy').onclick=async()=>{const all={v:1,users:UL.list.map(u=>({name:u.name,code:u.code,data:store('on4-u-'+u.id)}))};const s=JSON.stringify(all);$('#bkText').value=s;try{await navigator.clipboard.writeText(s);$('#bkMsg').textContent='Đã sao chép mã sao lưu. Hãy dán vào Zalo hoặc ghi chú để giữ lại.'}catch(e){$('#bkText').select();$('#bkMsg').textContent='Hãy bôi đen mã bên dưới rồi sao chép (Ctrl+C).'}};
+$('#bkCopy').onclick=async()=>{const all={v:1,users:UL.list.map(u=>({name:u.name,code:u.code,pc:u.pc,data:store('on4-u-'+u.id)}))};const s=JSON.stringify(all);$('#bkText').value=s;try{await navigator.clipboard.writeText(s);$('#bkMsg').textContent='Đã sao chép mã sao lưu. Hãy dán vào Zalo hoặc ghi chú để giữ lại.'}catch(e){$('#bkText').select();$('#bkMsg').textContent='Hãy bôi đen mã bên dưới rồi sao chép (Ctrl+C).'}};
 $('#bkLoad').onclick=()=>{let o;try{o=JSON.parse($('#bkText').value)}catch(e){$('#bkMsg').textContent='Mã sao lưu không đúng. Hãy dán lại toàn bộ mã.';return}
  if(!o||!Array.isArray(o.users)){$('#bkMsg').textContent='Mã sao lưu không đúng.';return}
  o.users.forEach(x=>{if(!x||!x.name||!x.data)return;let u=UL.list.find(v=>v.name.toLowerCase()===String(x.name).toLowerCase());
@@ -1231,7 +1333,7 @@ function mergeServer(id,name,data){
  UL={list:[{id,name}],cur:id};saveUL();
  const loc=store('on4-u-'+id)||{best:{},lv:null,log:[]};const sb=data.best||{};
  for(const s in sb){loc.best[s]=loc.best[s]||{};for(const k in sb[s])loc.best[s][k]=Math.max(loc.best[s][k]||0,+sb[s][k]||0)}
- loc.lv=Math.max(loc.lv||0,data.lv||0);loc.sdays=Array.isArray(data.days)?data.days.slice(0,400):[];store('on4-u-'+id,loc);loadU(id);
+ loc.lv=Math.max(loc.lv||0,data.lv||0);if(data.pet)loc.pet=data.pet;loc.sdays=Array.isArray(data.days)?data.days.slice(0,400):[];store('on4-u-'+id,loc);loadU(id);
 }
 async function sync(){
  const tok=store('on4-tok');if(!tok||!U)return;
@@ -1245,13 +1347,13 @@ async function onLogin(){
  if(!/^\d{4}$/.test(c)){m.textContent='Mã bí mật gồm đúng 4 chữ số.';return}
  $('#wgo').disabled=true;m.textContent='Đang kiểm tra…';
  const r=await api('login',{name:n,code:c});$('#wgo').disabled=false;
- if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();return}
+ if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();if(!U.pet)petPick(true);return}
  $('#wcode').value='';
  m.textContent={wrong:'Tên này đã có bạn dùng và mã chưa đúng. Nếu là bạn mới, em hãy thêm họ hoặc chữ cái để tên khác đi.',locked:'Em nhập sai quá nhiều lần. Hãy đợi 15 phút hoặc nhờ thầy cô giúp.',too_many_new:'Máy này tạo quá nhiều tên mới. Hãy thử lại sau.',network:'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'}[r.error]||'Có lỗi, em thử lại nhé.';
 }
 async function onHonor(){
  const r=await api('leaderboard');if(!r.ok)return;const rows=r.rows||[];
- $('#honor').innerHTML=rows.length?rows.map((x,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><b></b>${(+x.st|0)>=2?`<span class="hs" title="Chuỗi ngày học">🔥${+x.st|0}</span>`:''}<span class="hp">${+x.p|0} điểm<small>${+x.g|0} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
+ $('#honor').innerHTML=rows.length?rows.map((x,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><span class="hpet">${petSVG(x.pet,Math.max(2,Math.min(9,+x.lv|0)),40)}</span><b></b>${(+x.st|0)>=2?`<span class="hs" title="Chuỗi ngày học">🔥${+x.st|0}</span>`:''}<span class="hp">${+x.p|0} điểm<small>${+x.g|0} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
  [...$('#honor').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i].name);
  $('.hon .lead').textContent='Những bạn chăm chỉ và giỏi nhất. Cố gắng để vượt lên nhé!';
 }
@@ -1267,13 +1369,13 @@ async function onAdmUsers(){
  const r=await api('admin/students',null,admTok());if(r.status===401)return admAuthFail();if(!r.ok)return;
  ADM=r.rows||[];if(!admSel&&ADM[0])admSel=ADM[0].id;
  const fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
- $('#admUsers').innerHTML=ADM.length?ADM.map(u=>`<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td class="cd">Ẩn</td><td>${+u.p|0}</td><td>${+u.g|0}</td><td>🔥${+u.st|0}</td><td>${+u.n|0}</td><td>${+u.days|0}</td><td>${Math.round((+u.sec|0)/60)} phút</td><td>${u.last?fmtD(+u.last):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${esc(u.id)}">Xem nhật ký</button><button class="btn g" data-r="${esc(u.id)}">Đặt lại mã</button><button class="btn g" data-x="${esc(u.id)}">Xoá</button></div></td></tr>`).join(''):'<tr><td colspan="10">Chưa có người học nào.</td></tr>';
+ $('#admUsers').innerHTML=ADM.length?ADM.map(u=>`<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td class="cd">Ẩn</td><td class="pcc">${u.hasPc?'Đã có':'–'} <button class="btn g" data-pc="${esc(u.id)}">Tạo mã</button></td><td>${+u.p|0}</td><td>${+u.g|0}</td><td>🔥${+u.st|0}</td><td>${+u.n|0}</td><td>${+u.days|0}</td><td>${Math.round((+u.sec|0)/60)} phút</td><td>${u.last?fmtD(+u.last):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${esc(u.id)}">Xem nhật ký</button><button class="btn g" data-r="${esc(u.id)}">Đặt lại mã</button><button class="btn g" data-x="${esc(u.id)}">Xoá</button></div></td></tr>`).join(''):'<tr><td colspan="11">Chưa có người học nào.</td></tr>';
  [...$('#admUsers').querySelectorAll('td b')].forEach((b,i)=>b.textContent=ADM[i].name);
  onDiary();
 }
 async function onDiary(){
  if(!admSel){$('#dname').textContent='';$('#diary').innerHTML='<tr><td colspan="4">Chưa có dữ liệu.</td></tr>';$('#dsum').textContent='';return}
- const r=await api('admin/student?id='+encodeURIComponent(admSel),null,admTok());if(r.status===401)return admAuthFail();if(!r.ok)return;
+ const r=await api('admin/student',{id:admSel},admTok());if(r.status===401)return admAuthFail();if(!r.ok)return;
  const lg=r.log||[],fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
  $('#dname').textContent=r.name;
  $('#diary').innerHTML=lg.length?lg.slice(0,100).map(l=>`<tr><td>${fmtD(+l.t)}</td><td><b style="color:${/^#[0-9a-f]{6}$/i.test(l.c)?l.c:'#1e6fd9'}">${esc(l.s)}</b><br><small>${esc(l.p)}</small></td><td>${+l.ok|0}/${+l.n|0}</td><td>${Math.floor((+l.d|0)/60)}′${String((+l.d|0)%60).padStart(2,'0')}″</td></tr>`).join(''):'<tr><td colspan="4">Chưa có lượt ôn tập nào.</td></tr>';
@@ -1287,17 +1389,66 @@ async function onAdmAct(b,r,x){
  if(x){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Bấm lần nữa để xoá hẳn';x.style.color='var(--no)';return}
   const q=await api('admin/delete',{id:x.dataset.x},admTok());if(q.status===401)return admAuthFail();if(q.ok){if(admSel===x.dataset.x)admSel=null;onAdmUsers()}}
 }
+/* ---------- Mã cho bố mẹ (phía học sinh) ---------- */
+$('#pcBtn').onclick=async()=>{const o=$('#pcOut'),b=$('#pcBtn');
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa để lấy mã (mã cũ sẽ hết hiệu lực)';return}
+ delete b.dataset.sure;b.textContent='Lấy mã mới cho bố mẹ';let code;
+ if(ONLINE){const r=await api('parentcode',{},store('on4-tok'));if(!r.ok){o.textContent='Chưa lấy được mã, em thử lại nhé.';return}code=r.code}
+ else{const u=UL.list.find(v=>v.id===UL.cur);if(!u)return;code=String(Math.floor(100000+Math.random()*900000));u.pc=code;saveUL()}
+ o.innerHTML='';const t=document.createElement('span');t.innerHTML='Mã cho bố mẹ: <b class="pcd"></b><br>Bố mẹ mở trang này, bấm <b>“Bố mẹ xem kết quả học tập”</b> ở màn hình đăng nhập, nhập tên em và mã này.';t.querySelector('.pcd').textContent=code;o.append(t)};
+
+/* ---------- Phụ huynh theo dõi ---------- */
+const phS=()=>store('on4-ph')||[];let phI=0;
+function phOpen(){$('#who').hidden=true;$('#ph').hidden=false;$('#phMsg').textContent='';const s=phS();if(s.length){phLogin(false);phLoad(Math.min(phI,s.length-1))}else phLogin(true)}
+function phLogin(show){$('#phLogin').hidden=!show;$('#phBody').hidden=show;$('#phName').value='';$('#phCode').value='';if(show)setTimeout(()=>$('#phName').focus(),50)}
+async function phGo(){const n=$('#phName').value.replace(/\s+/g,' ').trim(),c=$('#phCode').value.trim(),m=$('#phMsg');
+ if(n.length<2||!/^\d{6}$/.test(c)){m.textContent='Nhập tên của con và mã phụ huynh gồm 6 chữ số.';return}
+ let s=phS();
+ if(ONLINE){$('#phGo').disabled=true;const r=await api('parent/login',{name:n,code:c});$('#phGo').disabled=false;
+  if(!r.ok){m.textContent={wrong:'Tên hoặc mã phụ huynh chưa đúng.',locked:'Nhập sai quá nhiều lần, vui lòng đợi 15 phút.',network:'Không kết nối được máy chủ.'}[r.error]||'Có lỗi, vui lòng thử lại.';$('#phCode').value='';return}
+  s=s.filter(x=>x.name.toLowerCase()!==r.data.name.toLowerCase());s.push({name:r.data.name,tok:r.token})}
+ else{const u=UL.list.find(v=>v.name.toLowerCase()===n.toLowerCase());if(!u||!u.pc||u.pc!==c){m.textContent='Tên hoặc mã phụ huynh chưa đúng.';$('#phCode').value='';return}
+  s=s.filter(x=>x.id!==u.id);s.push({name:u.name,id:u.id})}
+ store('on4-ph',s);phI=s.length-1;phLogin(false);phLoad(phI)}
+async function phLoad(i){const s=phS();phI=i;const k=s[i];if(!k)return phLogin(true);
+ $('#phKids').innerHTML=s.map((x,j)=>`<button class="tab" aria-selected="${j===i}" data-k="${j}"></button>`).join('')+'<button class="btn g" id="phAdd">+ Thêm con</button><button class="btn g" id="phOut">Đăng xuất</button>';
+ [...$('#phKids').querySelectorAll('.tab')].forEach((b,j)=>b.textContent=s[j].name);
+ $('#phRep').innerHTML='<p class="lead">Đang tải…</p>';let d;
+ if(ONLINE){const r=await api('parent/report',{},k.tok);if(r.status===401){store('on4-ph',s.filter((_,j)=>j!==i));$('#phRep').innerHTML='';phLogin(true);$('#phMsg').textContent='Mã phụ huynh của '+k.name+' đã được đổi. Vui lòng nhập mã mới.';return}if(!r.ok){$('#phRep').innerHTML='<p class="msg bad">Không tải được dữ liệu, vui lòng thử lại.</p>';return}d=r.data}
+ else{const x=store('on4-u-'+k.id)||{best:{},log:[]},b=x.best||{},p=points(b);d={name:k.name,pet:x.pet,p,g:gemsOf(b),lv:lvOf(p),st:streakOf(daysOf(x.log)),best:b,days:[...daysOf(x.log)],log:x.log||[]}}
+ phRender(d)}
+function phRender(d){
+ const lg=d.log||[],b=d.best||{},pet=PETS[d.pet]?d.pet:'rong',lv=Math.max(0,Math.min(9,+d.lv|0)),tot=lg.reduce((n,l)=>n+(+l.d|0),0);
+ const fmt2=t=>{const x=new Date(t);return x.getDate()+'/'+(x.getMonth()+1)};
+ const last=lg[0]?Math.floor((Date.now()-lg[0].t)/864e5):null;
+ const days=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push(x)}
+ const mins=days.map(x=>Math.round(lg.filter(l=>dkey(+l.t)===dkey(x)).reduce((n,l)=>n+(+l.d|0),0)/60)),mx=Math.max(10,...mins);
+ const subj=SUBJ.map(S=>{const bb=b[S.id]||{};let done=0,att=[],weak=[];S.sec.forEach((x,k)=>{const v=bb[k];if(v==null)return;const pct=v/x.i.length;att.push(pct);if(starsOf(v,x.i.length)>0)done++;if(pct<.7)weak.push(x.t.replace(/ – câu hỏi tự luận$/,' (tự luận)'))});
+  const avg=att.length?Math.round(att.reduce((a,c)=>a+c,0)/att.length*100):null;return{S,done,n:S.sec.length,avg,weak,none:S.sec.length-att.length}});
+ const tip=last==null?'Con chưa làm bài nào. Bố mẹ hãy cùng con làm bài đầu tiên nhé!':last===0?'Hôm nay con đã học. Bố mẹ nhớ khen con nhé!':last===1?'Hôm qua con có học. Nhắc con học hôm nay để giữ chuỗi ngày học.':'Đã '+last+' ngày con chưa học. Bố mẹ nhắc con quay lại ôn bài nhé.';
+ $('#phRep').innerHTML=`<div class="blk phhead">${petSVG(pet,lv,120)}<div><h3 class="phn"></h3><p class="lead" style="margin:2px 0 8px">${PETS[pet].n} · Cấp ${lv+1}/10: ${LV[lv][1]}</p><p class="smsg ${last===0?'ok':'warn'}" style="text-align:left">${tip}</p></div></div>
+ <div class="phst">${[['Điểm',+d.p|0],['Viên ngọc',+d.g|0],['🔥 Chuỗi ngày',+d.st|0],['Số ngày đã học',(d.days||[]).length],['Tổng thời gian',Math.round(tot/60)+' phút'],['Lần học gần nhất',lg[0]?fmt2(lg[0].t):'–']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+ <div class="blk"><h3>Thời gian học 14 ngày gần đây (phút)</h3><div class="chart">${days.map((x,i)=>`<div class="cb"><span class="cv">${mins[i]||''}</span><i style="height:${mins[i]/mx*100}%"></i><small>${fmt2(x)}</small></div>`).join('')}</div></div>
+ <div class="blk"><h3>Tiến độ từng môn</h3><div class="subjr">${subj.map(o=>`<div class="sj"><b style="color:${o.S.color}">${o.S.name}</b><div class="bar"><i style="width:${o.done/o.n*100}%;background:${o.S.color}"></i></div><small>Đạt ${o.done}/${o.n} phần${o.avg!=null?' · Tỉ lệ đúng trung bình '+o.avg+'%':''}${o.none?' · Chưa làm '+o.none+' phần':''}</small>${o.weak.length?`<p class="weak"><b>Cần ôn thêm:</b> ${o.weak.slice(0,4).map(esc).join('; ')}${o.weak.length>4?'…':''}</p>`:''}</div>`).join('')}</div></div>
+ <div class="blk"><h3>Lịch sử làm bài</h3><div class="scroll" style="max-height:380px;overflow-y:auto"><table class="tbl dia"><thead><tr><th>Ngày</th><th>Môn · Phần</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody>${lg.length?lg.slice(0,60).map(l=>`<tr><td>${fmt2(+l.t)} ${String(new Date(+l.t).getHours()).padStart(2,'0')}:${String(new Date(+l.t).getMinutes()).padStart(2,'0')}</td><td><b style="color:${/^#[0-9a-f]{6}$/i.test(l.c)?l.c:'#1e6fd9'}">${esc(l.s)}</b><br><small>${esc(l.p)}</small></td><td>${+l.ok|0}/${+l.n|0}</td><td>${Math.floor((+l.d|0)/60)}′${String((+l.d|0)%60).padStart(2,'0')}″</td></tr>`).join(''):'<tr><td colspan="4">Chưa có lượt làm bài nào.</td></tr>'}</tbody></table></div></div>`;
+ $('#phRep .phn').textContent=d.name;
+}
+$('#phGo').onclick=phGo;$('#phCode').onkeydown=e=>{if(e.key==='Enter')phGo()};
+$('#phKids').onclick=e=>{const t=e.target.closest('.tab');if(t)return phLoad(+t.dataset.k);if(e.target.id==='phAdd')phLogin(true);if(e.target.id==='phOut'){store('on4-ph',[]);phLogin(true)}};
+$('#wph').onclick=phOpen;
+$('#phClose').onclick=()=>{$('#ph').hidden=true;if(location.hash==='#phu-huynh')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!UL.cur)who(true)};
+const phHash=()=>{if(location.hash==='#phu-huynh')phOpen()};addEventListener('hashchange',phHash);
 (async()=>{
  const isHttp=/^https?:$/.test(location.protocol);
  const pg=isHttp?await api('ping'):{};
  if(pg.online){
   ONLINE=true;
   const tok=store('on4-tok');
-  if(tok){const r=await api('me',null,tok);if(r.ok){mergeServer(r.id,r.data.name,r.data);hello();home();sync();admHash();return}if(r.status===401)store('on4-tok',null)}
-  UL={list:[],cur:null};U=null;best={};hello();home();who(true);admHash();return;
+  if(tok){const r=await api('me',null,tok);if(r.ok){mergeServer(r.id,r.data.name,r.data);hello();home();sync();admHash();phHash();return}if(r.status===401)store('on4-tok',null)}
+  UL={list:[],cur:null};U=null;best={};hello();home();who(true);admHash();phHash();return;
  }
  if(UL.cur&&UL.list.some(u=>u.id===UL.cur)){loadU(UL.cur);hello();home()}else{UL.cur=null;hello();home();who(true)}
- admHash();
+ admHash();phHash();
 })();
 }
 

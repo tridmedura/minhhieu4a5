@@ -2,7 +2,8 @@
   "name": "on-tap-lop-4",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=20" },
   "dependencies": {
-    "@netlify/blobs": "^11.1.15"
+    "@upstash/redis": "^1.41.1"
   }
 }

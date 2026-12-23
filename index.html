@@ -198,6 +198,15 @@ main{padding-bottom:60px}
 </div></div>
 <div id="migDone" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;background:var(--ok);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.2)"></div>
 
+<div id="pcm" hidden role="dialog" aria-modal="true" aria-labelledby="pcmT" style="position:fixed;inset:0;z-index:57;background:rgba(10,20,40,.6);display:grid;place-items:center;padding:16px"><div class="wcard" style="width:min(440px,100%);text-align:center">
+ <h2 id="pcmT">Mã cho bố mẹ</h2>
+ <p style="margin:0;color:var(--mut)">Em đưa mã này cho bố mẹ để bố mẹ xem kết quả học tập của em.</p>
+ <div id="pcmCode" style="font:800 46px 'Baloo 2',sans-serif;letter-spacing:8px;color:var(--coral);margin:12px 0"></div>
+ <p style="margin:0 0 12px;font-size:15px;text-align:left">Bố mẹ mở trang, bấm <b>“Bố mẹ xem kết quả học tập”</b>, nhập <b>tên của em</b> và <b>mã này</b>. Máy của bố mẹ sẽ tự nhớ, lần sau không cần nhập lại. Nếu quên mã, em vào mục “Thành tích của em” để lấy mã mới.</p>
+ <div class="acts" style="justify-content:center"><button class="btn g" id="pcmCopy">Sao chép mã</button><button class="btn" id="pcmOk">Em đã đưa mã cho bố mẹ</button></div>
+ <p class="msg good" id="pcmMsg"></p>
+</div></div>
+
 <div id="petm" hidden role="dialog" aria-modal="true" aria-labelledby="petT"><div class="wcard" style="width:min(640px,100%)">
  <h2 id="petT">Chọn bạn đồng hành</h2>
  <p style="margin:0 0 12px;color:var(--mut)">Bạn đồng hành lớn lên cùng em qua 10 cấp, mỗi cấp được thêm quà mới. Em có thể đổi bạn bất cứ lúc nào.</p>
@@ -208,7 +217,7 @@ main{padding-bottom:60px}
 <div id="ph" hidden>
  <div class="top"><div class="wrap"><h2>Bố mẹ theo dõi học tập</h2><button class="btn" id="phClose">Đóng</button></div></div>
  <div class="wrap" style="padding-top:20px;padding-bottom:40px">
-  <div id="phLogin" class="blk" style="max-width:440px;margin:30px auto"><h3>Đăng nhập phụ huynh</h3><p class="lead" style="margin:0">Nhập tên của con và <b>mã phụ huynh 6 số</b>. Con lấy mã ở mục “Thành tích của em”, hoặc nhờ thầy cô cấp.</p>
+  <div id="phLogin" class="blk" style="max-width:440px;margin:30px auto"><h3>Đăng nhập phụ huynh</h3><p class="lead" style="margin:0">Nhập tên của con và <b>mã phụ huynh 6 số</b>. Mã được tạo khi con đăng nhập lần đầu; con cũng lấy được mã ở mục “Thành tích của em”, hoặc nhờ thầy cô cấp. Đăng nhập một lần, máy sẽ tự nhớ.</p>
    <label class="wl2" for="phName">Tên của con</label><input id="phName" maxlength="30" autocomplete="off" style="width:100%">
    <label class="wl2" for="phCode">Mã phụ huynh</label><input id="phCode" type="password" inputmode="numeric" maxlength="6" autocomplete="off" style="width:100%">
    <p class="msg bad" id="phMsg"></p><button class="btn" id="phGo" style="width:100%;background:#14213d">Xem kết quả học tập</button></div>
@@ -1287,7 +1296,7 @@ function who(open){
  $('#who').hidden=!open;if(!open)return;
  $('#wclose').hidden=!UL.cur;$('#wname').value='';$('#wcode').value='';$('#wmsg').textContent='';setTimeout(()=>$('#wname').focus(),50);
 }
-function pick(id){loadU(id);who(false);hello();home();if(!U.pet)petPick(true)}
+function pick(id){loadU(id);who(false);hello();home();if(!U.pet)petPick(true);const u=UL.list.find(v=>v.id===id);if(u&&!u.pc){u.pc=String(Math.floor(100000+Math.random()*900000));saveUL();showPcode(u.pc)}}
 function addUser(){
  if(ONLINE)return onLogin();
  const n=$('#wname').value.replace(/\s+/g,' ').trim().slice(0,30),c=$('#wcode').value.trim(),m=$('#wmsg');
@@ -1355,7 +1364,7 @@ async function onLogin(){
  if(!/^\d{4}$/.test(c)){m.textContent='Mã bí mật gồm đúng 4 chữ số.';return}
  $('#wgo').disabled=true;m.textContent='Đang kiểm tra…';
  const r=await api('login',{name:n,code:c});$('#wgo').disabled=false;
- if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();if(!U.pet)petPick(true);offerMigrate(c);return}
+ if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();if(!U.pet)petPick(true);offerMigrate(c);if(r.pcode)showPcode(r.pcode);return}
  $('#wcode').value='';
  m.textContent={wrong:'Tên này đã có bạn dùng và mã chưa đúng. Nếu là bạn mới, em hãy thêm họ hoặc chữ cái để tên khác đi.',locked:'Em nhập sai quá nhiều lần. Hãy đợi 15 phút hoặc nhờ thầy cô giúp.',too_many_new:'Máy này tạo quá nhiều tên mới. Hãy thử lại sau.',network:'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'}[r.error]||'Có lỗi, em thử lại nhé.';
 }
@@ -1398,12 +1407,15 @@ async function onAdmAct(b,r,x){
   const q=await api('admin/delete',{id:x.dataset.x},admTok());if(q.status===401)return admAuthFail();if(q.ok){if(admSel===x.dataset.x)admSel=null;onAdmUsers()}}
 }
 /* ---------- Mã cho bố mẹ (phía học sinh) ---------- */
+function showPcode(code){$('#pcmCode').textContent=code;$('#pcmMsg').textContent='';$('#pcm').hidden=false}
+$('#pcmCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#pcmCode').textContent);$('#pcmMsg').textContent='Đã sao chép mã.'}catch(e){$('#pcmMsg').textContent='Hãy ghi mã ra giấy hoặc chụp màn hình nhé.'}};
+$('#pcmOk').onclick=()=>{$('#pcm').hidden=true};
 $('#pcBtn').onclick=async()=>{const o=$('#pcOut'),b=$('#pcBtn');
  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa để lấy mã (mã cũ sẽ hết hiệu lực)';return}
  delete b.dataset.sure;b.textContent='Lấy mã mới cho bố mẹ';let code;
  if(ONLINE){const r=await api('parentcode',{},store('on4-tok'));if(!r.ok){o.textContent='Chưa lấy được mã, em thử lại nhé.';return}code=r.code}
  else{const u=UL.list.find(v=>v.id===UL.cur);if(!u)return;code=String(Math.floor(100000+Math.random()*900000));u.pc=code;saveUL()}
- o.innerHTML='';const t=document.createElement('span');t.innerHTML='Mã cho bố mẹ: <b class="pcd"></b><br>Bố mẹ mở trang này, bấm <b>“Bố mẹ xem kết quả học tập”</b> ở màn hình đăng nhập, nhập tên em và mã này.';t.querySelector('.pcd').textContent=code;o.append(t)};
+ o.innerHTML='';const t=document.createElement('span');t.innerHTML='Mã cho bố mẹ: <b class="pcd"></b><br>Bố mẹ mở trang này, bấm <b>“Bố mẹ xem kết quả học tập”</b> ở màn hình đăng nhập, nhập tên em và mã này. Máy của bố mẹ sẽ tự nhớ, lần sau không cần nhập lại.';t.querySelector('.pcd').textContent=code;o.append(t)};
 
 /* ---------- Phụ huynh theo dõi ---------- */
 const phS=()=>store('on4-ph')||[];let phI=0;

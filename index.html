@@ -135,6 +135,7 @@ main{padding-bottom:60px}
 <section class="gband" id="gband"><div class="wrap">
  <div class="gtop"><div><h2>Bộ sưu tập Ngọc tri thức</h2><p class="lead" style="margin:4px 0 0">Làm xong một phần được từ 1 sao trở lên là nhận 1 viên ngọc. Đạt 3 sao, ngọc sẽ sáng lấp lánh.</p></div><div class="pts"><b id="ptsN">0</b><span id="ptsG">0 viên ngọc</span></div></div>
  <div id="dcard"></div>
+ <div id="heroes" class="blk"></div>
  <div id="gcol"></div>
  <div class="glegend"><span id="lg1"></span><span id="lg2"></span><span id="lg3"></span></div>
  <div class="two">
@@ -155,6 +156,22 @@ main{padding-bottom:60px}
 .pcard:hover{border-color:var(--sun)}.pcard.on{border-color:var(--ok);background:var(--okbg)}
 .pcode{margin-top:12px;text-align:center}.pcout{font-weight:700;margin:8px 0 0}.pcout .pcd{font:800 28px "Baloo 2",sans-serif;letter-spacing:4px;color:var(--coral)}
 #honor .hpet{flex:none;line-height:0}
+#heroes{margin-bottom:14px}
+.hhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.hhead h3{margin:0}
+.hpow{text-align:right}@media(max-width:560px){.hpow{text-align:left}}.hpow b{display:block;font:800 26px "Baloo 2",sans-serif;color:#7048e8}.hpow span{font-size:13px;font-weight:700;color:var(--mut)}
+.hnew{background:light-dark(#fff3bf,#3d3410);border-radius:12px;padding:8px 12px;font-weight:800;margin:10px 0 0;animation:blink 1.6s infinite}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}@media(max-width:560px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hcard{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:8px 4px;font-weight:800;color:var(--ink)}
+.hcard small{color:var(--mut);font-weight:700}.hcard.got small{color:#7048e8}.hcard.egg{border-color:var(--sun)}.hcard.egg b{color:var(--coral)}.hcard:hover{border-color:var(--sun)}
+.hhero{flex:none;line-height:0}
+#herom{position:fixed;inset:0;z-index:56;background:rgba(10,20,40,.7);display:grid;place-items:center;padding:16px}
+#hstage{display:grid;place-items:center;min-height:200px}.hsk{margin:4px 0}.hwow{font:800 20px "Baloo 2",sans-serif;color:var(--ok);margin:0}
+.hbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}.hbar i{display:block;height:100%}
+.crack{animation:crack .9s ease-in both}@keyframes crack{0%{transform:none}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(10deg)}80%{transform:scale(1.15);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.hreveal{animation:pop .7s ease-out}
+.hspin{transform-origin:100px 112px;animation:hspin 24s linear infinite}@keyframes hspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hspin,.crack,.hreveal,.hnew{animation:none}}
+
 #ph{position:fixed;inset:0;z-index:58;background:var(--bg);overflow:auto}
 #ph .top{background:#0f9d8a;color:#fff;padding:16px 0}#ph .top .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#ph .top h2{flex:1;font-size:28px}
 #ph .top .btn{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6)}
@@ -205,6 +222,11 @@ main{padding-bottom:60px}
  <p style="margin:0 0 12px;font-size:15px;text-align:left">Bố mẹ mở trang, bấm <b>“Bố mẹ xem kết quả học tập”</b>, nhập <b>tên của em</b> và <b>mã này</b>. Máy của bố mẹ sẽ tự nhớ, lần sau không cần nhập lại. Nếu quên mã, em vào mục “Thành tích của em” để lấy mã mới.</p>
  <div class="acts" style="justify-content:center"><button class="btn g" id="pcmCopy">Sao chép mã</button><button class="btn" id="pcmOk">Em đã đưa mã cho bố mẹ</button></div>
  <p class="msg good" id="pcmMsg"></p>
+</div></div>
+
+<div id="herom" hidden role="dialog" aria-modal="true" aria-label="Chiến binh tri thức"><div class="wcard" style="width:min(420px,100%);text-align:center">
+ <div id="hstage"></div><div id="hinfo"></div>
+ <div class="acts" style="justify-content:center;margin-top:12px"><button class="btn" id="hgo" hidden>Mở trứng!</button><button class="btn g" id="hclose">Đóng</button></div>
 </div></div>
 
 <div id="petm" hidden role="dialog" aria-modal="true" aria-labelledby="petT"><div class="wcard" style="width:min(640px,100%)">
@@ -930,7 +952,7 @@ function petPick(open){
 $('#petGrid').onclick=e=>{const b=e.target.closest('.pcard');if(!b||!U)return;U.pet=b.dataset.p;saveU();if(ONLINE){const t=store('on4-tok');if(t)api('pet',{pet:U.pet},t)}petPick(false);home()};
 $('#petClose').onclick=()=>{if(U&&!U.pet){U.pet='rong';saveU()}petPick(false);home()};
 function collection(){
- dcard();
+ dcard();heroes();
  let pts=0,cnt=0;
  $('#gcol').innerHTML=SUBJ.map(s=>{const b=best[s.id]||{};let got=0;
   const g=s.sec.map((x,k)=>{const lv=b[k]!=null?starsOf(b[k],x.i.length):0;if(lv){got++;pts+=lv*10}return gem(s.color,lv,26)}).join('');cnt+=got;
@@ -1010,6 +1032,91 @@ function petSVG(pet,l,w){
  return `<svg class="drg" width="${w}" height="${w}" viewBox="0 0 200 212" role="img" aria-label="${P.n} – ${LV[l][1]}">${s}</svg>`;
 }
 const dragon=(l,w,pet)=>petSVG(pet||curPet(),l,w);
+
+/* ---------- Đội chiến binh tri thức (nhân vật tự sáng tác) ---------- */
+const HEROES=[
+ {id:'lua', n:'Tí Lửa',   g:'nam',hair:'short',hc:'#4a2c1a',m:'#e8590c',d:'#a33b06',l:'#ffd43b',pw:120, need:30,  sk:'Quả cầu lửa chăm chỉ',ds:'Nhiệt tình, làm bài nào cũng hăng hái.'},
+ {id:'nuoc',n:'Bé Sương', g:'nữ', hair:'pony', hc:'#2b2d42',m:'#1c7ed6',d:'#0b4f8a',l:'#a5d8ff',pw:260, need:100, sk:'Sóng nước dịu dàng',ds:'Bình tĩnh, đọc kĩ đề rồi mới trả lời.'},
+ {id:'gio', n:'Phong Nhí',g:'nam',hair:'tuft', hc:'#22262e',m:'#0ca678',d:'#087255',l:'#c3fae8',pw:420, need:200, sk:'Lốc xoáy tốc độ',ds:'Nhanh nhẹn, làm bài vừa nhanh vừa đúng.'},
+ {id:'cay', n:'Lá Non',   g:'nữ', hair:'buns', hc:'#6b3e26',m:'#37b24d',d:'#1f7a32',l:'#d3f9d8',pw:600, need:320, sk:'Rừng xanh hồi phục',ds:'Kiên nhẫn, sai ở đâu sửa ở đó.'},
+ {id:'dat', n:'Sơn Thạch',g:'nam',hair:'curly',hc:'#3d2b1f',m:'#a0673a',d:'#6b4123',l:'#f1d3a8',pw:820, need:460, sk:'Khiên núi vững chắc',ds:'Vững vàng, học chắc từng bài một.'},
+ {id:'bang',n:'Tuyết Mai',g:'nữ', hair:'long', hc:'#5a7fa8',m:'#3bc9db',d:'#1a8a9a',l:'#e3fafc',pw:1080,need:620, sk:'Bông tuyết phép thuật',ds:'Tinh ý, phát hiện ra mọi bẫy trong đề.'},
+ {id:'sam', n:'Lôi Tốc',  g:'nam',hair:'short',hc:'#14141c',m:'#7048e8',d:'#43249e',l:'#ffe066',pw:1400,need:800, sk:'Tia chớp siêu tốc',ds:'Phản xạ cực nhanh, không ngại câu khó.'},
+ {id:'sang',n:'Ánh Dương',g:'nữ', hair:'long', hc:'#b5541c',m:'#f59f00',d:'#b86e00',l:'#fff3bf',pw:2000,need:1000,sk:'Mặt trời trí tuệ',ds:'Thủ lĩnh của đội, soi sáng mọi bài khó.'}];
+const HMAP=Object.fromEntries(HEROES.map(h=>[h.id,h]));
+function hsym(el,x,y,s,f,st){const t=`transform="translate(${x} ${y}) scale(${s})"`;const k=st||'none';
+ switch(el){
+ case'lua':return `<path ${t} d="M0-11C7-4 9 3 5 9 2 11-2 11-5 9-9 3-5-2 0-11Z" fill="${f}"/>`;
+ case'nuoc':return `<path ${t} d="M0-11C5-4 8 1 8 4A8 8 0 0 1-8 4C-8 1-5-4 0-11Z" fill="${f}"/>`;
+ case'gio':return `<path ${t} d="M-9 0A9 9 0 1 1 0 9A5.5 5.5 0 1 1 3 1" fill="none" stroke="${f}" stroke-width="3.2" stroke-linecap="round"/>`;
+ case'cay':return `<path ${t} d="M-9 7C-9-6 2-11 10-10 10 0 2 9-9 7Z" fill="${f}"/>`;
+ case'dat':return `<path ${t} d="M-9 7-5-6 4-9 10 1 4 9Z" fill="${f}"/>`;
+ case'bang':return `<path ${t} d="M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5" stroke="${f}" stroke-width="3" stroke-linecap="round"/>`;
+ case'sam':return `<path ${t} d="M3-11-7 1H0L-4 11 8-3H1Z" fill="${f}"/>`;
+ case'sang':return `<g ${t}><circle r="5.5" fill="${f}"/><path d="M0-11V-8M0 8V11M-11 0H-8M8 0H11M-7.8-7.8-5.7-5.7M5.7 5.7 7.8 7.8M-7.8 7.8-5.7 5.7M5.7-5.7 7.8-7.8" stroke="${f}" stroke-width="2.6" stroke-linecap="round"/></g>`}}
+function heroHair(h,back){const c=h.hc;
+ if(back){
+  if(h.hair==='pony')return `<path d="M130 62Q176 72 164 134Q152 112 132 98Z" fill="${c}"/><circle cx="134" cy="66" r="6" fill="${h.m}"/>`;
+  if(h.hair==='buns')return `<circle cx="66" cy="50" r="15" fill="${c}"/><circle cx="134" cy="50" r="15" fill="${c}"/>`;
+  if(h.hair==='long')return `<path d="M58 80Q52 146 74 156H126Q148 146 142 80Z" fill="${c}"/>`;
+  return ''}
+ if(h.hair==='curly')return `<g fill="${c}"><circle cx="72" cy="62" r="13"/><circle cx="86" cy="49" r="14"/><circle cx="102" cy="45" r="14"/><circle cx="118" cy="49" r="14"/><circle cx="130" cy="62" r="13"/></g>`;
+ if(h.hair==='tuft')return `<path d="M62 82Q58 42 100 42Q142 42 138 82Q128 62 110 58Q100 66 86 60Q70 64 62 82Z" fill="${c}"/><path d="M98 44Q94 28 108 22Q102 34 112 42Z" fill="${c}"/>`;
+ return `<path d="M62 82Q58 42 100 42Q142 42 138 82Q130 62 112 58Q100 68 84 60Q70 64 62 82Z" fill="${c}"/>`}
+function heroSVG(id,w,mode){ // mode: undefined = hiện, 'lock' = bóng đen
+ const h=HMAP[id]||HEROES[0],i=HEROES.indexOf(h),k='h'+(pid++);w=w||120;
+ if(mode==='lock')return `<svg width="${w}" height="${w}" viewBox="0 0 200 220" role="img" aria-label="Chiến binh chưa mở"><circle cx="100" cy="110" r="86" fill="var(--line)"/><g fill="#55607a" opacity=".55">${heroHair(h,1)}<path d="M66 120Q100 112 134 120L150 200Q100 212 50 200Z"/><rect x="68" y="116" width="64" height="62" rx="20"/><circle cx="100" cy="82" r="38"/>${heroHair(h)}</g><text x="100" y="128" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="64" fill="#fff">?</text></svg>`;
+ const auraN=4+i,R=78+i*1.5;let aura='';
+ for(let j=0;j<auraN;j++){const a=(j/auraN)*Math.PI*2-Math.PI/2+.3,x=100+Math.cos(a)*R,y=112+Math.sin(a)*R*.92;aura+=hsym(h.id,x.toFixed(1),y.toFixed(1),.9+(j%2)*.35,j%2?h.l:h.m)}
+ const glow=`<radialGradient id="${k}"><stop offset="0" stop-color="${h.l}" stop-opacity=".95"/><stop offset=".7" stop-color="${h.m}" stop-opacity=".25"/><stop offset="1" stop-color="${h.m}" stop-opacity="0"/></radialGradient>`;
+ const sk='#ffd9b8',sd='#d99a6c';
+ let s=`<defs>${glow}</defs><circle cx="100" cy="112" r="${90+i*1.2}" fill="url(#${k})"/><g class="hspin">${aura}</g><g class="bob">`;
+ s+=heroHair(h,1);
+ s+=`<path d="M64 120Q100 110 136 120L154 200Q100 214 46 200Z" fill="${h.d}"/>`; // áo choàng
+ s+=`<rect x="80" y="168" width="17" height="28" rx="6" fill="${h.d}"/><rect x="103" y="168" width="17" height="28" rx="6" fill="${h.d}"/><path d="M76 192h24v10q-12 4-24 0zM100 192h24v10q-12 4-24 0z" fill="#fff" stroke="${h.d}" stroke-width="2"/>`;
+ s+=`<ellipse cx="60" cy="146" rx="10" ry="20" transform="rotate(20 60 146)" fill="${h.m}" stroke="${h.d}" stroke-width="2"/><ellipse cx="140" cy="146" rx="10" ry="20" transform="rotate(-20 140 146)" fill="${h.m}" stroke="${h.d}" stroke-width="2"/><circle cx="54" cy="164" r="9" fill="#fff" stroke="${h.d}" stroke-width="2"/><circle cx="146" cy="164" r="9" fill="#fff" stroke="${h.d}" stroke-width="2"/>`;
+ s+=`<rect x="68" y="116" width="64" height="60" rx="20" fill="${h.m}" stroke="${h.d}" stroke-width="2.5"/>`;
+ if(h.g==='nữ')s+=`<path d="M70 162H130L136 182Q100 190 64 182Z" fill="${h.m}" stroke="${h.d}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ s+=`<rect x="68" y="158" width="64" height="8" fill="${h.d}"/><rect x="94" y="156" width="12" height="12" rx="3" fill="${h.l}" stroke="${h.d}" stroke-width="1.5"/>`;
+ s+=`<circle cx="100" cy="138" r="14" fill="${h.l}" stroke="${h.d}" stroke-width="2"/>${hsym(h.id,100,138,.95,h.d)}`;
+ s+=`<circle cx="100" cy="82" r="38" fill="${sk}" stroke="${sd}" stroke-width="2"/>`;
+ s+=heroHair(h);
+ s+=`<path d="M64 74Q100 62 136 74Q137 92 118 92Q107 92 100 84Q93 92 82 92Q63 92 64 74Z" fill="${h.m}" stroke="${h.d}" stroke-width="2"/>`; // mặt nạ
+ s+=`<ellipse cx="84" cy="80" rx="8" ry="7" fill="#fff"/><ellipse cx="116" cy="80" rx="8" ry="7" fill="#fff"/><circle cx="85" cy="81" r="4.2" fill="#1b2433"/><circle cx="117" cy="81" r="4.2" fill="#1b2433"/><circle cx="86.6" cy="79" r="1.6" fill="#fff"/><circle cx="118.6" cy="79" r="1.6" fill="#fff"/>`;
+ if(h.g==='nữ')s+=`<path d="M76 74l-3-4M80 72.5l-1.5-4.5M124 74l3-4M120 72.5l1.5-4.5" stroke="#1b2433" stroke-width="1.8" stroke-linecap="round"/>`;
+ s+=`<path d="M90 102q10 8 20 0" fill="none" stroke="#a3533a" stroke-width="3" stroke-linecap="round"/><circle cx="74" cy="98" r="5.5" fill="#ff8fa3" opacity=".55"/><circle cx="126" cy="98" r="5.5" fill="#ff8fa3" opacity=".55"/>`;
+ if(h.hair==='short'||h.hair==='long'||h.hair==='pony')s+=`<path d="M70 58Q100 44 130 58" fill="none" stroke="${h.l}" stroke-width="5" stroke-linecap="round"/>${hsym(h.id,100,51,.55,h.m)}`;
+ s+='</g>';
+ return `<svg class="hchar" width="${w}" height="${w}" viewBox="0 0 200 220" role="img" aria-label="${h.n}">${s}</svg>`}
+function heroEgg(id,w){const h=HMAP[id];w=w||120;let dots='';
+ [[78,98,10],[120,80,8],[124,140,12],[82,150,9],[104,118,6]].forEach(([x,y,r])=>dots+=hsym(h.id,x,y,r/9,h.m));
+ return `<svg width="${w}" height="${w}" viewBox="0 0 200 220" role="img" aria-label="Trứng chiến binh"><circle cx="100" cy="120" r="92" fill="${h.l}" opacity=".55"/><g class="wob"><ellipse cx="100" cy="122" rx="60" ry="76" fill="#fffaf0" stroke="${h.m}" stroke-width="4"/>${dots}</g></svg>`}
+const heroOpen=()=>U?(U.heroes||[]):[];
+const heroesFor=p=>HEROES.filter(h=>p>=h.need);
+const topHero=p=>{const a=heroesFor(p);return a.length?a[a.length-1]:null};
+function heroBadge(p){const h=topHero(p);return h?`<span class="hhero" title="Chiến binh mạnh nhất: ${h.n} – sức mạnh ${h.pw}">${heroSVG(h.id,40)}</span>`:''}
+function heroes(){
+ const el=$('#heroes');if(!el)return;const p=points(),op=heroOpen();
+ const fresh=HEROES.filter(h=>p>=h.need&&!op.includes(h.id));
+ const tot=HEROES.filter(h=>op.includes(h.id)).reduce((n,h)=>n+h.pw,0);
+ el.innerHTML=`<div class="hhead"><div><h3>Đội chiến binh tri thức</h3><p class="lead" style="margin:2px 0 0">Mỗi lần lên cấp, em nhận một quả trứng chiến binh. Chiến binh ở cấp càng cao càng mạnh!</p></div><div class="hpow"><b>⚡ ${tot}</b><span>tổng sức mạnh · ${HEROES.length-HEROES.filter(h=>!op.includes(h.id)).length}/${HEROES.length} chiến binh</span></div></div>`
+ +(fresh.length?`<p class="hnew">🥚 Em có ${fresh.length} quả trứng chiến binh mới! Bấm vào trứng để mở nhé.</p>`:'')
+ +`<div class="hgrid">${HEROES.map(h=>{
+  if(op.includes(h.id))return `<button class="hcard got" data-h="${h.id}">${heroSVG(h.id,96)}<b>${h.n}</b><small>⚡ ${h.pw}</small></button>`;
+  if(p>=h.need)return `<button class="hcard egg" data-h="${h.id}">${heroEgg(h.id,96)}<b>Mở trứng!</b><small>Cấp ${lvOf(h.need)+1}</small></button>`;
+  return `<button class="hcard lock" data-h="${h.id}">${heroSVG(h.id,96,'lock')}<b>Cấp ${lvOf(h.need)+1}</b><small>Còn ${h.need-p} điểm</small></button>`}).join('')}</div>`
+ +(p>=LV[LV.length-1][0]&&!fresh.length&&op.length===HEROES.length?`<p class="hnew" style="background:var(--okbg)">🏆 Em đã đạt cấp 10 và tập hợp đủ cả đội chiến binh. Quá giỏi!</p>`:'');
+}
+function heroShow(id){const h=HMAP[id];if(!h||!U)return;const p=points(),op=heroOpen();const m=$('#herom');m.hidden=false;
+ const info=`<h2 style="color:${h.d}">${h.n}</h2><p class="hsk">Tuyệt chiêu: <b>${h.sk}</b></p><div class="hbar"><i style="width:${h.pw/20}%;background:linear-gradient(90deg,${h.m},${h.l})"></i></div><p style="margin:4px 0 0;font-weight:800">⚡ Sức mạnh ${h.pw}</p><p style="margin:8px 0 0">${h.ds}</p>`;
+ if(op.includes(id)){$('#hstage').innerHTML=heroSVG(id,200);$('#hinfo').innerHTML=info;$('#hgo').hidden=true;return}
+ if(p<h.need){$('#hstage').innerHTML=heroSVG(id,200,'lock');$('#hinfo').innerHTML=`<h2>Chiến binh bí ẩn</h2><p>Đạt <b>cấp ${lvOf(h.need)+1}</b> (${h.need} điểm) để nhận trứng của chiến binh này. Em còn thiếu <b>${h.need-p} điểm</b>.</p>`;$('#hgo').hidden=true;return}
+ $('#hstage').innerHTML=heroEgg(id,200);$('#hinfo').innerHTML=`<h2>Trứng chiến binh</h2><p>Bên trong là một chiến binh tri thức. Em sẵn sàng chưa?</p>`;
+ const b=$('#hgo');b.hidden=false;b.onclick=()=>{b.hidden=true;$('#hstage').firstElementChild.classList.add('crack');
+  setTimeout(()=>{U.heroes=[...new Set([...(U.heroes||[]),id])];saveU();$('#hstage').innerHTML=`<div class="hreveal">${heroSVG(id,200)}</div>`;$('#hinfo').innerHTML=`<p class="hwow">Chúc mừng! Em đã có chiến binh mới!</p>`+info;heroes()},900)}}
+$('#heroes').onclick=e=>{const c=e.target.closest('.hcard');if(c)heroShow(c.dataset.h)};
+$('#hclose').onclick=()=>{$('#herom').hidden=true};
+
 
 /* ---------- Trang chủ ---------- */
 let best={},U=null,UL=store('on4-users')||{list:[],cur:null};
@@ -1319,7 +1426,7 @@ $('#hswitch').onclick=()=>{if(ONLINE){store('on4-tok',null);UL={list:[],cur:null
 function honor(){
  if(ONLINE)return onHonor();
  const rows=UL.list.map(u=>{const d=store('on4-u-'+u.id)||{};const b=d.best||{};return{name:u.name,pet:d.pet,st:streakOf(daysOf(d.log)),p:points(b),g:SUBJ.reduce((n,s)=>n+s.sec.filter((x,k)=>(b[s.id]||{})[k]!=null&&starsOf(b[s.id][k],x.i.length)>0).length,0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p||b.g-a.g||a.name.localeCompare(b.name,'vi'));
- $('#honor').innerHTML=rows.length?rows.slice(0,10).map((r,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><span class="hpet">${petSVG(r.pet,Math.max(2,lvOf(r.p)),40)}</span><b></b>${r.st>=2?`<span class="hs" title="Chuỗi ngày học">🔥${r.st}</span>`:''}<span class="hp">${r.p} điểm<small>${r.g} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
+ $('#honor').innerHTML=rows.length?rows.slice(0,10).map((r,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><span class="hpet">${petSVG(r.pet,Math.max(2,lvOf(r.p)),40)}</span>${heroBadge(r.p)}<b></b>${r.st>=2?`<span class="hs" title="Chuỗi ngày học">🔥${r.st}</span>`:''}<span class="hp">${r.p} điểm<small>${r.g} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
  [...$('#honor').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i].name);
 }
 let admSel=null;
@@ -1370,7 +1477,7 @@ async function onLogin(){
 }
 async function onHonor(){
  const r=await api('leaderboard');if(!r.ok)return;const rows=r.rows||[];
- $('#honor').innerHTML=rows.length?rows.map((x,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><span class="hpet">${petSVG(x.pet,Math.max(2,Math.min(9,+x.lv|0)),40)}</span><b></b>${(+x.st|0)>=2?`<span class="hs" title="Chuỗi ngày học">🔥${+x.st|0}</span>`:''}<span class="hp">${+x.p|0} điểm<small>${+x.g|0} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
+ $('#honor').innerHTML=rows.length?rows.map((x,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><span class="hpet">${petSVG(x.pet,Math.max(2,Math.min(9,+x.lv|0)),40)}</span>${heroBadge(+x.p|0)}<b></b>${(+x.st|0)>=2?`<span class="hs" title="Chuỗi ngày học">🔥${+x.st|0}</span>`:''}<span class="hp">${+x.p|0} điểm<small>${+x.g|0} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
  [...$('#honor').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i].name);
  $('.hon .lead').textContent='Những bạn chăm chỉ và giỏi nhất. Cố gắng để vượt lên nhé!';
 }

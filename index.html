@@ -164,6 +164,24 @@ main{padding-bottom:60px}
 .hcard{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:8px 4px;font-weight:800;color:var(--ink)}
 .hcard small{color:var(--mut);font-weight:700}.hcard.got small{color:#7048e8}.hcard.egg{border-color:var(--sun)}.hcard.egg b{color:var(--coral)}.hcard:hover{border-color:var(--sun)}
 .hhero{flex:none;line-height:0}
+#cele{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c1) 55%,#1b1040),#0b0a24 75%);overflow:hidden}
+#celeFx{position:absolute;inset:0;pointer-events:none}
+#celeFx i{position:absolute;top:-30px;animation:cfall linear infinite;opacity:.95}
+@keyframes cfall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+#celeFx span{position:absolute;color:#fff;text-shadow:0 0 10px var(--c2);animation:twk 1.8s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.cbox{position:relative;text-align:center;color:#fff;max-width:440px;width:100%}
+.crays{position:absolute;left:50%;top:150px;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c2) 45%,transparent) 0 10deg,transparent 10deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:hspin 14s linear infinite}
+#celeArt{position:relative;display:grid;place-items:center;min-height:230px;filter:drop-shadow(0 0 24px var(--c2))}
+.cele-kick{position:relative;display:inline-block;background:linear-gradient(90deg,#ffc93c,#ff6b57);color:#2a1300;font:800 18px "Baloo 2",sans-serif;padding:4px 16px;border-radius:999px;margin:0}
+#celeT{position:relative;font:800 clamp(34px,9vw,50px) "Baloo 2",sans-serif;margin:6px 0 4px;background:linear-gradient(90deg,#fff,var(--c2),#ffc93c,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+#celeB{position:relative;margin:0 0 16px;font-size:17px;line-height:1.5}
+.cele-acts{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#cele .btn{font-size:18px}#celeOk{background:#fff;color:#14213d}
+#cele.go #celeArt{animation:pop .8s ease-out}#cele.go #celeT,#cele.go .cele-kick{animation:pop .6s ease-out,shine 3s linear infinite}
+@media(prefers-reduced-motion:reduce){#celeFx i,#celeFx span,.crays,#celeT,#cele.go #celeArt{animation:none!important}}
+
 #herom{position:fixed;inset:0;z-index:56;background:rgba(10,20,40,.7);display:grid;place-items:center;padding:16px}
 #hstage{display:grid;place-items:center;min-height:200px}.hsk{margin:4px 0}.hwow{font:800 20px "Baloo 2",sans-serif;color:var(--ok);margin:0}
 .hbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}.hbar i{display:block;height:100%}
@@ -222,6 +240,11 @@ main{padding-bottom:60px}
  <p style="margin:0 0 12px;font-size:15px;text-align:left">Bố mẹ mở trang, bấm <b>“Bố mẹ xem kết quả học tập”</b>, nhập <b>tên của em</b> và <b>mã này</b>. Máy của bố mẹ sẽ tự nhớ, lần sau không cần nhập lại. Nếu quên mã, em vào mục “Thành tích của em” để lấy mã mới.</p>
  <div class="acts" style="justify-content:center"><button class="btn g" id="pcmCopy">Sao chép mã</button><button class="btn" id="pcmOk">Em đã đưa mã cho bố mẹ</button></div>
  <p class="msg good" id="pcmMsg"></p>
+</div></div>
+
+<div id="cele" hidden role="dialog" aria-modal="true" aria-labelledby="celeT"><div id="celeFx"></div><div class="cbox">
+ <div class="crays"></div><p class="cele-kick" id="celeKick"></p><div id="celeArt"></div><h2 id="celeT"></h2><p id="celeB"></p>
+ <div class="cele-acts"><button class="btn" id="celeX" hidden></button><button class="btn" id="celeOk">Tuyệt vời!</button></div>
 </div></div>
 
 <div id="herom" hidden role="dialog" aria-modal="true" aria-label="Chiến binh tri thức"><div class="wcard" style="width:min(420px,100%);text-align:center">
@@ -943,7 +966,7 @@ function points(bb){bb=bb||best;let p=0;SUBJ.forEach(s=>{const b=bb[s.id]||{};s.
 function dcard(){const p=points(),l=lvOf(p),nx=LV[l+1],pet=curPet(),P=PETS[pet];
  $('#dcard').innerHTML=`<div class="dcard">${petSVG(pet,l,170)}<div><div class="lvl">${P.n} của em · Cấp ${l+1}/${LV.length}</div><h3>${LV[l][1]}</h3><p style="margin:4px 0">${lvDesc(l)}</p>${nx?`<div class="bar"><i style="width:${(p-LV[l][0])/(nx[0]-LV[l][0])*100}%"></i></div><small style="font-weight:700;color:var(--mut)">Còn ${nx[0]-p} điểm nữa để lên cấp ${l+2}: “${nx[1]}”</small>`:'<p style="font-weight:800;color:var(--ok)">Đã đạt cấp cao nhất. Tuyệt vời!</p>'}<div class="dsteps">${LV.map((x,i)=>`<span class="${i<=l?'on':''}" title="${x[1]} – ${x[0]} điểm">${i+1}</span>`).join('')}</div><button class="btn g" id="petBtn" style="margin-top:10px;min-height:40px">Đổi bạn đồng hành</button></div></div>`;
  $('#petBtn').onclick=()=>petPick(true);
- if(U&&U.lv==null){U.lv=l;saveU()}
+ if(U&&(U.lv==null||U.lv>l)){U.lv=l;saveU()}
 }
 function petPick(open){
  $('#petm').hidden=!open;if(!open)return;const l=Math.max(2,lvOf(points()));
@@ -970,7 +993,7 @@ const PETS={
  cut:{n:'Cánh cụt',c:'#2f3b52',d:'#141b28',b:'#ffffff',a:'#ffb02e'},
  cu:{n:'Cú mèo',c:'#9b6b43',d:'#5e3b20',b:'#f3dfc1',a:'#ffb02e'}};
 const PET_IDS=Object.keys(PETS);
-const LV=[[0,'Quả trứng bí ẩn','Làm bài đạt sao để trứng nở nhé!'],[30,'Mới nở','{n} vừa chui ra khỏi vỏ!'],[100,'Tập đi','{n} đã biết đi rồi.'],[200,'Học trò nhỏ','Được tặng khăn quàng đỏ của học trò ngoan.'],[320,'Chăm ngoan','Có quyển sách để học cùng em.'],[460,'Thông thái','Đeo kính thông thái, đọc thật nhiều sách.'],[620,'Siêu nhân nhí','Khoác áo choàng siêu nhân nhí!'],[800,'Nhà vô địch','Đeo huy chương nhà vô địch!'],[1000,'Hoàng gia','Đội vương miện hoàng gia!'],[1250,'Huyền thoại','Bay trên mây cạnh cầu vồng, trở thành huyền thoại!']];
+const LV=[[0,'Quả trứng bí ẩn','Làm bài đạt sao để trứng nở nhé!'],[60,'Mới nở','{n} vừa chui ra khỏi vỏ!'],[180,'Tập đi','{n} đã biết đi rồi.'],[340,'Học trò nhỏ','Được tặng khăn quàng đỏ của học trò ngoan.'],[520,'Chăm ngoan','Có quyển sách để học cùng em.'],[720,'Thông thái','Đeo kính thông thái, đọc thật nhiều sách.'],[940,'Siêu nhân nhí','Khoác áo choàng siêu nhân nhí!'],[1180,'Nhà vô địch','Đeo huy chương nhà vô địch!'],[1440,'Hoàng gia','Đội vương miện hoàng gia!'],[1700,'Huyền thoại','Bay trên mây cạnh cầu vồng, trở thành huyền thoại!']];
 const lvOf=p=>LV.reduce((l,x,i)=>p>=x[0]?i:l,0);
 const curPet=()=>(U&&PETS[U.pet])?U.pet:'rong';
 const lvDesc=(l,pet)=>LV[l][2].replace('{n}',PETS[pet||curPet()].n);
@@ -1035,14 +1058,14 @@ const dragon=(l,w,pet)=>petSVG(pet||curPet(),l,w);
 
 /* ---------- Đội chiến binh tri thức (nhân vật tự sáng tác) ---------- */
 const HEROES=[
- {id:'lua', n:'Tí Lửa',   g:'nam',hair:'short',hc:'#4a2c1a',m:'#e8590c',d:'#a33b06',l:'#ffd43b',pw:120, need:30,  sk:'Quả cầu lửa chăm chỉ',ds:'Nhiệt tình, làm bài nào cũng hăng hái.'},
- {id:'nuoc',n:'Bé Sương', g:'nữ', hair:'pony', hc:'#2b2d42',m:'#1c7ed6',d:'#0b4f8a',l:'#a5d8ff',pw:260, need:100, sk:'Sóng nước dịu dàng',ds:'Bình tĩnh, đọc kĩ đề rồi mới trả lời.'},
- {id:'gio', n:'Phong Nhí',g:'nam',hair:'tuft', hc:'#22262e',m:'#0ca678',d:'#087255',l:'#c3fae8',pw:420, need:200, sk:'Lốc xoáy tốc độ',ds:'Nhanh nhẹn, làm bài vừa nhanh vừa đúng.'},
- {id:'cay', n:'Lá Non',   g:'nữ', hair:'buns', hc:'#6b3e26',m:'#37b24d',d:'#1f7a32',l:'#d3f9d8',pw:600, need:320, sk:'Rừng xanh hồi phục',ds:'Kiên nhẫn, sai ở đâu sửa ở đó.'},
- {id:'dat', n:'Sơn Thạch',g:'nam',hair:'curly',hc:'#3d2b1f',m:'#a0673a',d:'#6b4123',l:'#f1d3a8',pw:820, need:460, sk:'Khiên núi vững chắc',ds:'Vững vàng, học chắc từng bài một.'},
- {id:'bang',n:'Tuyết Mai',g:'nữ', hair:'long', hc:'#5a7fa8',m:'#3bc9db',d:'#1a8a9a',l:'#e3fafc',pw:1080,need:620, sk:'Bông tuyết phép thuật',ds:'Tinh ý, phát hiện ra mọi bẫy trong đề.'},
- {id:'sam', n:'Lôi Tốc',  g:'nam',hair:'short',hc:'#14141c',m:'#7048e8',d:'#43249e',l:'#ffe066',pw:1400,need:800, sk:'Tia chớp siêu tốc',ds:'Phản xạ cực nhanh, không ngại câu khó.'},
- {id:'sang',n:'Ánh Dương',g:'nữ', hair:'long', hc:'#b5541c',m:'#f59f00',d:'#b86e00',l:'#fff3bf',pw:2000,need:1000,sk:'Mặt trời trí tuệ',ds:'Thủ lĩnh của đội, soi sáng mọi bài khó.'}];
+ {id:'lua', n:'Tí Lửa',   g:'nam',hair:'short',hc:'#4a2c1a',m:'#e8590c',d:'#a33b06',l:'#ffd43b',pw:120, need:60,  sk:'Quả cầu lửa chăm chỉ',ds:'Nhiệt tình, làm bài nào cũng hăng hái.'},
+ {id:'nuoc',n:'Bé Sương', g:'nữ', hair:'pony', hc:'#2b2d42',m:'#1c7ed6',d:'#0b4f8a',l:'#a5d8ff',pw:260, need:180, sk:'Sóng nước dịu dàng',ds:'Bình tĩnh, đọc kĩ đề rồi mới trả lời.'},
+ {id:'gio', n:'Phong Nhí',g:'nam',hair:'tuft', hc:'#22262e',m:'#0ca678',d:'#087255',l:'#c3fae8',pw:420, need:340, sk:'Lốc xoáy tốc độ',ds:'Nhanh nhẹn, làm bài vừa nhanh vừa đúng.'},
+ {id:'cay', n:'Lá Non',   g:'nữ', hair:'buns', hc:'#6b3e26',m:'#37b24d',d:'#1f7a32',l:'#d3f9d8',pw:600, need:520, sk:'Rừng xanh hồi phục',ds:'Kiên nhẫn, sai ở đâu sửa ở đó.'},
+ {id:'dat', n:'Sơn Thạch',g:'nam',hair:'curly',hc:'#3d2b1f',m:'#a0673a',d:'#6b4123',l:'#f1d3a8',pw:820, need:720, sk:'Khiên núi vững chắc',ds:'Vững vàng, học chắc từng bài một.'},
+ {id:'bang',n:'Tuyết Mai',g:'nữ', hair:'long', hc:'#5a7fa8',m:'#3bc9db',d:'#1a8a9a',l:'#e3fafc',pw:1080,need:940, sk:'Bông tuyết phép thuật',ds:'Tinh ý, phát hiện ra mọi bẫy trong đề.'},
+ {id:'sam', n:'Lôi Tốc',  g:'nam',hair:'short',hc:'#14141c',m:'#7048e8',d:'#43249e',l:'#ffe066',pw:1400,need:1180, sk:'Tia chớp siêu tốc',ds:'Phản xạ cực nhanh, không ngại câu khó.'},
+ {id:'sang',n:'Ánh Dương',g:'nữ', hair:'long', hc:'#b5541c',m:'#f59f00',d:'#b86e00',l:'#fff3bf',pw:2000,need:1440,sk:'Mặt trời trí tuệ',ds:'Thủ lĩnh của đội, soi sáng mọi bài khó.'}];
 const HMAP=Object.fromEntries(HEROES.map(h=>[h.id,h]));
 function hsym(el,x,y,s,f,st){const t=`transform="translate(${x} ${y}) scale(${s})"`;const k=st||'none';
  switch(el){
@@ -1113,9 +1136,20 @@ function heroShow(id){const h=HMAP[id];if(!h||!U)return;const p=points(),op=hero
  if(p<h.need){$('#hstage').innerHTML=heroSVG(id,200,'lock');$('#hinfo').innerHTML=`<h2>Chiến binh bí ẩn</h2><p>Đạt <b>cấp ${lvOf(h.need)+1}</b> (${h.need} điểm) để nhận trứng của chiến binh này. Em còn thiếu <b>${h.need-p} điểm</b>.</p>`;$('#hgo').hidden=true;return}
  $('#hstage').innerHTML=heroEgg(id,200);$('#hinfo').innerHTML=`<h2>Trứng chiến binh</h2><p>Bên trong là một chiến binh tri thức. Em sẵn sàng chưa?</p>`;
  const b=$('#hgo');b.hidden=false;b.onclick=()=>{b.hidden=true;$('#hstage').firstElementChild.classList.add('crack');
-  setTimeout(()=>{U.heroes=[...new Set([...(U.heroes||[]),id])];saveU();$('#hstage').innerHTML=`<div class="hreveal">${heroSVG(id,200)}</div>`;$('#hinfo').innerHTML=`<p class="hwow">Chúc mừng! Em đã có chiến binh mới!</p>`+info;heroes()},900)}}
+  setTimeout(()=>{U.heroes=[...new Set([...(U.heroes||[]),id])];saveU();$('#herom').hidden=true;heroes();celebrate({kick:'Chiến binh mới gia nhập đội!',title:h.n,art:heroSVG(id,220),body:`Tuyệt chiêu: <b>${h.sk}</b><br>⚡ Sức mạnh <b>${h.pw}</b><br>${h.ds}`,c1:h.m,c2:h.l})},900)}}
 $('#heroes').onclick=e=>{const c=e.target.closest('.hcard');if(c)heroShow(c.dataset.h)};
 $('#hclose').onclick=()=>{$('#herom').hidden=true};
+/* ---------- Màn hình chúc mừng ---------- */
+function celebrate(o){const m=$('#cele');const cols=['#ffc93c','#ff6b57','#3a86ff','#22a861','#b46cff','#ff8fa3',o.c1||'#ffc93c'];
+ let conf='';for(let i=0;i<70;i++){const c=cols[i%cols.length],x=Math.random()*100,d=(Math.random()*2.5).toFixed(2),t=(3+Math.random()*3).toFixed(2),s=6+Math.random()*9,r=Math.random()<.4?'50%':'2px';conf+=`<i style="left:${x}%;background:${c};width:${s}px;height:${s*1.5}px;border-radius:${r};animation-delay:-${d}s;animation-duration:${t}s"></i>`}
+ let tw='';for(let i=0;i<18;i++)tw+=`<span style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*2).toFixed(2)}s;font-size:${14+Math.random()*18|0}px">✦</span>`;
+ m.style.setProperty('--c1',o.c1||'#ffc93c');m.style.setProperty('--c2',o.c2||'#fff3bf');
+ $('#celeFx').innerHTML=conf+tw;$('#celeKick').textContent=o.kick;$('#celeT').textContent=o.title;$('#celeArt').innerHTML=o.art;$('#celeB').innerHTML=o.body||'';
+ const x=$('#celeX');x.hidden=!o.btn;if(o.btn){x.textContent=o.btn;x.onclick=()=>{m.hidden=true;o.act&&o.act()}}
+ m.hidden=false;m.classList.remove('go');void m.offsetWidth;m.classList.add('go');$('#celeOk').focus()}
+$('#celeOk').onclick=()=>{$('#cele').hidden=true};
+function celeLevel(l){if(!U)return;const h=HEROES.find(x=>x.need===LV[l][0]&&!(U.heroes||[]).includes(x.id));
+ celebrate({kick:`Lên cấp ${l+1}/${LV.length}!`,title:LV[l][1],art:dragon(l,200),body:lvDesc(l)+(h?'<br><b>🥚 Em vừa nhận được một quả trứng chiến binh mới!</b>':''),btn:h?'Mở trứng ngay':null,act:h?()=>heroShow(h.id):null})}
 
 
 /* ---------- Trang chủ ---------- */
@@ -1219,7 +1253,7 @@ function render(){
   if(st.k!=null&&!st.saved){st.saved=1;const b=best[S.id]=best[S.id]||{},prev=b[st.k]!=null?starsOf(b[st.k],st.items.length):0;b[st.k]=Math.max(b[st.k]||0,ok.length);saveU();
    if(s>prev)st.win=`<div class="win">${gem(S.color,s,84)}<b>${prev?'Viên ngọc của em sáng hơn rồi!':'Em nhận được 1 viên Ngọc '+S.name+'!'}</b>+${(s-prev)*10} điểm${s===3?' · Ngọc sáng lấp lánh!':' · Đạt 3 sao để ngọc sáng lấp lánh nhé.'}</div>`;
    else if(!s)st.win=`<div class="fb neu">Đạt từ 1 sao (đúng một nửa số câu) để nhận ngọc nhé!</div>`}
-  if(st.k!=null&&st.lvup==null){const l=lvOf(points()),old=U.lv||0;st.lvup=l>old?l:0;if(l>old){U.lv=l;saveU()}}
+  if(st.k!=null&&st.lvup==null){const l=lvOf(points()),old=U.lv||0;st.lvup=l>old?l:0;if(l>old){U.lv=l;saveU();setTimeout(()=>celeLevel(l),600)}}
   if(ONLINE&&st.logEntry&&!st.synced){st.synced=1;U.pend=(U.pend||[]).concat([st.logEntry]);saveU();sync()}
   if(st.lvup&&!st.lvshown){st.lvshown=1;st.win=(st.win||'')+`<div class="win">${dragon(st.lvup,150)}<b>${PETS[curPet()].n} của em lên cấp ${st.lvup+1}: ${LV[st.lvup][1]}!</b>${lvDesc(st.lvup)}</div>`}
   if(st.logged&&U&&!st.hadToday&&st.sw==null){const n=streakOf(mySet()),m=MILES.find(x=>x[0]===n);st.sw=`<div class="win sw"><span class="fire">🔥</span><b>${n>1?'Chuỗi học tăng lên '+n+' ngày liên tiếp!':'Em đã bắt đầu chuỗi ngày học!'}</b>${m?m[1]:'Ngày mai quay lại để chuỗi dài thêm nhé.'}</div>`}

@@ -141,7 +141,7 @@ main{padding-bottom:60px}
  <div class="two">
   <div class="blk hon"><h3>Bảng vinh danh</h3><p class="lead" style="margin:0 0 10px">Những bạn chăm chỉ và giỏi nhất trên máy này. Cố gắng để vượt lên nhé!</p><ol id="honor"></ol></div>
   <div class="blk me"><h3>Thành tích của <span id="mname"></span></h3><div class="mstat"><div class="fire-s"><b id="mstk">0</b><span>🔥 ngày liên tiếp</span></div><div><b id="mpts">0</b><span>điểm</span></div><div><b id="mgem">0</b><span>viên ngọc</span></div><div><b id="mlv">1</b><span>cấp bạn đồng hành</span></div></div>
-  <div class="swk" id="swk"></div><p class="smsg" id="smsg"></p><p class="note" id="slong" style="text-align:center"></p><div class="pcode"><button class="btn g" id="pcBtn">Lấy mã cho bố mẹ xem kết quả</button><p id="pcOut" class="pcout"></p></div></div></div>
+  <p class="note" id="mxp" style="text-align:center;margin:4px 0 8px"></p><div class="swk" id="swk"></div><p class="smsg" id="smsg"></p><p class="note" id="slong" style="text-align:center"></p><div class="pcode"><button class="btn g" id="pcBtn">Lấy mã cho bố mẹ xem kết quả</button><p id="pcOut" class="pcout"></p></div></div></div>
  </div>
 </div></section>
 
@@ -962,7 +962,12 @@ function gem(c,lv,sz){ // lv: 0 trống, 1-2 ngọc, 3 ngọc sáng
  if(!lv)return `<svg class="gem empty" width="${w}" height="${w}" viewBox="0 0 40 40" aria-label="Chưa có ngọc"><path d="M12 6h16l8 10-16 20L4 16z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3" stroke-linejoin="round"/></svg>`;
  return `<svg class="gem" width="${w}" height="${w}" viewBox="0 0 40 40" aria-label="${lv===3?'Ngọc sáng':'Ngọc'}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${lv===3?'<circle cx="20" cy="20" r="19" fill="#ffc93c" opacity=".35"/>':''}<path d="M12 6h16l8 10-16 20L4 16z" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 16h32M12 6l4 10 4-10 4 10 4-10M16 16l4 20 4-20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 6h16l8 10H4z" fill="url(#${id})"/>${lv===3?'<path d="M33 3l1.2 3 3 1.2-3 1.2L33 11.4l-1.2-3-3-1.2 3-1.2zM6 26l.9 2 2 .9-2 .9L6 32l-.9-2.2-2-.9 2-.9z" fill="#ffc93c"/>':''}</svg>`;
 }
-function points(bb){bb=bb||best;let p=0;SUBJ.forEach(s=>{const b=bb[s.id]||{};s.sec.forEach((x,k)=>{if(b[k]!=null)p+=starsOf(b[k],x.i.length)*10})});return p}
+const XP_PER=5,XP_MAX=6; // luyện tập hằng ngày: +5 điểm/phần đạt từ 1 sao, mỗi phần 1 lần/ngày, tối đa 6 phần (30 điểm)/ngày
+function xpMap(log,xpm){const m={};for(const d in (xpm||{}))if(Array.isArray(xpm[d]))m[d]=new Set(xpm[d]);(log||[]).forEach(l=>{if(l&&l.q!=null&&l.k!=null&&+l.n>0&&l.ok/l.n>=.5){const d=dkey(+l.t),s=m[d]=m[d]||new Set();if(s.size<XP_MAX)s.add(l.q+':'+l.k)}});return m}
+function xpOf(log,xpm){const m=xpMap(log,xpm);let n=0;for(const d in m)n+=Math.min(XP_MAX,m[d].size);return n*XP_PER}
+const myXp=()=>U?xpOf(U.log,U.xpm):0;
+function starPts(bb){let p=0;SUBJ.forEach(s=>{const b=bb[s.id]||{};s.sec.forEach((x,k)=>{if(b[k]!=null)p+=starsOf(b[k],x.i.length)*10})});return p}
+function points(bb,lg){if(!bb)return starPts(best)+myXp();return starPts(bb)+(lg?xpOf(lg):0)}
 function dcard(){const p=points(),l=lvOf(p),nx=LV[l+1],pet=curPet(),P=PETS[pet];
  $('#dcard').innerHTML=`<div class="dcard">${petSVG(pet,l,170)}<div><div class="lvl">${P.n} của em · Cấp ${l+1}/${LV.length}</div><h3>${LV[l][1]}</h3><p style="margin:4px 0">${lvDesc(l)}</p>${nx?`<div class="bar"><i style="width:${(p-LV[l][0])/(nx[0]-LV[l][0])*100}%"></i></div><small style="font-weight:700;color:var(--mut)">Còn ${nx[0]-p} điểm nữa để lên cấp ${l+2}: “${nx[1]}”</small>`:'<p style="font-weight:800;color:var(--ok)">Đã đạt cấp cao nhất. Tuyệt vời!</p>'}<div class="dsteps">${LV.map((x,i)=>`<span class="${i<=l?'on':''}" title="${x[1]} – ${x[0]} điểm">${i+1}</span>`).join('')}</div><button class="btn g" id="petBtn" style="margin-top:10px;min-height:40px">Đổi bạn đồng hành</button></div></div>`;
  $('#petBtn').onclick=()=>petPick(true);
@@ -1249,15 +1254,21 @@ function render(){
   if(!st.t1)st.t1=Math.min(Date.now(),st.end||Infinity);
   const ok=st.items.filter((_,i)=>st.a[i].ok),wr=st.items.map((it,i)=>[it,i]).filter(([_,i])=>!st.a[i].ok),r=ok.length/st.items.length,s=r>=.9?3:r>=.7?2:r>=.5?1:0;
   let win='';
-  if(!st.logged&&U){st.hadToday=mySet().has(dkey(Date.now()));st.logged=1;st.logEntry={t:Date.now(),q:S.id,k:st.k==null?undefined:st.k,s:S.name,c:S.color,p:st.title,ok:ok.length,n:st.items.length,d:Math.round((st.t1-st.t0)/1000)};U.log.unshift(st.logEntry);U.log=U.log.slice(0,200);saveU()}
+  if(!st.logged&&U){st.hadToday=mySet().has(dkey(Date.now()));st.xp0=myXp();st.logged=1;st.logEntry={t:Date.now(),q:S.id,k:st.k==null?undefined:st.k,s:S.name,c:S.color,p:st.title,ok:ok.length,n:st.items.length,d:Math.round((st.t1-st.t0)/1000)};U.log.unshift(st.logEntry);U.log=U.log.slice(0,200);saveU();
+   const g=myXp()-st.xp0,td=(xpMap(U.log,U.xpm)[dkey(Date.now())]||new Set()).size,left=XP_MAX-Math.min(XP_MAX,td);
+   if(st.k==null)st.xpw='';
+   else if(g>0)st.xpw=`<div class="win xpw"><span class="fire">💪</span><b>+${g} điểm luyện tập hôm nay!</b>${left?`Hôm nay em còn nhận được thêm ${left*XP_PER} điểm luyện tập nữa (luyện thêm ${left} phần khác).`:'Em đã nhận đủ '+XP_MAX*XP_PER+' điểm luyện tập của hôm nay. Mai quay lại luyện tiếp nhé!'}</div>`;
+   else if(r<.5)st.xpw=`<div class="fb neu">Đạt từ 1 sao để nhận thêm ${XP_PER} điểm luyện tập hôm nay nhé!</div>`;
+   else if(!left)st.xpw=`<div class="fb neu">Hôm nay em đã nhận đủ ${XP_MAX*XP_PER} điểm luyện tập. Mai luyện tiếp để được cộng thêm nhé!</div>`;
+   else st.xpw=`<div class="fb neu">Phần này hôm nay đã được cộng điểm luyện tập rồi. Luyện phần khác để nhận thêm điểm nhé!</div>`}
   if(st.k!=null&&!st.saved){st.saved=1;const b=best[S.id]=best[S.id]||{},prev=b[st.k]!=null?starsOf(b[st.k],st.items.length):0;b[st.k]=Math.max(b[st.k]||0,ok.length);saveU();
-   if(s>prev)st.win=`<div class="win">${gem(S.color,s,84)}<b>${prev?'Viên ngọc của em sáng hơn rồi!':'Em nhận được 1 viên Ngọc '+S.name+'!'}</b>+${(s-prev)*10} điểm${s===3?' · Ngọc sáng lấp lánh!':' · Đạt 3 sao để ngọc sáng lấp lánh nhé.'}</div>`;
+   if(s>prev)st.win=`<div class="win">${gem(S.color,s,84)}<b>${prev?'Viên ngọc của em sáng hơn rồi!':'Em nhận được 1 viên Ngọc '+S.name+'!'}</b>+${(s-prev)*10} điểm ngọc${s===3?' · Ngọc sáng lấp lánh!':' · Đạt 3 sao để ngọc sáng lấp lánh nhé.'}</div>`;
    else if(!s)st.win=`<div class="fb neu">Đạt từ 1 sao (đúng một nửa số câu) để nhận ngọc nhé!</div>`}
   if(st.k!=null&&st.lvup==null){const l=lvOf(points()),old=U.lv||0;st.lvup=l>old?l:0;if(l>old){U.lv=l;saveU();setTimeout(()=>celeLevel(l),600)}}
   if(ONLINE&&st.logEntry&&!st.synced){st.synced=1;U.pend=(U.pend||[]).concat([st.logEntry]);saveU();sync()}
   if(st.lvup&&!st.lvshown){st.lvshown=1;st.win=(st.win||'')+`<div class="win">${dragon(st.lvup,150)}<b>${PETS[curPet()].n} của em lên cấp ${st.lvup+1}: ${LV[st.lvup][1]}!</b>${lvDesc(st.lvup)}</div>`}
   if(st.logged&&U&&!st.hadToday&&st.sw==null){const n=streakOf(mySet()),m=MILES.find(x=>x[0]===n);st.sw=`<div class="win sw"><span class="fire">🔥</span><b>${n>1?'Chuỗi học tăng lên '+n+' ngày liên tiếp!':'Em đã bắt đầu chuỗi ngày học!'}</b>${m?m[1]:'Ngày mai quay lại để chuỗi dài thêm nhé.'}</div>`}
-  win=(st.sw||'')+(st.win||'');
+  win=(st.sw||'')+(st.win||'')+(st.xpw||'');
   box.innerHTML=`<div class="qcard res"><p class="tag">${esc(st.title)}</p>${st.timeout?'<p style="font-size:22px;font-weight:800;color:var(--no);margin:4px 0">Hết giờ! Các câu chưa làm được tính là sai.</p>':''}<p style="font-weight:700;color:var(--mut);margin:0 0 8px">Thời gian làm bài: ${fmt(st.t1-st.t0)}${st.end?' / '+fmt(st.end-st.t0):''}</p><div class="big">${ok.length}/${st.items.length}</div><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div>${win}
   <p style="font-size:19px;font-weight:800">${s===3?'Xuất sắc! Em đã nắm rất chắc bài.':s===2?'Khá lắm! Xem lại vài câu sai là ổn.':s===1?'Cố lên! Làm lại các câu sai nhé.':'Đừng nản! Đọc lại bài rồi thử lại nhé.'}</p>
   ${wr.length?`<div class="wl"><b>Các câu cần xem lại:</b>${wr.map(([it,i])=>`<div><b>Câu ${i+1}:</b> ${it.t==='ord'?'Sắp xếp câu':it.t==='f'?esc(it.w):qClean(it.q)}<br>${st.a[i].done?'':'<i>Chưa làm.</i> '}<b>Đáp án:</b> ${ansText(it)}</div>`).join('')}</div>`:''}
@@ -1404,7 +1415,7 @@ function streakCard(){
  $('#smsg').className='smsg '+(today?'ok':'warn');
  $('#slong').textContent=lg>1?'Kỷ lục của em: '+lg+' ngày liên tiếp':'';
 }
-function mine(){streakCard();const p=points();$('#mname').textContent=curName();$('#mpts').textContent=p;$('#mgem').textContent=gemsOf(best);$('#mlv').textContent=lvOf(p)+1}
+function mine(){streakCard();const p=points();$('#mname').textContent=curName();$('#mpts').textContent=p;$('#mxp').textContent=myXp()?`Trong đó ${myXp()} điểm luyện tập hằng ngày`:`Luyện tập mỗi ngày: +${XP_PER} điểm/phần, tối đa ${XP_MAX*XP_PER} điểm/ngày`;$('#mgem').textContent=gemsOf(best);$('#mlv').textContent=lvOf(p)+1}
 /* ---------- Quản trị ---------- */
 const hashPin=s=>{let h=5381;for(const c of 'on4:'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 function admOpen(){if(ONLINE){$('#bkBlk').hidden=true;$('#pwBlk').hidden=true}$('#who').hidden=true;$('#adm').hidden=false;$('#admBody').hidden=true;$('#admLock').hidden=false;$('#pinIn').value='';$('#admU').value='';$('#pinMsg').textContent='';
@@ -1417,7 +1428,7 @@ function admUsers(){
  if(ONLINE)return onAdmUsers();
  const fmtD=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
  $('#admUsers').innerHTML=UL.list.length?UL.list.map(u=>{const d=store('on4-u-'+u.id)||{},b=d.best||{},lg=d.log||[];const days=new Set(lg.map(l=>new Date(l.t).toDateString())).size,tot=lg.reduce((n,l)=>n+l.d,0);
-  return `<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td>${u.code?esc(u.code):'–'}</td><td class="pcc">${u.pc?esc(u.pc):'–'} <button class="btn g" data-pc="${u.id}">Tạo mã</button></td><td>${points(b)}</td><td>${gemsOf(b)}</td><td>🔥${streakOf(daysOf(lg))}</td><td>${lg.length}</td><td>${days}</td><td>${Math.round(tot/60)} phút</td><td>${lg[0]?fmtD(lg[0].t):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${u.id}">Xem nhật ký</button><button class="btn g" data-r="${u.id}">Đặt lại mã</button><button class="btn g" data-x="${u.id}">Xoá</button></div></td></tr>`}).join(''):'<tr><td colspan="11">Chưa có người học nào.</td></tr>';
+  return `<tr class="${u.id===admSel?'sel':''}"><td><b></b></td><td>${u.code?esc(u.code):'–'}</td><td class="pcc">${u.pc?esc(u.pc):'–'} <button class="btn g" data-pc="${u.id}">Tạo mã</button></td><td>${points(b,lg)}</td><td>${gemsOf(b)}</td><td>🔥${streakOf(daysOf(lg))}</td><td>${lg.length}</td><td>${days}</td><td>${Math.round(tot/60)} phút</td><td>${lg[0]?fmtD(lg[0].t):'–'}</td><td><div class="acts" style="margin:0;gap:6px"><button class="btn g" data-v="${u.id}">Xem nhật ký</button><button class="btn g" data-r="${u.id}">Đặt lại mã</button><button class="btn g" data-x="${u.id}">Xoá</button></div></td></tr>`}).join(''):'<tr><td colspan="11">Chưa có người học nào.</td></tr>';
  [...$('#admUsers').querySelectorAll('td b')].forEach((b,i)=>b.textContent=UL.list[i].name);
 }
 $('#admClose').onclick=()=>{$('#adm').hidden=true;$('#admBody').hidden=true;if(location.hash==='#quan-tri')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}hello();home();if(!UL.cur)who(true)};
@@ -1459,7 +1470,7 @@ $('#wclose').onclick=()=>{if(UL.cur)who(false)};
 $('#hswitch').onclick=()=>{if(ONLINE){store('on4-tok',null);UL={list:[],cur:null}}UL.cur=null;U=null;best={};saveUL();hello();home();who(true)};
 function honor(){
  if(ONLINE)return onHonor();
- const rows=UL.list.map(u=>{const d=store('on4-u-'+u.id)||{};const b=d.best||{};return{name:u.name,pet:d.pet,st:streakOf(daysOf(d.log)),p:points(b),g:SUBJ.reduce((n,s)=>n+s.sec.filter((x,k)=>(b[s.id]||{})[k]!=null&&starsOf(b[s.id][k],x.i.length)>0).length,0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p||b.g-a.g||a.name.localeCompare(b.name,'vi'));
+ const rows=UL.list.map(u=>{const d=store('on4-u-'+u.id)||{};const b=d.best||{};return{name:u.name,pet:d.pet,st:streakOf(daysOf(d.log)),p:points(b,d.log),g:SUBJ.reduce((n,s)=>n+s.sec.filter((x,k)=>(b[s.id]||{})[k]!=null&&starsOf(b[s.id][k],x.i.length)>0).length,0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p||b.g-a.g||a.name.localeCompare(b.name,'vi'));
  $('#honor').innerHTML=rows.length?rows.slice(0,10).map((r,i)=>`<li class="${i<3?'m'+(i+1):''}"><span class="rk">${i+1}</span><span class="hpet">${petSVG(r.pet,Math.max(2,lvOf(r.p)),40)}</span>${heroBadge(r.p)}<b></b>${r.st>=2?`<span class="hs" title="Chuỗi ngày học">🔥${r.st}</span>`:''}<span class="hp">${r.p} điểm<small>${r.g} viên ngọc</small></span></li>`).join(''):'<li class="empty">Chưa có ai. Hãy làm bài để được vinh danh!</li>';
  [...$('#honor').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i].name);
 }
@@ -1491,12 +1502,12 @@ function mergeServer(id,name,data){
  UL={list:[{id,name}],cur:id};saveUL();
  const loc=store('on4-u-'+id)||{best:{},lv:null,log:[]};const sb=data.best||{};
  for(const s in sb){loc.best[s]=loc.best[s]||{};for(const k in sb[s])loc.best[s][k]=Math.max(loc.best[s][k]||0,+sb[s][k]||0)}
- loc.lv=Math.max(loc.lv||0,data.lv||0);if(data.pet)loc.pet=data.pet;loc.sdays=Array.isArray(data.days)?data.days.slice(0,400):[];store('on4-u-'+id,loc);loadU(id);
+ loc.lv=Math.max(loc.lv||0,data.lv||0);if(data.pet)loc.pet=data.pet;loc.sdays=Array.isArray(data.days)?data.days.slice(0,400):[];loc.xpm=data.xpm&&typeof data.xpm==='object'?data.xpm:{};store('on4-u-'+id,loc);loadU(id);
 }
 async function sync(){
  const tok=store('on4-tok');if(!tok||!U)return;
  const r=await api('save',{logs:(U.pend||[]).slice(0,50)},tok);
- if(r.ok){U.pend=(U.pend||[]).slice(50);if(Array.isArray(r.data.days))U.sdays=r.data.days.slice(0,400);const sb=r.data.best||{};for(const s in sb){best[s]=best[s]||{};for(const k in sb[s])best[s][k]=Math.max(best[s][k]||0,+sb[s][k]||0)}saveU();if(U.pend.length)return sync();if(!$('#home').hidden)honor()}
+ if(r.ok){U.pend=(U.pend||[]).slice(50);if(Array.isArray(r.data.days))U.sdays=r.data.days.slice(0,400);if(r.data.xpm&&typeof r.data.xpm==='object')U.xpm=r.data.xpm;const sb=r.data.best||{};for(const s in sb){best[s]=best[s]||{};for(const k in sb[s])best[s][k]=Math.max(best[s][k]||0,+sb[s][k]||0)}saveU();if(U.pend.length)return sync();if(!$('#home').hidden)honor()}
  else if(r.status===401){store('on4-tok',null);UL={list:[],cur:null};saveUL();U=null;best={};hello();who(true);$('#wmsg').textContent='Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.'}
 }
 async function onLogin(){
@@ -1576,7 +1587,7 @@ async function phLoad(i){const s=phS();phI=i;const k=s[i];if(!k)return phLogin(t
  [...$('#phKids').querySelectorAll('.tab')].forEach((b,j)=>b.textContent=s[j].name);
  $('#phRep').innerHTML='<p class="lead">Đang tải…</p>';let d;
  if(ONLINE){const r=await api('parent/report',{},k.tok);if(r.status===401){store('on4-ph',s.filter((_,j)=>j!==i));$('#phRep').innerHTML='';phLogin(true);$('#phMsg').textContent='Mã phụ huynh của '+k.name+' đã được đổi. Vui lòng nhập mã mới.';return}if(!r.ok){$('#phRep').innerHTML='<p class="msg bad">Không tải được dữ liệu, vui lòng thử lại.</p>';return}d=r.data}
- else{const x=store('on4-u-'+k.id)||{best:{},log:[]},b=x.best||{},p=points(b);d={name:k.name,pet:x.pet,p,g:gemsOf(b),lv:lvOf(p),st:streakOf(daysOf(x.log)),best:b,days:[...daysOf(x.log)],log:x.log||[]}}
+ else{const x=store('on4-u-'+k.id)||{best:{},log:[]},b=x.best||{},p=points(b,x.log);d={name:k.name,pet:x.pet,p,g:gemsOf(b),lv:lvOf(p),st:streakOf(daysOf(x.log)),best:b,days:[...daysOf(x.log)],log:x.log||[]}}
  phRender(d)}
 function phRender(d){
  const lg=d.log||[],b=d.best||{},pet=PETS[d.pet]?d.pet:'rong',lv=Math.max(0,Math.min(9,+d.lv|0)),tot=lg.reduce((n,l)=>n+(+l.d|0),0);
@@ -1607,7 +1618,7 @@ const LEGID=/^u[0-9a-z]{4,}$/;
 function legacyList(){const out=[],nm=store('on4-legacy-names')||{};
  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=k.match(/^on4-u-(u[0-9a-z]{4,})$/);if(!m)continue;
   const d=store(k);if(!d||d.migrated||!Array.isArray(d.log)||!d.log.length)continue;
-  out.push({id:m[1],name:(nm[m[1]]||{}).name||'',code:(nm[m[1]]||{}).code||null,log:d.log,best:d.best||{},n:d.log.length,p:points(d.best||{}),last:Math.max(...d.log.map(l=>+l.t||0))})}}catch(e){}
+  out.push({id:m[1],name:(nm[m[1]]||{}).name||'',code:(nm[m[1]]||{}).code||null,log:d.log,best:d.best||{},n:d.log.length,p:points(d.best||{},d.log),last:Math.max(...d.log.map(l=>+l.t||0))})}}catch(e){}
  return out}
 function offerMigrate(code){
  if(!U||!UL.cur)return;const skip=store('on4-mig-skip-'+UL.cur)||[];

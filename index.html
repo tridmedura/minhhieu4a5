@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ôn tập học kì I lớp 4</title>
-<meta name="claude:search" content="Trang web ôn tập học kì I cho học sinh lớp 4 gồm năm môn: Tin học, Tiếng Anh, Khoa học, Lịch sử và Địa lí, Công nghệ. Học sinh chọn môn, làm trắc nghiệm, đúng sai, điền từ, nối, sắp xếp câu và tự luận có đáp án, có đồng hồ bấm giờ và thi thử. Giao diện thẻ màu tươi sáng giống ứng dụng học tập kiểu quiz.">
+<title>Ôn tập lớp 4</title>
+<meta name="claude:search" content="Trang web ôn tập cho học sinh lớp 4 gồm bảy môn: Toán, Tiếng Việt, Tin học, Tiếng Anh, Khoa học, Lịch sử và Địa lí, Công nghệ. Học sinh chọn môn, làm trắc nghiệm, đúng sai, điền từ, nối, sắp xếp câu và tự luận có đáp án, có đồng hồ bấm giờ và thi thử. Giao diện thẻ màu tươi sáng giống ứng dụng học tập kiểu quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
@@ -75,7 +75,7 @@ input,textarea,select{font:16px Nunito,sans-serif;color:var(--ink);background:va
 <header class="hero" id="home">
  <div class="wrap">
   <div class="hello"><span>Xin chào, <b id="hname"></b>!</span><button class="btn g" id="hswitch">Thoát</button></div>
-  <h1 id="ttl">Ôn tập học kì I – Lớp 4</h1>
+  <h1 id="ttl">Ôn tập lớp 4</h1>
   <p>Chọn một môn để ôn. Mỗi bài làm xong đều có đáp án và lời giải thích ngay.</p>
   <div class="subs" id="subs"></div>
   <label class="tsel">Bấm giờ khi làm bài:
@@ -114,6 +114,7 @@ main{padding-bottom:60px}
 .pts{text-align:right}.pts b{display:block;font:800 44px "Baloo 2",sans-serif;line-height:1;color:var(--coral)}.pts span{font-weight:700;color:var(--mut)}
 .grow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px}
 .grow b{font-size:16px}.grow small{display:block;color:var(--mut);font-weight:700}
+#gcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}#gcol .grow{display:block;margin:0;padding:0 12px;border-radius:14px}#gcol .grow[open]{grid-column:1/-1;padding-bottom:12px}#gcol summary{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;list-style:none}#gcol summary::-webkit-details-marker{display:none}#gcol summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-4px}#gcol [open] summary::after{transform:rotate(-135deg);margin-top:4px}#gcol summary svg{flex:none}#gcol summary b{color:var(--c);white-space:nowrap}#gcol summary small{display:inline;white-space:nowrap}#gcol .bar{flex:1;min-width:30px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}#gcol .bar i{display:block;height:100%;background:var(--c)}@media(max-width:700px){#gcol{grid-template-columns:minmax(0,1fr);gap:6px}#gcol summary{min-height:44px}#gcol summary b{width:118px}}
 .gems{display:flex;flex-wrap:wrap;gap:4px}
 .gem{display:inline-block;vertical-align:middle}
 .gem.empty{opacity:.35}
@@ -192,6 +193,7 @@ main{padding-bottom:60px}
 #heroes .hcard{position:relative;border-width:2px;border-radius:12px;padding:4px 2px 6px;gap:0;justify-content:flex-start}#heroes .hcard b{font-size:13px;line-height:1.2;text-align:center}#heroes .hcard em{position:absolute;top:2px;right:2px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#d6336c;color:#fff;font:800 13px/22px sans-serif}
 .hfoot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-top:8px;font-weight:700;font-size:15px;color:var(--mut)}.hfoot .btn{min-height:44px;padding:6px 14px;font-size:15px}
 @media(max-width:560px){#heroes{padding:12px}#heroes .hhead h3{font-size:20px}.hsum{font-size:14px}#heroes .hcard svg{width:56px;height:56px}#heroes .hcard b{font-size:12px}.hfoot{font-size:14px;flex-wrap:nowrap}.hfoot .btn{flex:none}}
+#honor li{flex-wrap:wrap}#honor li>b{flex:1 1 90px;min-width:90px;overflow-wrap:break-word;word-break:normal}#honor .hp{margin-left:auto}
 .hreveal{animation:pop .7s ease-out}
 .hspin{transform-origin:100px 112px;animation:hspin 24s linear infinite}@keyframes hspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.hspin,.crack,.hreveal,.hnew{animation:none}}
@@ -1660,7 +1662,7 @@ function collection(){
  let pts=0,cnt=0;
  $('#gcol').innerHTML=SUBJ.map(s=>{const b=best[s.id]||{};let got=0;
   const g=s.sec.map((x,k)=>{const lv=b[k]!=null?starsOf(b[k],x.i.length):0;if(lv){got++;pts+=lv*10}return gem(s.color,lv,26)}).join('');cnt+=got;
-  return `<div class="grow"><div><b style="color:${s.color}">${s.name}</b><small>${got}/${s.sec.length} viên ngọc</small></div><div class="gems">${g}</div></div>`}).join('');
+  return `<details class="grow" style="--c:${s.color}"><summary>${gem(s.color,got?3:0,24)}<b>${s.name}</b><span class="bar"><i style="width:${got/s.sec.length*100}%"></i></span><small>${got}/${s.sec.length}</small></summary><div class="gems">${g}</div></details>`}).join('');
  $('#ptsN').textContent=pts+' điểm';$('#ptsG').textContent=cnt+' viên ngọc';
  $('#lg1').innerHTML=gem('#999',0,20)+' Chưa có';$('#lg2').innerHTML=gem('#1e6fd9',1,20)+' 1–2 sao: 10–20 điểm';$('#lg3').innerHTML=gem('#1e6fd9',3,20)+' 3 sao: ngọc sáng, 30 điểm';
 }

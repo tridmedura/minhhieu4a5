@@ -1153,6 +1153,13 @@ function celebrate(o){const m=$('#cele');const cols=['#ffc93c','#ff6b57','#3a86f
  const x=$('#celeX');x.hidden=!o.btn;if(o.btn){x.textContent=o.btn;x.onclick=()=>{m.hidden=true;o.act&&o.act()}}
  m.hidden=false;m.classList.remove('go');void m.offsetWidth;m.classList.add('go');$('#celeOk').focus()}
 $('#celeOk').onclick=()=>{$('#cele').hidden=true};
+/* Chúc mừng thi xong học kì I: hiện mỗi lần đăng nhập; máy đã nhớ đăng nhập thì hiện 1 lần cho mỗi bạn. Tắt: EXAM_DONE=false */
+const EXAM_DONE=true;
+function examCongrats(login){if(!EXAM_DONE||!U||location.hash==='#quan-tri'||location.hash==='#phu-huynh')return;
+ if(!login&&U.exam1)return;U.exam1=1;saveU();
+ const p=points(),g=gemsOf(best);
+ celebrate({kick:'🎉 Em đã thi xong các môn!',title:'Chúc mừng '+curName()+'!',art:dragon(Math.max(2,lvOf(p)),200),
+  body:'Em đã cố gắng ôn luyện và hoàn thành kì thi học kì I rồi.'+(p>0?`<br>Thành quả của em: <b>${p} điểm</b>${g?` và <b>${g} viên ngọc</b>`:''}.`:'')+'<br>Cô thầy và bố mẹ rất tự hào về em. Nghỉ ngơi thật vui nhé!',c1:'#3a86ff',c2:'#ffd43b'})}
 function celeLevel(l){if(!U)return;const h=HEROES.find(x=>x.need===LV[l][0]&&!(U.heroes||[]).includes(x.id));
  celebrate({kick:`Lên cấp ${l+1}/${LV.length}!`,title:LV[l][1],art:dragon(l,200),body:lvDesc(l)+(h?'<br><b>🥚 Em vừa nhận được một quả trứng chiến binh mới!</b>':''),btn:h?'Mở trứng ngay':null,act:h?()=>heroShow(h.id):null})}
 
@@ -1448,7 +1455,7 @@ function who(open){
  $('#who').hidden=!open;if(!open)return;
  $('#wclose').hidden=!UL.cur;$('#wname').value='';$('#wcode').value='';$('#wmsg').textContent='';setTimeout(()=>$('#wname').focus(),50);
 }
-function pick(id){loadU(id);who(false);hello();home();if(!U.pet)petPick(true);const u=UL.list.find(v=>v.id===id);if(u&&!u.pc){u.pc=String(Math.floor(100000+Math.random()*900000));saveUL();showPcode(u.pc)}}
+function pick(id){loadU(id);who(false);hello();home();if(!U.pet)petPick(true);const u=UL.list.find(v=>v.id===id);if(u&&!u.pc){u.pc=String(Math.floor(100000+Math.random()*900000));saveUL();showPcode(u.pc)}examCongrats(true)}
 function addUser(){
  if(ONLINE)return onLogin();
  const n=$('#wname').value.replace(/\s+/g,' ').trim().slice(0,30),c=$('#wcode').value.trim(),m=$('#wmsg');
@@ -1516,7 +1523,7 @@ async function onLogin(){
  if(!/^\d{4}$/.test(c)){m.textContent='Mã bí mật gồm đúng 4 chữ số.';return}
  $('#wgo').disabled=true;m.textContent='Đang kiểm tra…';
  const r=await api('login',{name:n,code:c});$('#wgo').disabled=false;
- if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();if(!U.pet)petPick(true);offerMigrate(c);if(r.pcode)showPcode(r.pcode);return}
+ if(r.ok){m.textContent='';store('on4-tok',r.token);mergeServer(r.id,r.data.name,r.data);who(false);hello();home();sync();if(!U.pet)petPick(true);offerMigrate(c);if(r.pcode)showPcode(r.pcode);examCongrats(true);return}
  $('#wcode').value='';
  m.textContent={wrong:'Tên này đã có bạn dùng và mã chưa đúng. Nếu là bạn mới, em hãy thêm họ hoặc chữ cái để tên khác đi.',locked:'Em nhập sai quá nhiều lần. Hãy đợi 15 phút hoặc nhờ thầy cô giúp.',too_many_new:'Máy này tạo quá nhiều tên mới. Hãy thử lại sau.',network:'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'}[r.error]||'Có lỗi, em thử lại nhé.';
 }
@@ -1643,10 +1650,10 @@ $('#migNo').onclick=()=>{const k='on4-mig-skip-'+UL.cur,s=store(k)||[];[...$('#m
  if(pg.online){
   ONLINE=true;
   const tok=store('on4-tok');
-  if(tok){const r=await api('me',null,tok);if(r.ok){mergeServer(r.id,r.data.name,r.data);hello();home();sync();offerMigrate(null);admHash();phHash();return}if(r.status===401)store('on4-tok',null)}
+  if(tok){const r=await api('me',null,tok);if(r.ok){mergeServer(r.id,r.data.name,r.data);hello();home();sync();offerMigrate(null);admHash();phHash();examCongrats(false);return}if(r.status===401)store('on4-tok',null)}
   UL={list:[],cur:null};U=null;best={};hello();home();who(true);admHash();phHash();return;
  }
- if(UL.cur&&UL.list.some(u=>u.id===UL.cur)){loadU(UL.cur);hello();home()}else{UL.cur=null;hello();home();who(true)}
+ if(UL.cur&&UL.list.some(u=>u.id===UL.cur)){loadU(UL.cur);hello();home();examCongrats(false)}else{UL.cur=null;hello();home();who(true)}
  admHash();phHash();
 })();
 }

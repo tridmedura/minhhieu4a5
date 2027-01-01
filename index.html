@@ -114,7 +114,7 @@ main{padding-bottom:60px}
 .pts{text-align:right}.pts b{display:block;font:800 44px "Baloo 2",sans-serif;line-height:1;color:var(--coral)}.pts span{font-weight:700;color:var(--mut)}
 .grow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px}
 .grow b{font-size:16px}.grow small{display:block;color:var(--mut);font-weight:700}
-#hoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0 14px}#hoc:empty{display:none}.wres{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.wres .btn{min-height:44px;padding:6px 14px}#hoc button{text-align:left;background:var(--card);color:var(--ink);border:0;border-radius:16px;padding:10px 16px;min-height:60px;cursor:pointer;font:inherit}#hoc button:first-child{background:#ffc93c;color:#2a1c00}#hoc small{display:block;font-weight:700;font-size:14px;opacity:.8}#hoc b{font:800 19px/1.25 "Baloo 2",sans-serif}#gcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}#gcol .grow{display:block;margin:0;padding:0 12px;border-radius:14px}#gcol .grow[open]{grid-column:1/-1;padding-bottom:12px}#gcol summary{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;list-style:none}#gcol summary::-webkit-details-marker{display:none}#gcol summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-4px}#gcol [open] summary::after{transform:rotate(-135deg);margin-top:4px}#gcol summary svg{flex:none}#gcol summary b{color:var(--c);white-space:nowrap}#gcol summary small{display:inline;white-space:nowrap}#gcol .bar{flex:1;min-width:30px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}#gcol .bar i{display:block;height:100%;background:var(--c)}@media(max-width:700px){#gcol{grid-template-columns:minmax(0,1fr);gap:6px}#gcol summary{min-height:44px}#gcol summary b{width:118px}}
+#hoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0 14px}#hoc:empty{display:none}.vw>div,.fcw{position:relative}.vw>div{padding-right:62px!important;min-height:60px}.fcw{display:grid}.fcw .fc{padding-right:54px;padding-left:54px}.tn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:transparent;color:var(--c);display:grid;place-items:center;cursor:pointer}.tn:hover{background:var(--line)}.tn.on{background:var(--c);color:#fff}.tn.err{color:var(--no)}.fc.flip+.tn:not(.on):not(:hover){color:#fff}.wres{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.wres .btn{min-height:44px;padding:6px 14px}#hoc button{text-align:left;background:var(--card);color:var(--ink);border:0;border-radius:16px;padding:10px 16px;min-height:60px;cursor:pointer;font:inherit}#hoc button:first-child{background:#ffc93c;color:#2a1c00}#hoc small{display:block;font-weight:700;font-size:14px;opacity:.8}#hoc b{font:800 19px/1.25 "Baloo 2",sans-serif}#gcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}#gcol .grow{display:block;margin:0;padding:0 12px;border-radius:14px}#gcol .grow[open]{grid-column:1/-1;padding-bottom:12px}#gcol summary{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;list-style:none}#gcol summary::-webkit-details-marker{display:none}#gcol summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-4px}#gcol [open] summary::after{transform:rotate(-135deg);margin-top:4px}#gcol summary svg{flex:none}#gcol summary b{color:var(--c);white-space:nowrap}#gcol summary small{display:inline;white-space:nowrap}#gcol .bar{flex:1;min-width:30px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}#gcol .bar i{display:block;height:100%;background:var(--c)}@media(max-width:700px){#gcol{grid-template-columns:minmax(0,1fr);gap:6px}#gcol summary{min-height:44px}#gcol summary b{width:118px}}
 .gems{display:flex;flex-wrap:wrap;gap:4px}
 .gem{display:inline-block;vertical-align:middle}
 .gem.empty{opacity:.35}
@@ -1579,6 +1579,8 @@ TVD.forEach((L,k)=>{TVS.sec.push({t:'Bài '+L.b+': '+L.t+' – Nâng cao',adv:1,
   S.sec.push({t:nm+' – Nâng cao',adv:1,i:L.n.map(NV)});const x=S.sec[I[0]];x.ord=parseInt(L.b)+(/B/.test(L.b)?.5:0);
   x.bh={adv:S.sec.length-1,basic:I,lab:I.map((_,j)=>I.length<2?['Làm bài cơ bản','Nhớ lại kiến thức vừa học']:j?['Tự luận','Tự trả lời rồi so với đáp án']:['Trắc nghiệm','Nhớ lại kiến thức vừa học']),an:'Vận dụng vào tình huống thực tế',name:nm,g:L.g,vid:{src:'/audio/'+id+'-'+L.b+'.mp3',st:L.st,dur:L.dur,cap:L.c,ht:L.s}}});
  S.extra=[...(S.extra||[]),'Kiến thức cần nhớ']});
+/* Nghe từng từ vựng */
+function tnBtn(w){return `<button class="tn" type="button" data-tn="${w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}" aria-label="Nghe từ ${w}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg></button>`}
 /* Tiếng Anh: gom Từ vựng + Exercise / Luyện tập vào từng Unit; phần mới xếp sau cùng để không lệch thành tích cũ */
 {const ex=[[1,2,3],[4,5,6],[7,8],[],[9,10,11],[12,13,14],[15,16,17],[18,19],[20,21],[22,23,24]],at=t=>ENS.sec.findIndex(x=>x.t.startsWith(t)),W=q=>q[0]==='m'?NE(['m',q[1],[q[2],...q[3]],0,q[4]]):q[0]==='sq'?N(q):q[0]==='b'?NE(['b',q[1],[].concat(q[2])]):NE(q);
  const u4=BE.find(x=>x.u===4);ENS.sec.push({t:'Unit 4: '+ENU[3].t+' – Luyện tập',i:u4.p.map(W)});
@@ -1587,7 +1589,7 @@ TVD.forEach((L,k)=>{TVS.sec.push({t:'Bài '+L.b+': '+L.t+' – Nâng cao',adv:1,
   bs.slice(1).forEach(i=>ENS.sec[i].fold=1);
   ENS.sec.push({t:'Unit '+B.u+': '+u.t+' – Nâng cao',adv:1,i:B.n.map(q=>W(q[1][0]==='@'?[q[0],'<span class="rd">'+B.r+'</span>'+q[1].slice(1),...q.slice(2)]:q))});
   ENS.sec[k].bh={adv:ENS.sec.length-1,basic:bs,name:'Unit '+B.u+': '+u.t,
-   html:'<div class="vw">'+u.v.map(v=>`<div><b lang="en">${v[0]}</b><span>${v[1]}</span></div>`).join('')+'</div>'+u.g.map(g=>`<div class="vg2"><small>${g[0]}</small><b>${g[1]}</b><i lang="en">${g[2]}</i></div>`).join(''),
+   html:'<div class="vw">'+u.v.map(v=>`<div><b lang="en">${v[0]}</b><span>${v[1]}</span>${tnBtn(v[0])}</div>`).join('')+'</div>'+u.g.map(g=>`<div class="vg2"><small>${g[0]}</small><b>${g[1]}</b><i lang="en">${g[2]}</i></div>`).join(''),
    vid:{src:'/audio/anh-'+B.u+'.mp3',st:B.st,dur:B.dur,cap:B.c,ht:B.s,dl:B.d}}})}
 // phóng chữ to nhất có thể mà không tràn khung, không làm chữ xuống dòng thêm
 function vFit(){const h=$('#vht'),C=[...h.children],H=z=>{h.style.setProperty('--z',z);return C.reduce((n,c)=>n+c.offsetHeight,0)+(C.length-1)*parseFloat(getComputedStyle(h).rowGap)},h0=H(1);
@@ -1615,7 +1617,7 @@ function vInit(d){
  const loop=()=>{if(VA!==me)return;show(au.currentTime);if(!au.paused)me.raf=requestAnimationFrame(loop)};
  au.onplay=()=>{$('#vst').classList.add('st');ui();loop()};au.onpause=au.onended=ui;au.onerror=()=>{if(VA===me)$('#vcap').textContent='Chưa tải được tiếng của bài giảng. Em kiểm tra mạng rồi mở lại bài nhé.'};
  me.go=t=>{au.currentTime=t;show(t,true)};
- me.act=a=>{if(a==='play')au.paused?au.play().catch(()=>{}):au.pause();
+ me.act=a=>{if(a==='play')tnOff();if(a==='play')au.paused?au.play().catch(()=>{}):au.pause();
   if(a==='prev')me.go(d.st[Math.max(0,me.i-1)]);if(a==='next')me.go(d.st[Math.min(d.st.length-1,me.i+1)]);
   if(a==='slow'){const s=au.playbackRate===1;au.playbackRate=s?.85:1;const b=$('[data-v=slow]');b.setAttribute('aria-pressed',s);b.classList.toggle('y',s);b.classList.toggle('g',!s)}
   if(a==='full'){const v=$('#vid');document.fullscreenElement?document.exitFullscreen():v.requestFullscreen&&v.requestFullscreen()}};
@@ -2152,6 +2154,11 @@ addEventListener('keydown',e=>{
  if(it.t==='m'&&!st.a[st.i].done&&k in m&&m[k]<it.o.length){act('m',{dataset:{j:m[k]}})}
  else if(k==='enter'&&st.a[st.i].done){e.preventDefault();act('next')}
 });
+let TN=null;
+function tnOff(){if(!TN)return;const t=TN;TN=null;t.au.pause();t.b.classList.remove('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('.tn');if(!b)return;tnOff();if(VA&&VA.au)VA.au.pause();
+ const au=new Audio('/audio/tu/'+b.dataset.tn+'.mp3'),t=TN={au,b},end=()=>{if(TN===t)tnOff()},bad=()=>{if(TN!==t)return;tnOff();b.classList.add('err');b.title='Chưa nghe được, em kiểm tra mạng rồi bấm lại nhé'};
+ b.classList.remove('err');b.removeAttribute('title');b.classList.add('on');au.onended=end;au.onerror=bad;au.play().catch(bad)});
 $('#lessons').addEventListener('click',e=>{const q=e.target.closest('[data-v]');if(q)return VA&&VA.act(q.dataset.v);if(e.target.closest('[data-lp]')){vStop();curL=null;lessons();return scrollTo(0,0)}const b=e.target.closest('.les');if(!b)return;const k=+b.dataset.k,x=S.sec[k];if(x.bh&&!b.dataset.go){lessonPage(k);return scrollTo(0,0)}const w=wips().find(w=>w.key===S.id+'|'+k);if(w)return wipGo(w);start(x.i,x.t,k,x.note)});
 $('#examBtn').onclick=()=>start(exam(),'Thi thử 20 câu – '+S.name,null);
 $('#subs').addEventListener('click',e=>{const b=e.target.closest('.sub');if(b)openSubj(b.dataset.s)});
@@ -2217,7 +2224,7 @@ function extra(name){
   p.innerHTML=(S.id==='tv'?TVD:MOND[S.id]||TOAN).map(l=>`<div class="blk"><h3>Bài ${l.b}: ${esc(l.t)}</h3><div class="gram">${l.g.map(x=>`<div>${MF(x)}</div>`).join('')}</div></div>`).join('');
  }
  if(name==='Từ vựng & ngữ pháp'){
-  p.innerHTML=ENU.map(u=>`<div class="blk"><h3>Unit ${u.u}: ${esc(u.t)}</h3><p class="hint" style="text-align:left;margin:0 0 8px">Bấm vào thẻ để xem nghĩa.</p><div class="cards">${u.v.map(([w,m])=>`<button class="fc" data-w="${esc(w)}" data-m="${esc(m)}">${esc(w)}</button>`).join('')}</div><h3 style="font-size:18px;margin:16px 0 8px">Mẫu câu</h3><div class="gram">${u.g.map(([t,c,ex])=>`<div><b>${esc(t)}</b><code>${esc(c)}</code><i>Ví dụ: ${esc(ex)}</i></div>`).join('')}</div></div>`).join('');
+  p.innerHTML=ENU.map(u=>`<div class="blk"><h3>Unit ${u.u}: ${esc(u.t)}</h3><p class="hint" style="text-align:left;margin:0 0 8px">Bấm vào thẻ để xem nghĩa, bấm loa để nghe.</p><div class="cards">${u.v.map(([w,m])=>`<div class="fcw"><button class="fc" data-w="${esc(w)}" data-m="${esc(m)}">${esc(w)}</button>${tnBtn(w)}</div>`).join('')}</div><h3 style="font-size:18px;margin:16px 0 8px">Mẫu câu</h3><div class="gram">${u.g.map(([t,c,ex])=>`<div><b>${esc(t)}</b><code>${esc(c)}</code><i>Ví dụ: ${esc(ex)}</i></div>`).join('')}</div></div>`).join('');
   p.onclick=e=>{const c=e.target.closest('.fc');if(!c)return;const f=c.classList.toggle('flip');c.textContent=f?c.dataset.m:c.dataset.w};
  }
 }
